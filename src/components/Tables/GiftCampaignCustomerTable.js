@@ -1,8 +1,11 @@
 import {
   Button,
   DataGrid,
+  FormLabel,
   LoadingScreen,
+  Modal,
   StatusLabel,
+  TextField,
 } from "@/components/Global";
 import dayjs from "@/helpers/dayjs";
 import { useAuth } from "@/hooks/use-auth";
@@ -10,6 +13,7 @@ import SendIcon from "@mui/icons-material/Send";
 import { Box, Grid, Tooltip, Typography } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { isEmpty } from "lodash";
+import { useState } from "react";
 
 export default function GiftCampaignCustomerTable(props) {
   const {
@@ -19,8 +23,60 @@ export default function GiftCampaignCustomerTable(props) {
     paginationModel,
     setPaginationModel,
     setSortModel,
+    deliver,
+    handleUpdate,
+    resendDelivery,
   } = props;
   const { can } = useAuth();
+  const [openModal, setOpenModal] = useState(false);
+  const [openTrackingFormModal, setOpenTrackingFormModal] = useState(false);
+  const [currentData, setCurrentData] = useState({});
+  const [trackingNumber, setTrackingNumber] = useState("");
+
+  const handleOpenDeliverForm = (row) => {
+    setCurrentData(row);
+    setOpenModal(true);
+  };
+
+  const handleCloseDeliverForm = () => {
+    setOpenModal(false);
+    setCurrentData({});
+  };
+
+  const handleOpenTrackingFormModal = (row) => {
+    setCurrentData(row);
+    setTrackingNumber(row.tracking_number);
+    setOpenTrackingFormModal(true);
+  };
+
+  const handleCloseTrackingFormModal = () => {
+    setOpenTrackingFormModal(false);
+    setTrackingNumber("");
+  };
+
+  const handleDeliver = async () => {
+    const success = await deliver(currentData.id);
+    if (success) {
+      handleCloseDeliverForm();
+    }
+  };
+
+  const handleResendDelivery = async () => {
+    const success = await resendDelivery(currentData.id);
+    if (success) {
+      handleCloseDeliverForm();
+    }
+  };
+
+  const handleUpdateTracking = async () => {
+    const _params = {
+      gift_campaign_customer: { tracking_number: trackingNumber },
+    };
+    const success = await handleUpdate(currentData.id, _params);
+    if (success) {
+      handleCloseTrackingFormModal();
+    }
+  };
 
   if (loading && isEmpty(data)) {
     return <LoadingScreen />;
@@ -47,7 +103,11 @@ export default function GiftCampaignCustomerTable(props) {
         return (
           can(["api/v1/user/gift_campaign_customers#deliver"]) && (
             <Tooltip title="Info" placement="top">
-              <IconButton aria-label="deliver" size="small">
+              <IconButton
+                aria-label="deliver"
+                size="small"
+                onClick={() => handleOpenDeliverForm(params.row)}
+              >
                 <SendIcon fontSize="small" color="info" />
               </IconButton>
             </Tooltip>
@@ -140,7 +200,9 @@ export default function GiftCampaignCustomerTable(props) {
         return !!params.row.tracking_number ? (
           <Typography>{params.row.tracking_number}</Typography>
         ) : (
-          <Button>Fill Tracking Number</Button>
+          <Button onClick={() => handleOpenTrackingFormModal(params.row)}>
+            Fill Tracking Number
+          </Button>
         );
       },
     },
@@ -169,6 +231,118 @@ export default function GiftCampaignCustomerTable(props) {
           rows={data}
           setSortModel={setSortModel}
         />
+        <Modal
+          open={openModal}
+          handleCloseModal={handleCloseDeliverForm}
+          width="500px"
+          title={`Preview Message : ${currentData.fulfillment_type === "physical" ? "Post" : "Digital"}`}
+        >
+          <Grid container spacing={2}>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <Typography variant="body" color="primary">
+                  Customer :{" "}
+                  <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
+                </Typography>
+              </Grid>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <FormLabel>Preview Message</FormLabel>
+              </Grid>
+              <Grid
+                size={{ xs: 12, sm: 12, md: 12 }}
+                sx={{
+                  border: "1px solid #d6d6d6",
+                  borderRadius: "5px",
+                  padding: "10px",
+                }}
+              >
+                <Typography variant="body" color="primary">
+                  ขอบคุณสำหรับการยืนยันข้อมูล ทางฝ่ายบริการลูกค้าจะทำการโทรติดต่อท่านภายใน 3
+                  วันทำการ เพื่อยืนยันที่อยู่ในการจัดส่ง Central Gift Voucher มูลค่า xxx บาท
+                  ให้แก่ท่าน และขอให้ปีใหม่นี้เป็นปีแห่งความมั่งคั่งที่เพิ่มพูน ความสำเร็จที่ยั่งยืน
+                  และช่วงเวลาอันมีค่าสำหรับทุกสิ่งที่ท่านรัก สุขสันต์ปีใหม่ 2027
+                  ด้วยความปรารถนาดีจาก Pine Wealth
+                </Typography>
+              </Grid>
+            </Grid>
+
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+              <Button
+                variant="outlined"
+                color="primary"
+                onClick={handleCloseDeliverForm}
+              >
+                Cancel
+              </Button>
+            </Grid>
+            {currentData.delivery_send_count < 1 ? (
+              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  loading={loading}
+                  onClick={handleDeliver}
+                >
+                  Send Message to Customer LINE
+                </Button>
+              </Grid>
+            ) : (
+              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  loading={loading}
+                  onClick={handleResendDelivery}
+                >
+                  Send Message to Customer LINE
+                </Button>
+              </Grid>
+            )}
+          </Grid>
+        </Modal>
+
+        <Modal
+          open={openTrackingFormModal}
+          handleCloseModal={handleCloseTrackingFormModal}
+          width="500px"
+          title="Fill Tracking Number"
+        >
+          <Grid container spacing={2}>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <FormLabel required>Tracking Number</FormLabel>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <TextField
+                  value={trackingNumber}
+                  onChange={(e) => setTrackingNumber(e.target.value)}
+                />
+              </Grid>
+            </Grid>
+
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+              <Button
+                variant="outlined"
+                color="grey"
+                onClick={handleCloseTrackingFormModal}
+              >
+                Cancel
+              </Button>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+              <Button
+                color="primary"
+                variant="contained"
+                loading={loading}
+                onClick={handleUpdateTracking}
+              >
+                Save
+              </Button>
+            </Grid>
+          </Grid>
+        </Modal>
       </Box>
     </>
   );

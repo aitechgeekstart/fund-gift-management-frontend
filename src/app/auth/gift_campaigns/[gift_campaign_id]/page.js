@@ -158,6 +158,56 @@ export default function Page() {
     }
   };
 
+  const deliver = async (id) => {
+    setLoading(true);
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaign_customers/${id}/deliver`,
+      {
+        method: "POST",
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("Delivered", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutateCustomers();
+      return true;
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+      return false;
+    }
+  };
+
+  const resendDelivery = async (id) => {
+    setLoading(true);
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaign_customers/${id}/resend_delivery`,
+      {
+        method: "POST",
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("Delivered", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutateCustomers();
+      return true;
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+      return false;
+    }
+  };
+
   const handleSubmitMessage = async (_params) => {
     setLoading(true);
     const allParams = JSON.stringify({
@@ -216,6 +266,33 @@ export default function Page() {
       enqueueSnackbar("Please recheck all required fields.", {
         variant: "error",
       });
+    }
+  };
+
+  const updateGiftCampaignCustomer = async (id, _params) => {
+    setLoading(true);
+    const allParams = JSON.stringify({ ..._params });
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaign_customers/${id}`,
+      {
+        method: "PATCH",
+        body: allParams,
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("Added", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutateCustomers();
+      return true;
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+      return false;
     }
   };
 
@@ -285,6 +362,9 @@ export default function Page() {
           setSortModel={setSortModel}
           paginationModel={paginationModel}
           setPaginationModel={setPaginationModel}
+          deliver={deliver}
+          resendDelivery={resendDelivery}
+          handleUpdate={updateGiftCampaignCustomer}
         />
       </Grid>
 

@@ -11,9 +11,12 @@ export default function CustomerListInfo(props) {
     loading,
     rowCount,
     openCustomerForm,
+    deliver,
+    resendDelivery,
     setSortModel,
     paginationModel,
     setPaginationModel,
+    handleUpdate,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
@@ -59,6 +62,9 @@ export default function CustomerListInfo(props) {
           setSortModel={setSortModel}
           paginationModel={paginationModel}
           setPaginationModel={setPaginationModel}
+          deliver={deliver}
+          resendDelivery={resendDelivery}
+          handleUpdate={handleUpdate}
         />
       </CardContent>
     </Card>
