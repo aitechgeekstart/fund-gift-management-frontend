@@ -83,7 +83,9 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: "var(--font-noto-sans-thai), var(--font-noto-sans), sans-serif",
-    htmlFontSize: 16,
+    htmlFontSize: 14,
+    fontSize: 14,
+    contrastText: "#3D3D3D",
     body1: { fontSize: "14px" },
     body2: { fontSize: "12px" },
   },

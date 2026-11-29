@@ -121,7 +121,7 @@ function useAuthProvider() {
   const verifyOtp = async (jwt, otp) => {
     const json = await fetcher(API_VERIFY_OTP_PATH, {
       method: "POST",
-      body: JSON.stringify({ otp }),
+      body: JSON.stringify({ otp_jwt: jwt, otp }),
       headers: { Authorization: `Bearer ${jwt}` },
     });
     if (json?.response.status === 201) {

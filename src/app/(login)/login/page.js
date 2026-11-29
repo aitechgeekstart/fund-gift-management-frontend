@@ -111,7 +111,7 @@ export default function Page() {
       if (json?.response.status === 201) {
         if (json.redirect_to_otp) {
           setOtpData((draft) => {
-            draft["jwt"] = json.jwt;
+            draft["jwt"] = json.otp_jwt;
             draft["otp_reference_code"] = json.otp_reference_code;
             draft["redirect_to_otp"] = json.redirect_to_otp;
           });

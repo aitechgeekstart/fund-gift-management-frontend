@@ -6,7 +6,7 @@ const giftCampaign = {
     return this.actionable.includes("publish");
   },
   canRevoke: function () {
-    return this.actionable.includes("destroy");
+    return this.actionable.includes("revoke");
   },
 };
 

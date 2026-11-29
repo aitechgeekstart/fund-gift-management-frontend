@@ -1,8 +1,13 @@
-import { DataGrid, LoadingScreen, StatusLabel } from "@/components/Global";
+import {
+  Button,
+  DataGrid,
+  LoadingScreen,
+  StatusLabel,
+} from "@/components/Global";
 import dayjs from "@/helpers/dayjs";
 import { useAuth } from "@/hooks/use-auth";
-import FeedIcon from "@mui/icons-material/Feed";
-import { Box, Grid, Tooltip } from "@mui/material";
+import SendIcon from "@mui/icons-material/Send";
+import { Box, Grid, Tooltip, Typography } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { isEmpty } from "lodash";
 
@@ -40,16 +45,10 @@ export default function GiftCampaignCustomerTable(props) {
       width: 80,
       renderCell: (params) => {
         return (
-          can(["api/v1/user/gift_campaigns#show"]) && (
+          can(["api/v1/user/gift_campaign_customers#deliver"]) && (
             <Tooltip title="Info" placement="top">
-              <IconButton
-                aria-label="Info"
-                size="small"
-                onClick={() => {
-                  window.location = `/auth/gift_campaigns/${params.row.id}`;
-                }}
-              >
-                <FeedIcon fontSize="small" color="info" />
+              <IconButton aria-label="deliver" size="small">
+                <SendIcon fontSize="small" color="info" />
               </IconButton>
             </Tooltip>
           )
@@ -58,66 +57,91 @@ export default function GiftCampaignCustomerTable(props) {
     },
     {
       disableColumnMenu: true,
-      field: "created_at",
-      headerName: "Created Date",
+      field: "mobile_number",
+      headerName: "Customer Phone",
       minWidth: 150,
       valueGetter: (value, row) => {
-        return dayjs(row.created_at).format("DD MMM YYYY");
+        return row.customer.mobile_number;
       },
     },
     {
       disableColumnMenu: true,
-      field: "name",
-      headerName: "Name",
+      field: "full_name",
+      headerName: "Customer Name",
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
-        return row.name || "-";
+        return row.customer.full_name || "-";
       },
     },
     {
       disableColumnMenu: true,
-      field: "eligible",
-      headerName: "Number of Customer",
-      minWidth: 160,
+      field: "email",
+      headerName: "Customer Email",
+      minWidth: 200,
+      flex: 1,
       valueGetter: (value, row) => {
-        return row.eligible || "0";
+        return row.customer.email || "";
       },
     },
     {
       disableColumnMenu: true,
-      field: "redeemed",
-      headerName: "Claimed",
-      minWidth: 80,
+      field: "shipping_address",
+      headerName: "Customer Delivery Address",
+      minWidth: 200,
+      flex: 1,
       valueGetter: (value, row) => {
-        return row.redeemed || "0";
+        return row.shipping_address?.full_address || "";
       },
     },
     {
       disableColumnMenu: true,
-      field: "delivered",
-      headerName: "Unclaimed",
-      minWidth: 80,
-      valueGetter: (value, row) => {
-        return row.delivered || "0";
-      },
-    },
-    {
-      disableColumnMenu: true,
-      field: "created_by",
-      headerName: "Created by",
+      field: "redeemed_at",
+      headerName: "Claim At",
       minWidth: 120,
       valueGetter: (value, row) => {
-        return row.created_by || "-";
+        return !!row.redeemed_at
+          ? dayjs(row.redeemed_at).format("DD MMM YYYY")
+          : "";
       },
     },
     {
       disableColumnMenu: true,
-      field: "gift_period",
-      headerName: "Gift Period",
+      field: "fulfillment_type",
+      headerName: "Claim Type",
       minWidth: 180,
       valueGetter: (value, row) => {
-        return `${dayjs(row.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(row.gift_valid_until).format("DD MMM YYYY")}`;
+        return row.fulfillment_type || "";
+      },
+    },
+    {
+      disableColumnMenu: true,
+      field: "gift_code",
+      headerName: "Gift Code",
+      align: "center",
+      headerAlign: "center",
+      width: 130,
+      renderCell: (params) => {
+        return params.row.digital_codes.length > 0 ? (
+          <Typography>View Gift Code</Typography>
+        ) : (
+          ""
+        );
+      },
+    },
+    {
+      disableColumnMenu: true,
+      field: "tracking_number",
+      headerName: "Tracking Number",
+      align: "center",
+      headerAlign: "center",
+      width: 180,
+      renderCell: (params) => {
+        return !!params.row.tracking_number ? (
+          <Typography>{params.row.tracking_number}</Typography>
+        ) : (
+          <Button>Fill Tracking Number</Button>
+        );
       },
     },
     {

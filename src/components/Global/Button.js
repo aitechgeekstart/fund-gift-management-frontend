@@ -5,10 +5,11 @@ import PropTypes from "prop-types";
 const StyledButton = styled((props) => (
   <Button {...props} size="small" fullWidth />
 ))(() => ({
-  fontSize: "14px",
+  fontSize: "12px",
+  fontWeight: "bold",
   textTransform: "none",
   minHeight: "33px",
-  padding: "9px",
+  padding: "5px",
   boxShadow: "none",
 }));
 
