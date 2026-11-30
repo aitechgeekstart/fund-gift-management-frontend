@@ -126,7 +126,7 @@ export default function Page() {
         startCountdown();
         const allParams = JSON.stringify({ user: { email: formData.email } });
         const response = await fetcherWithToken(
-          "api/v2/user/sessions/forgot_password",
+          "api/v1/user/sessions/forgot_password",
           {
             method: "POST",
             body: allParams,
@@ -161,7 +161,7 @@ export default function Page() {
         otp: formData.otp,
       });
       const response = await fetcherWithToken(
-        "api/v2/user/sessions/verify_otp",
+        "api/v1/user/sessions/verify_otp",
         {
           method: "POST",
           body: allParams,

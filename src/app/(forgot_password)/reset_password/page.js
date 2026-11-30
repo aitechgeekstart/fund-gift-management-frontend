@@ -91,7 +91,7 @@ export default function Page() {
         token: token,
       });
       const response = await fetcherWithToken(
-        "api/v2/user/sessions/set_password",
+        "api/v1/user/sessions/set_password",
         {
           method: "POST",
           body: allParams,
