@@ -20,11 +20,10 @@ export const convertToFormData = (
         val.forEach((file, attachmentKey) => {
           if (file instanceof File) {
             // In case add new Image (FormFile)
-            formData.append(`${formDataKey}`, file);
-            // formData.append(`${formDataKey}[][file]`, file);
-            // formData.append(`${formDataKey}[][action]`, "upload");
-            // formData.delete(`${formDataKey}[][${attachmentKey}][][src]`);
-            // formData.delete(`${formDataKey}[][${attachmentKey}][][index]`);
+            formData.append(`${formDataKey}[][file]`, file);
+            formData.append(`${formDataKey}[][action]`, "upload");
+            formData.delete(`${formDataKey}[][${attachmentKey}][][src]`);
+            formData.delete(`${formDataKey}[][${attachmentKey}][][index]`);
           } else {
             // In case edit file (Object param)
             const newFile = { ...file };

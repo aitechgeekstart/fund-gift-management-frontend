@@ -34,7 +34,6 @@ export default function Page() {
     const response = await fetcherWithToken("/api/v1/user/gift_campaigns", {
       method: "POST",
       body: allParams,
-      is_form_data: true,
     });
 
     if (response && response.success) {

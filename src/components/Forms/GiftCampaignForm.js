@@ -204,15 +204,15 @@ export default function GiftCampaignForm(props) {
         digital_enabled: formData.digital_enabled,
         physical_enabled: formData.physical_enabled,
       };
-      if (!!formData.images[0]?.url) {
+      if (!!formData.image) {
+        _params["images"] = [formData.image];
+      } else if (!!formData.images && !!formData.images[0]?.url) {
         const file = await urlToFile(
           formData.images[0].url,
           formData.images[0].name,
           formData.images[0].content_type,
         );
         _params["images"] = file;
-      } else {
-        _params["images"] = [formData.image];
       }
       if (formData.digital_enabled) {
         _params = {
