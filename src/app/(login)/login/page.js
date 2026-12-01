@@ -178,7 +178,7 @@ export default function Page() {
             </Typography>
             <Box sx={{ mt: 1 }}>
               {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
-              <Grid container>
+              <Grid container spacing={1}>
                 <Grid size={12}>
                   <FormLabel required>Email</FormLabel>
                 </Grid>
@@ -238,31 +238,32 @@ export default function Page() {
                     }}
                   />
                 </Grid>
-              </Grid>
+                <Grid size={12}>
+                  <Button
+                    type="submit"
+                    fullWidth
+                    onClick={handleLogin}
+                    disabled={
+                      !(
+                        loginForm.email.length > 0 &&
+                        loginForm.password.length > 0
+                      )
+                    }
+                    loading={loading}
+                    loadingPosition="start"
+                    startIcon={<LoginIcon />}
+                    variant="contained"
+                    sx={{ my: 1 }}
+                  >
+                    SIGN IN
+                  </Button>
+                </Grid>
 
-              <Button
-                type="submit"
-                fullWidth
-                onClick={handleLogin}
-                disabled={
-                  !(loginForm.email.length > 0 && loginForm.password.length > 0)
-                }
-                loading={loading}
-                loadingPosition="start"
-                startIcon={<LoginIcon />}
-                variant="contained"
-                sx={{ my: 1 }}
-              >
-                SIGN IN
-              </Button>
-
-              <Grid
-                container
-                justifyContent={{ xs: "start", sm: "start", md: "end" }}
-              >
-                <LegacyNextLink href="/forgot_password">
-                  FORGOT PASSWORD
-                </LegacyNextLink>
+                <Grid size={12} container sx={{ justifyContent: "end" }}>
+                  <LegacyNextLink href="/forgot_password">
+                    FORGOT PASSWORD
+                  </LegacyNextLink>
+                </Grid>
               </Grid>
             </Box>
           </>

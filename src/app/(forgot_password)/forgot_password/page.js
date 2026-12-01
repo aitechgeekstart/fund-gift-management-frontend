@@ -183,7 +183,7 @@ export default function Page() {
   };
 
   const routerBack = () => {
-    window.location = "/login";
+    router.push("/login");
   };
 
   return (
@@ -195,6 +195,13 @@ export default function Page() {
       sx={{
         borderRadius: 2,
         border: "1px solid #e0e0e0",
+        display: "flex",
+        justifyContent: "center",
+        minHeight: "100dvh",
+        width: "100%",
+        maxWidth: 800,
+        mx: "auto",
+        boxSizing: "border-box",
       }}
     >
       {hasOtp ? (
@@ -234,8 +241,8 @@ export default function Page() {
               fontWeight: 400,
             }}
           >
-            We've sent a verification code to your email. Enter it below to
-            continue.
+            {`We've sent a verification code to your email. Enter it below to
+              continue.`}
           </Typography>
           <Box sx={{ mt: 4 }}>
             {errorMessage && (
@@ -304,7 +311,8 @@ export default function Page() {
         <Box
           sx={{
             my: 8,
-            mx: 10,
+            mx: { xs: 3, sm: 6, md: 10 },
+            width: "100%",
             display: "flex",
             flexDirection: "column",
             alignItems: "stretch",
