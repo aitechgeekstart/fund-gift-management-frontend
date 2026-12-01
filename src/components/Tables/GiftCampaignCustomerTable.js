@@ -26,6 +26,7 @@ export default function GiftCampaignCustomerTable(props) {
     deliver,
     handleUpdate,
     resendDelivery,
+    messageTemplate,
   } = props;
   const { can } = useAuth();
   const [openModal, setOpenModal] = useState(false);
@@ -121,7 +122,7 @@ export default function GiftCampaignCustomerTable(props) {
       headerName: "Customer Phone",
       minWidth: 150,
       valueGetter: (value, row) => {
-        return row.customer.mobile_number;
+        return row.customer?.mobile_number || "-";
       },
     },
     {
@@ -131,7 +132,7 @@ export default function GiftCampaignCustomerTable(props) {
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
-        return row.customer.full_name || "-";
+        return row.customer?.full_name || "-";
       },
     },
     {
@@ -141,7 +142,7 @@ export default function GiftCampaignCustomerTable(props) {
       minWidth: 200,
       flex: 1,
       valueGetter: (value, row) => {
-        return row.customer.email || "";
+        return row.customer?.email || "-";
       },
     },
     {
@@ -151,7 +152,7 @@ export default function GiftCampaignCustomerTable(props) {
       minWidth: 200,
       flex: 1,
       valueGetter: (value, row) => {
-        return row.shipping_address?.full_address || "";
+        return row.shipping_address?.full_address || "-";
       },
     },
     {
@@ -162,7 +163,7 @@ export default function GiftCampaignCustomerTable(props) {
       valueGetter: (value, row) => {
         return !!row.redeemed_at
           ? dayjs(row.redeemed_at).format("DD MMM YYYY")
-          : "";
+          : "-";
       },
     },
     {
@@ -171,7 +172,7 @@ export default function GiftCampaignCustomerTable(props) {
       headerName: "Claim Type",
       minWidth: 180,
       valueGetter: (value, row) => {
-        return row.fulfillment_type || "";
+        return row.fulfillment_type || "-";
       },
     },
     {
@@ -185,7 +186,7 @@ export default function GiftCampaignCustomerTable(props) {
         return params.row.digital_codes.length > 0 ? (
           <Typography>View Gift Code</Typography>
         ) : (
-          ""
+          "-"
         );
       },
     },
@@ -197,6 +198,7 @@ export default function GiftCampaignCustomerTable(props) {
       headerAlign: "center",
       width: 180,
       renderCell: (params) => {
+        if (params.row.status !== "redeemed") return "-";
         return !!params.row.tracking_number ? (
           <Typography>{params.row.tracking_number}</Typography>
         ) : (
@@ -231,77 +233,79 @@ export default function GiftCampaignCustomerTable(props) {
           rows={data}
           setSortModel={setSortModel}
         />
-        <Modal
-          open={openModal}
-          handleCloseModal={handleCloseDeliverForm}
-          width="500px"
-          title={`Preview Message : ${currentData.fulfillment_type === "physical" ? "Post" : "Digital"}`}
-        >
-          <Grid container spacing={2}>
-            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
-              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-                <Typography variant="body" color="primary">
-                  Customer :{" "}
-                  <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
-                </Typography>
+        {openModal && (
+          <Modal
+            open={openModal}
+            handleCloseModal={handleCloseDeliverForm}
+            width="500px"
+            title={`Preview Message : ${currentData.fulfillment_type === "physical" ? "Post" : "Digital"}`}
+          >
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+                <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                  <Typography variant="body" color="primary">
+                    Customer :{" "}
+                    <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
+                  </Typography>
+                </Grid>
               </Grid>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
-              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-                <FormLabel>Preview Message</FormLabel>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+                <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                  <FormLabel>Preview Message</FormLabel>
+                </Grid>
+                <Grid
+                  size={{ xs: 12, sm: 12, md: 12 }}
+                  sx={{
+                    border: "1px solid #d6d6d6",
+                    borderRadius: "5px",
+                    padding: "10px",
+                  }}
+                >
+                  <Typography variant="body" color="primary">
+                    {
+                      messageTemplate[
+                        `${currentData.fulfillment_type}_delivery`
+                      ].line_text
+                    }
+                  </Typography>
+                </Grid>
               </Grid>
-              <Grid
-                size={{ xs: 12, sm: 12, md: 12 }}
-                sx={{
-                  border: "1px solid #d6d6d6",
-                  borderRadius: "5px",
-                  padding: "10px",
-                }}
-              >
-                <Typography variant="body" color="primary">
-                  ขอบคุณสำหรับการยืนยันข้อมูล ทางฝ่ายบริการลูกค้าจะทำการโทรติดต่อท่านภายใน 3
-                  วันทำการ เพื่อยืนยันที่อยู่ในการจัดส่ง Central Gift Voucher มูลค่า xxx บาท
-                  ให้แก่ท่าน และขอให้ปีใหม่นี้เป็นปีแห่งความมั่งคั่งที่เพิ่มพูน ความสำเร็จที่ยั่งยืน
-                  และช่วงเวลาอันมีค่าสำหรับทุกสิ่งที่ท่านรัก สุขสันต์ปีใหม่ 2027
-                  ด้วยความปรารถนาดีจาก Pine Wealth
-                </Typography>
-              </Grid>
-            </Grid>
 
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-              <Button
-                variant="outlined"
-                color="primary"
-                onClick={handleCloseDeliverForm}
-              >
-                Cancel
-              </Button>
+              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                <Button
+                  variant="outlined"
+                  color="primary"
+                  onClick={handleCloseDeliverForm}
+                >
+                  Cancel
+                </Button>
+              </Grid>
+              {currentData.delivery_send_count < 1 ? (
+                <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    loading={loading}
+                    onClick={handleDeliver}
+                  >
+                    Send Message to Customer LINE
+                  </Button>
+                </Grid>
+              ) : (
+                <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    loading={loading}
+                    onClick={handleResendDelivery}
+                  >
+                    Send Message to Customer LINE
+                  </Button>
+                </Grid>
+              )}
             </Grid>
-            {currentData.delivery_send_count < 1 ? (
-              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-                <Button
-                  color="primary"
-                  variant="contained"
-                  loading={loading}
-                  onClick={handleDeliver}
-                >
-                  Send Message to Customer LINE
-                </Button>
-              </Grid>
-            ) : (
-              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-                <Button
-                  color="primary"
-                  variant="contained"
-                  loading={loading}
-                  onClick={handleResendDelivery}
-                >
-                  Send Message to Customer LINE
-                </Button>
-              </Grid>
-            )}
-          </Grid>
-        </Modal>
+          </Modal>
+        )}
 
         <Modal
           open={openTrackingFormModal}

@@ -86,8 +86,10 @@ const theme = createTheme({
     htmlFontSize: 14,
     fontSize: 14,
     contrastText: "#3D3D3D",
-    body1: { fontSize: "14px" },
-    body2: { fontSize: "12px" },
+    body: { fontSize: "14px" },
+    body1: { fontSize: "16px" },
+    body2: { fontSize: "14px" },
+    caption: { fontSize: "12px" },
   },
   spacing: (factor) => {
     const spacingMap = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };

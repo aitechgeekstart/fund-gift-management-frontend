@@ -11,7 +11,6 @@ import CustomerListInfo from "@/components/Info/CustomerListInfo";
 import DigitalMessageInfo from "@/components/Info/DigitalMessageInfo";
 import GiftCampaignInfo from "@/components/Info/GiftCampaignInfo";
 import PostMessageInfo from "@/components/Info/PostMessageInfo";
-import dayjs from "@/helpers/dayjs";
 import { useApplicationConfig } from "@/hooks/use-application-config";
 import { useAuth } from "@/hooks/use-auth";
 import { useGiftCampaignCustomers } from "@/swr/use-gift-campaign-customers";
@@ -313,8 +312,8 @@ export default function Page() {
           digitalStockRedeemed={data.stock.digital.redeemed}
           physicalStockLimit={data.stock.physical.limit}
           physicalStockRedeemed={data.stock.physical.redeemed}
-          detail={data.detail}
-          giftPeriod={`${dayjs(data.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(data.gift_valid_until).format("DD MMM YYYY")}`}
+          detail={data.description}
+          giftPeriod={data.giftPeriod()}
           createdAt={data.created_at}
           createdBy={data.created_by}
           publish={publish}
@@ -364,6 +363,7 @@ export default function Page() {
           setPaginationModel={setPaginationModel}
           deliver={deliver}
           resendDelivery={resendDelivery}
+          messageTemplate={data.message_templates}
           handleUpdate={updateGiftCampaignCustomer}
         />
       </Grid>

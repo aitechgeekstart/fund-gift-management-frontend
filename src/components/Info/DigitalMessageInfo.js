@@ -1,9 +1,16 @@
 "use client";
 import { Button, CardHeader } from "@/components/Global";
-import { useAuth } from "@/hooks/use-auth";
-import { Card, CardContent, Grid, Stack, Typography } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import TabContext from "@mui/lab/TabContext";
+import TabList from "@mui/lab/TabList";
+import TabPanel from "@mui/lab/TabPanel";
+import { Box, Card, CardContent, Grid, Stack, Tab } from "@mui/material";
+import { styled, useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { useState } from "react";
+
+const StyledTabPanel = styled(TabPanel)(() => ({
+  padding: "15px 0 0 0",
+}));
 
 export default function DigitalMessageInfo(props) {
   const {
@@ -16,7 +23,11 @@ export default function DigitalMessageInfo(props) {
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
-  const { can } = useAuth();
+  const [currentTab, setCurrentTab] = useState("customer");
+
+  const handleTabChange = (value) => {
+    setCurrentTab(value);
+  };
 
   const renderDigitalMessageAction = () => {
     return (
@@ -43,30 +54,29 @@ export default function DigitalMessageInfo(props) {
       />
       <CardContent>
         {matches && renderDigitalMessageAction()}
-        <Grid container spacing={2}>
-          <Grid size={12}>
-            <Typography
-              variant="body"
-              color="primary"
-              sx={{ fontWeight: "bold" }}
-            >
-              After Customer Claim
-            </Typography>
-            <Typography variant="body" color="grey" sx={{ fontWeight: "bold" }}>
-              Message From Admin Email After Claim
-            </Typography>
-          </Grid>
-          <Grid size={12} sx={{ whiteSpace: "pre" }}>
-            {redeemLineText}
-          </Grid>
-          <Grid size={12} sx={{ whiteSpace: "pre" }}>
-            {deliveryLineText}
-          </Grid>
-          <Grid size={12}>{subject}</Grid>
-          <Grid size={12} sx={{ whiteSpace: "pre" }}>
-            {body}
-          </Grid>
-        </Grid>
+        <Box sx={{ width: "100%", typography: "body" }}>
+          <TabContext value={currentTab}>
+            <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+              <TabList onChange={(e, value) => handleTabChange(value)}>
+                <Tab label="After Customer Claim" value="customer" />
+                <Tab label="Message From Admin" value="admin" />
+                <Tab label="Email After Claim" value="email" />
+              </TabList>
+            </Box>
+            <StyledTabPanel value="customer">{redeemLineText}</StyledTabPanel>
+            <StyledTabPanel value="admin">{deliveryLineText}</StyledTabPanel>
+            <StyledTabPanel value="email">
+              <Grid container spacing={1}>
+                <Grid size={12} sx={{ fontWeight: "bold" }}>
+                  {subject}
+                </Grid>
+                <Grid size={12} sx={{ whiteSpace: "pre" }}>
+                  {body}
+                </Grid>
+              </Grid>
+            </StyledTabPanel>
+          </TabContext>
+        </Box>
       </CardContent>
     </Card>
   );

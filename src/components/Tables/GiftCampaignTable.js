@@ -62,7 +62,7 @@ export default function GiftCampaignTable(props) {
       headerName: "Created Date",
       minWidth: 150,
       valueGetter: (value, row) => {
-        return dayjs(row.created_at).format("DD MMM YYYY");
+        return dayjs(row.created_at).format("DD MMM YYYY HH:mm");
       },
     },
     {

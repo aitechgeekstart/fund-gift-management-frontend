@@ -192,7 +192,7 @@ export default function GiftCampaignInfo(props) {
               </Box>
               <Box>
                 <Typography variant="body" color="primary">
-                  {dayjs(createdAt).format("DD MMM YYYY")}
+                  {dayjs(createdAt).format("DD MMM YYYY HH:mm")}
                 </Typography>
               </Box>
             </Grid>

@@ -17,6 +17,7 @@ export default function CustomerListInfo(props) {
     paginationModel,
     setPaginationModel,
     handleUpdate,
+    messageTemplate,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
@@ -50,7 +51,7 @@ export default function CustomerListInfo(props) {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderCustomerListAction()}
-        title="Customer List : แสดงจำนวน Customer ใน List"
+        title={`Customer List : ${rowCount}`}
         actionWidth="50%"
       />
       <CardContent>
@@ -64,6 +65,7 @@ export default function CustomerListInfo(props) {
           setPaginationModel={setPaginationModel}
           deliver={deliver}
           resendDelivery={resendDelivery}
+          messageTemplate={messageTemplate}
           handleUpdate={handleUpdate}
         />
       </CardContent>
