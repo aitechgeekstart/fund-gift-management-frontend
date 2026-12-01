@@ -8,6 +8,9 @@ const StyledChip = styled((props) => <Chip {...props} />)((props) => ({
     width: "100%",
     textAlign: "center",
   }),
+  "& .MuiChip-label": {
+    fontSize: "12px",
+  },
 }));
 
 export default function StatusLabel(props) {
@@ -28,27 +31,17 @@ export default function StatusLabel(props) {
   };
   const statusColor = () => {
     switch (label?.toLowerCase()) {
-      case "active":
-      case "approved":
-      case "confirmed":
-      case "complete":
+      case "published":
         return "success";
-      case "pending":
-      case "waiting":
+      case "revoked":
         return "warning";
       case "completed":
-      case "submitted_to_fund_connext":
         return "primary";
       case "inactive":
       case "deleted":
       case "cancelled":
       case "rejected":
-      case "error_from_fund_connext":
         return "error";
-      case "draft":
-      case "created":
-      case "disapproved":
-        return "grey";
       default:
         return color;
     }

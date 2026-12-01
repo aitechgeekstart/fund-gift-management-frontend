@@ -2,7 +2,7 @@ import { DataGrid, LoadingScreen, StatusLabel } from "@/components/Global";
 import dayjs from "@/helpers/dayjs";
 import { useAuth } from "@/hooks/use-auth";
 import FeedIcon from "@mui/icons-material/Feed";
-import { Box, Grid, Tooltip } from "@mui/material";
+import { Box, Tooltip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { isEmpty } from "lodash";
 
@@ -19,16 +19,6 @@ export default function GiftCampaignTable(props) {
 
   if (loading && isEmpty(data)) {
     return <LoadingScreen />;
-  } else if (isEmpty(data)) {
-    return (
-      <Grid
-        container
-        direction="row"
-        sx={{ mt: 2, justifyContent: "center", alignItems: "center" }}
-      >
-        <Grid size={12}>No Data</Grid>
-      </Grid>
-    );
   }
 
   const columns = [
@@ -115,7 +105,7 @@ export default function GiftCampaignTable(props) {
       disableColumnMenu: true,
       field: "gift_period",
       headerName: "Gift Period",
-      minWidth: 180,
+      minWidth: 220,
       valueGetter: (value, row) => {
         return `${dayjs(row.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(row.gift_valid_until).format("DD MMM YYYY")}`;
       },
@@ -128,7 +118,19 @@ export default function GiftCampaignTable(props) {
       headerAlign: "center",
       width: 130,
       renderCell: (params) => {
-        return <StatusLabel label={params.row.status} />;
+        return (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+              height: "100%",
+            }}
+          >
+            <StatusLabel label={params.row.status} />
+          </Box>
+        );
       },
     },
   ];

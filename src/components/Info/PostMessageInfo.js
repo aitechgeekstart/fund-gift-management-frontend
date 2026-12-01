@@ -1,5 +1,6 @@
 "use client";
-import { Button, CardHeader } from "@/components/Global";
+import TemplateForm from "@/components/Forms/TemplateForm";
+import { Button, CardHeader, Modal } from "@/components/Global";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
@@ -19,14 +20,35 @@ export default function PostMessageInfo(props) {
     body,
     deliveryLineText,
     redeemLineText,
-    openMessageModal,
+    submitMessage,
+    messageTemplate,
+    loading,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
   const [currentTab, setCurrentTab] = useState("customer");
+  const [openPhysicalMessageModal, setOpenPhysicalMessageModal] =
+    useState(false);
 
   const handleTabChange = (value) => {
     setCurrentTab(value);
+  };
+
+  const handleOpenPhysicalMessage = () => {
+    setOpenPhysicalMessageModal(true);
+  };
+
+  const handleClosePhysicalMessage = () => {
+    setOpenPhysicalMessageModal(false);
+  };
+
+  const handleSubmitMessage = async (_params) => {
+    const success = await submitMessage({
+      message_templates: { ...messageTemplate, ..._params },
+    });
+    if (success) {
+      handleClosePhysicalMessage();
+    }
   };
 
   const renderPostMessageAction = () => {
@@ -37,7 +59,7 @@ export default function PostMessageInfo(props) {
           variant="contained"
           color="secondary"
           sx={{ width: "150px" }}
-          onClick={openMessageModal}
+          onClick={handleOpenPhysicalMessage}
         >
           Update Message
         </Button>
@@ -54,17 +76,39 @@ export default function PostMessageInfo(props) {
       />
       <CardContent>
         {matches && renderPostMessageAction()}
-        <Box sx={{ width: "100%", typography: "body" }}>
+        <Box sx={{ width: "100%" }}>
           <TabContext value={currentTab}>
             <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-              <TabList onChange={(e, value) => handleTabChange(value)}>
+              <TabList
+                onChange={(e, value) => handleTabChange(value)}
+                sx={{
+                  "& .MuiTab-root": {
+                    fontSize: "14px",
+                    padding: "12px 16px",
+                    minHeight: "48px",
+                    textTransform: "none",
+                    color: (theme) => theme.palette.primary.main,
+                  },
+                  "& .Mui-selected": {
+                    color: (theme) => theme.palette.primary.main,
+                    fontWeight: 600,
+                  },
+                  "& .MuiTabs-indicator": {
+                    height: 2,
+                  },
+                }}
+              >
                 <Tab label="After Customer Claim" value="customer" />
                 <Tab label="Message From Admin" value="admin" />
                 <Tab label="Email After Claim" value="email" />
               </TabList>
             </Box>
-            <StyledTabPanel value="customer">{redeemLineText}</StyledTabPanel>
-            <StyledTabPanel value="admin">{deliveryLineText}</StyledTabPanel>
+            <StyledTabPanel value="customer">
+              <Box sx={{ whiteSpace: "pre" }}>{redeemLineText}</Box>
+            </StyledTabPanel>
+            <StyledTabPanel value="admin">
+              <Box sx={{ whiteSpace: "pre" }}>{deliveryLineText}</Box>
+            </StyledTabPanel>
             <StyledTabPanel value="email">
               <Grid container spacing={1}>
                 <Grid size={12} sx={{ fontWeight: "bold" }}>
@@ -78,6 +122,21 @@ export default function PostMessageInfo(props) {
           </TabContext>
         </Box>
       </CardContent>
+
+      <Modal
+        open={openPhysicalMessageModal}
+        handleCloseModal={handleClosePhysicalMessage}
+        width="500px"
+        title="Update Message (Post)"
+      >
+        <TemplateForm
+          type="physical"
+          routerBack={handleClosePhysicalMessage}
+          submit={handleSubmitMessage}
+          loading={loading}
+          initialData={messageTemplate}
+        />
+      </Modal>
     </Card>
   );
 }

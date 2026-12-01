@@ -32,6 +32,7 @@
     "@next/third-parties": "^16.2.1",
     "dayjs": "^1.11.19",
     "dotenv": "^17.3.1",
+    "exceljs": "^4.4.0",
     "lodash": "^4.17.23",
     "next": "16.4.6",
     "notistack": "^3.0.2",

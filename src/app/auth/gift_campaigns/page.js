@@ -4,11 +4,16 @@ import GiftCampaignTable from "@/components/Tables/GiftCampaignTable";
 import { useApplicationConfig } from "@/hooks/use-application-config";
 import { useAuth } from "@/hooks/use-auth";
 import { useGiftCampaigns } from "@/swr/use-gift-campaigns";
+import TabPanel from "@mui/lab/TabPanel";
 import { Card, CardContent, Grid } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
+import { styled, useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useEffect, useState } from "react";
 import { useImmer } from "use-immer";
+
+const StyledTabPanel = styled(TabPanel)(() => ({
+  padding: "15px 0 0 0",
+}));
 
 const defaultFilters = {
   q: "",
@@ -23,6 +28,7 @@ export default function Page() {
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
   const [filters, setFilters] = useImmer(defaultFilters);
+  const [currentTab, setCurrentTab] = useState("ongoing");
   const [sortModel, setSortModel] = useState({});
   const [paginationModel, setPaginationModel] = useState({
     pageSize: 20,
@@ -35,6 +41,12 @@ export default function Page() {
     q: filters.q,
     sort_field: sortModel?.field,
     sort_order: sortModel?.sort,
+    ...(currentTab === "ongoing" && {
+      ongoing: true,
+    }),
+    ...(currentTab === "ended" && {
+      ended: true,
+    }),
   });
 
   useEffect(() => {
@@ -77,15 +89,34 @@ export default function Page() {
       <CardContent>
         {matches && renderAction()}
         <Grid container spacing={1}>
+          <Grid size={12} sx={{ display: "flex", gap: 1 }}>
+            <Button
+              variant={currentTab === "ongoing" ? "contained" : "outlined"}
+              sx={{ width: "180px", py: "10px" }}
+              onClick={() => setCurrentTab("ongoing")}
+            >
+              Claimable
+            </Button>
+            <Button
+              variant={currentTab === "ended" ? "contained" : "outlined"}
+              sx={{ width: "180px", py: "10px" }}
+              onClick={() => setCurrentTab("ended")}
+            >
+              Claim Period Ended
+            </Button>
+          </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
             <Search
+              initialData={filters.q}
               setSearchTerm={(value) => onFiltersChange("q", value)}
               setPaginationModel={setPaginationModel}
               pageSize={paginationModel.pageSize}
+              xs={12}
+              sm={12}
               md={12}
             />
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid size={{ xs: 12, sm: 3, md: 3 }}>
             <DatePicker
               type="date"
               isClearable
@@ -95,7 +126,7 @@ export default function Page() {
               onChange={(e) => onFiltersChange("starts_at", e)}
             />
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid size={{ xs: 12, sm: 3, md: 3 }}>
             <DatePicker
               type="date"
               isClearable

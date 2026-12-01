@@ -17,7 +17,7 @@ const StyledTextField = styled(TextField, {
   },
   input: {
     color: theme.palette.contrastText.default,
-    padding: "11px 10px !important",
+    padding: "8px 8px !important",
   },
   ".Mui-disabled": {
     backgroundColor: theme.palette.grey[100],

@@ -4,7 +4,6 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
 import dayjs from "dayjs";
-
 import PropTypes from "prop-types";
 import { useState } from "react";
 
@@ -50,13 +49,17 @@ const CustomDatePicker = ({
             sx: {
               margin: 0,
               fontSize: "14px",
+              "& .MuiPickersInputBase-input": {
+                fontSize: "14px",
+                color: "#3D3D3D",
+              },
               textarea: {
                 color: "#3D3D3D",
                 padding: "3px 8px !important",
               },
               input: {
                 color: "#3D3D3D",
-                padding: "11px 10px !important",
+                padding: "8px 8px !important",
               },
               ".Mui-disabled": {
                 backgroundColor: "#F5F5F5",
@@ -71,7 +74,19 @@ const CustomDatePicker = ({
                 padding: 0,
               },
               ".MuiPickersSectionList-root": {
-                padding: "11px 0",
+                fontSize: "14px",
+                padding: "9.5px 0",
+              },
+              "& .MuiPickersSectionList-section": {
+                fontSize: "14px",
+              },
+              // Label
+              "& .MuiInputLabel-root": {
+                fontSize: "14px",
+              },
+              // Helper Text
+              "& .MuiFormHelperText-root": {
+                fontSize: "12px",
               },
             },
 

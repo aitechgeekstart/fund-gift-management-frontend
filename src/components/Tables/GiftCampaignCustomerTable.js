@@ -12,8 +12,13 @@ import { useAuth } from "@/hooks/use-auth";
 import SendIcon from "@mui/icons-material/Send";
 import { Box, Grid, Tooltip, Typography } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
-import { isEmpty } from "lodash";
+import { clone, fill, isEmpty } from "lodash";
 import { useState } from "react";
+
+const defaultGiftCodeObj = {
+  mobile_number: "",
+  digital_codes: [],
+};
 
 export default function GiftCampaignCustomerTable(props) {
   const {
@@ -31,8 +36,22 @@ export default function GiftCampaignCustomerTable(props) {
   const { can } = useAuth();
   const [openModal, setOpenModal] = useState(false);
   const [openTrackingFormModal, setOpenTrackingFormModal] = useState(false);
+  const [openGiftCodeModal, setOpenGiftCodeModal] = useState(false);
+  const [openGiftCodeFormModal, setOpenGiftCodeFormModal] = useState(false);
   const [currentData, setCurrentData] = useState({});
+  const [giftCodeObj, setGiftCodeObj] = useState(defaultGiftCodeObj);
+  const [giftCodeForm, setGiftCodeForm] = useState([]);
   const [trackingNumber, setTrackingNumber] = useState("");
+
+  if (loading && isEmpty(data)) {
+    return <LoadingScreen />;
+  }
+
+  const onGiftCodeFormChange = (index, value) => {
+    const newData = clone(giftCodeForm);
+    newData[index] = value;
+    setGiftCodeForm(newData);
+  };
 
   const handleOpenDeliverForm = (row) => {
     setCurrentData(row);
@@ -53,6 +72,29 @@ export default function GiftCampaignCustomerTable(props) {
   const handleCloseTrackingFormModal = () => {
     setOpenTrackingFormModal(false);
     setTrackingNumber("");
+  };
+
+  const handleOpenGiftCodeModal = (obj) => {
+    setGiftCodeObj(obj);
+    setOpenGiftCodeModal(true);
+  };
+
+  const handleCloseGiftCodeModal = () => {
+    setOpenGiftCodeModal(false);
+    setGiftCodeObj(defaultGiftCodeObj);
+  };
+
+  const handleOpenGiftCodeFormModal = (obj) => {
+    const totalRow = obj.digital_gifts_per_redemption || 1;
+    const newData = fill(Array(totalRow - obj.digital_codes.length), "");
+    setGiftCodeForm(obj.digital_codes.concat(newData));
+    setGiftCodeObj(obj);
+    setOpenGiftCodeFormModal(true);
+  };
+
+  const handleCloseGiftCodeFormModal = () => {
+    setOpenGiftCodeFormModal(false);
+    setGiftCodeObj(defaultGiftCodeObj);
   };
 
   const handleDeliver = async () => {
@@ -79,19 +121,19 @@ export default function GiftCampaignCustomerTable(props) {
     }
   };
 
-  if (loading && isEmpty(data)) {
-    return <LoadingScreen />;
-  } else if (isEmpty(data)) {
-    return (
-      <Grid
-        container
-        direction="row"
-        sx={{ mt: 2, justifyContent: "center", alignItems: "center" }}
-      >
-        <Grid size={12}>No Data</Grid>
-      </Grid>
-    );
-  }
+  const handleUpdateGiftCodes = async () => {
+    const _params = {
+      digital_codes: giftCodeForm,
+      tracking_number: giftCodeObj.tracking_number,
+      sales_handover: false,
+    };
+    const success = await handleUpdate(giftCodeObj.id, {
+      gift_campaign_customer: _params,
+    });
+    if (success) {
+      handleCloseGiftCodeFormModal();
+    }
+  };
 
   const columns = [
     {
@@ -139,7 +181,7 @@ export default function GiftCampaignCustomerTable(props) {
       disableColumnMenu: true,
       field: "email",
       headerName: "Customer Email",
-      minWidth: 200,
+      minWidth: 250,
       flex: 1,
       valueGetter: (value, row) => {
         return row.customer?.email || "-";
@@ -147,12 +189,12 @@ export default function GiftCampaignCustomerTable(props) {
     },
     {
       disableColumnMenu: true,
-      field: "shipping_address",
+      field: "mailing_address",
       headerName: "Customer Delivery Address",
-      minWidth: 200,
+      minWidth: 300,
       flex: 1,
       valueGetter: (value, row) => {
-        return row.shipping_address?.full_address || "-";
+        return row.mailing_address?.full_address || "-";
       },
     },
     {
@@ -183,11 +225,65 @@ export default function GiftCampaignCustomerTable(props) {
       headerAlign: "center",
       width: 130,
       renderCell: (params) => {
-        return params.row.digital_codes.length > 0 ? (
-          <Typography>View Gift Code</Typography>
-        ) : (
-          "-"
-        );
+        if (params.row.digital_codes.length > 0) {
+          return (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "100%",
+                height: "100%",
+              }}
+            >
+              <Typography
+                variant="body"
+                color="primary"
+                sx={{ textDecoration: "underline", cursor: "pointer" }}
+                onClick={() =>
+                  handleOpenGiftCodeModal({
+                    mobile_number: params.row.mobile_number,
+                    digital_codes: params.row.digital_codes,
+                  })
+                }
+              >
+                View Gift Code
+              </Typography>
+            </Box>
+          );
+        } else if (params.row.fulfillment_type === "digital") {
+          return (
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "100%",
+                height: "100%",
+              }}
+            >
+              <Typography
+                variant="body"
+                color="primary"
+                sx={{ textDecoration: "underline", cursor: "pointer" }}
+                onClick={() =>
+                  handleOpenGiftCodeFormModal({
+                    id: params.id,
+                    mobile_number: params.row.mobile_number,
+                    digital_codes: params.row.digital_codes,
+                    digital_gifts_per_redemption:
+                      params.digital_gifts_per_redemption,
+                    tracking_number: params.tracking_number,
+                  })
+                }
+              >
+                Fill Gift Code
+              </Typography>
+            </Box>
+          );
+        } else {
+          return "-";
+        }
       },
     },
     {
@@ -200,7 +296,17 @@ export default function GiftCampaignCustomerTable(props) {
       renderCell: (params) => {
         if (params.row.status !== "redeemed") return "-";
         return !!params.row.tracking_number ? (
-          <Typography>{params.row.tracking_number}</Typography>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+              height: "100%",
+            }}
+          >
+            <Typography variant="body">{params.row.tracking_number}</Typography>
+          </Box>
         ) : (
           <Button onClick={() => handleOpenTrackingFormModal(params.row)}>
             Fill Tracking Number
@@ -216,7 +322,19 @@ export default function GiftCampaignCustomerTable(props) {
       headerAlign: "center",
       width: 130,
       renderCell: (params) => {
-        return <StatusLabel label={params.row.status} />;
+        return (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+              height: "100%",
+            }}
+          >
+            <StatusLabel label={params.row.status} />
+          </Box>
+        );
       },
     },
   ];
@@ -341,6 +459,121 @@ export default function GiftCampaignCustomerTable(props) {
                 variant="contained"
                 loading={loading}
                 onClick={handleUpdateTracking}
+              >
+                Save
+              </Button>
+            </Grid>
+          </Grid>
+        </Modal>
+
+        <Modal
+          open={openGiftCodeModal}
+          handleCloseModal={handleCloseGiftCodeModal}
+          width="500px"
+          title={`Gift Code for : ${giftCodeObj.mobile_number}`}
+        >
+          <Grid container spacing={2}>
+            <Grid size={12}>
+              <Typography
+                variant="body1"
+                color="primary"
+                sx={{ fontWeight: "bold" }}
+              >
+                This is gift code for customer to claim
+              </Typography>
+            </Grid>
+
+            {giftCodeObj.digital_codes.map((row, index) => (
+              <Grid size={12} key={index} container spacing={1}>
+                <Grid size={12}>
+                  <Typography
+                    variant="body2"
+                    color="primary"
+                    sx={{ fontWeight: "bold" }}
+                  >
+                    {`Gift code #${index + 1}`}
+                  </Typography>
+                </Grid>
+                <Grid size={12}>
+                  <Typography variant="body" color="primary">
+                    {row}
+                  </Typography>
+                </Grid>
+              </Grid>
+            ))}
+
+            <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+              <Button
+                variant="outlined"
+                color="grey"
+                onClick={handleCloseGiftCodeModal}
+              >
+                Close
+              </Button>
+            </Grid>
+          </Grid>
+        </Modal>
+
+        <Modal
+          open={openGiftCodeFormModal}
+          handleCloseModal={handleCloseGiftCodeFormModal}
+          width="500px"
+          title={`Gift Code for : ${giftCodeObj.mobile_number}`}
+        >
+          <Grid container spacing={2}>
+            <Grid size={12} sx={{ display: "flex", gap: 1 }}>
+              <Typography
+                variant="body1"
+                color="primary"
+                sx={{ fontWeight: "bold" }}
+              >
+                All gift code must fill
+              </Typography>
+              <Typography
+                variant="body1"
+                color="error"
+                sx={{ fontWeight: "bold" }}
+              >
+                {`* (${giftCodeObj.digital_codes.length}/${giftCodeObj.digital_gifts_per_redemption})`}
+              </Typography>
+            </Grid>
+
+            {giftCodeForm.map((row, index) => (
+              <Grid size={12} key={index} container spacing={1}>
+                <Grid size={12}>
+                  <Typography
+                    variant="body2"
+                    color="primary"
+                    sx={{ fontWeight: "bold" }}
+                  >
+                    {`Gift code #${index + 1}`}
+                  </Typography>
+                </Grid>
+                <Grid size={12}>
+                  <TextField
+                    value={row}
+                    onChange={(e) =>
+                      onGiftCodeFormChange(index, e.target.value)
+                    }
+                  />
+                </Grid>
+              </Grid>
+            ))}
+
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+              <Button
+                variant="outlined"
+                color="grey"
+                onClick={handleCloseGiftCodeFormModal}
+              >
+                Close
+              </Button>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+              <Button
+                color="primary"
+                variant="contained"
+                onClick={handleUpdateGiftCodes}
               >
                 Save
               </Button>

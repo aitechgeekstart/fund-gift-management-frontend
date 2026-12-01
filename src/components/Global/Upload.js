@@ -173,7 +173,7 @@ export default function Upload(props) {
           loading={loading}
           sx={{
             minWidth: minWidth ? minWidth : "100%",
-            minHeight: icon ? "111.62px" : "",
+            minHeight: icon ? "222px" : "",
             flexDirection: minWidth ? "none" : "column",
             ...customStyle,
           }}

@@ -70,7 +70,17 @@ export default function GiftCampaignInfo(props) {
               </Typography>
             </Grid>
             <Grid size={4}>
-              <StatusLabel label={status} />
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "end",
+                  width: "100%",
+                  height: "100%",
+                }}
+              >
+                <StatusLabel label={status} />
+              </Box>
             </Grid>
           </Grid>
 

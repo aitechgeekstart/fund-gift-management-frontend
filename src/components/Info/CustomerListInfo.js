@@ -1,26 +1,143 @@
 "use client";
-import { Button, CardHeader } from "@/components/Global";
+import {
+  Button,
+  CardHeader,
+  FormLabel,
+  Modal,
+  TextField,
+  Upload,
+} from "@/components/Global";
 import GiftCampaignCustomerTable from "@/components/Tables/GiftCampaignCustomerTable";
-import { Card, CardContent, Stack } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import {
+  Card,
+  CardContent,
+  FormHelperText,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import Excel from "exceljs";
+import { compact, flattenDeep, isArray } from "lodash";
+import { useSnackbar } from "notistack";
+import { useState } from "react";
+import { useImmer } from "use-immer";
 
 export default function CustomerListInfo(props) {
   const {
     data,
     loading,
+    loadingButton,
     rowCount,
-    openCustomerForm,
     deliver,
     resendDelivery,
     setSortModel,
     paginationModel,
     setPaginationModel,
-    handleUpdate,
+    updateGiftCampaignCustomer,
     messageTemplate,
+    bulkCreateCustomer,
+    submitCustomer,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
+  const { enqueueSnackbar } = useSnackbar();
+  const [formData, setFormData] = useImmer({ mobile_number: "" });
+  const [error, setError] = useState({});
+  const [importExcelArr, setImportExcelArr] = useState([]);
+  const [openCustomerFormModal, setOpenCustomerFormModal] = useState(false);
+  const [openImportCustomerFormModal, setOpenImportCustomerFormModal] =
+    useState(false);
+
+  const validateForm = () => {
+    const keys = [
+      {
+        value: "mobile_number",
+        label: "Customer Phone Number",
+        required: true,
+      },
+    ];
+    let formError = {};
+    keys.forEach((k) => {
+      if (
+        k.required &&
+        (!formData[k.value] ||
+          isArray(formData[k.value] && formData[k.value].length === 0))
+      ) {
+        formError[k.value] = `${k.label} cannot be blank`;
+      }
+    });
+    setError(formError);
+    return Object.keys(formError).length < 1;
+  };
+
+  const onFormChange = (key, value) => {
+    setFormData((draft) => {
+      draft[key] = value;
+    });
+    if (Object.entries(error).length > 0) {
+      validateForm();
+    }
+  };
+
+  const handleOpenImportCustomerModal = () => {
+    setOpenImportCustomerFormModal(true);
+  };
+
+  const handleCloseImportCustomerModal = () => {
+    setOpenImportCustomerFormModal(false);
+    setImportExcelArr([]);
+  };
+
+  const handleOpenCustomerForm = () => {
+    setOpenCustomerFormModal(true);
+  };
+
+  const handleCloseCustomerForm = () => {
+    setOpenCustomerFormModal(false);
+  };
+
+  const handleRemoveImportExcelData = (data) => {
+    const _arr = importExcelArr.filter((x) => x !== data);
+    setImportExcelArr(_arr);
+  };
+
+  const uploadExcel = async (file) => {
+    if (!!file) {
+      const arrayBuffer = await file.arrayBuffer();
+      let workbook = new Excel.Workbook();
+
+      await workbook.xlsx.load(arrayBuffer).then((wb) => {
+        let worksheet = wb.worksheets[0];
+
+        const arr = worksheet._rows.map((x) => x.values);
+        const _arr = compact(flattenDeep(arr));
+        setImportExcelArr(_arr);
+      });
+    }
+  };
+
+  const handleBulkCreateCustomer = async () => {
+    const success = await bulkCreateCustomer(importExcelArr);
+    if (success) {
+      handleCloseImportCustomerModal();
+    }
+  };
+
+  const handleSubmitCustomer = async () => {
+    if (validateForm()) {
+      const success = await submitCustomer({ ...formData });
+      if (success) {
+        handleCloseCustomerForm();
+      }
+    } else {
+      enqueueSnackbar("Please recheck all required fields.", {
+        variant: "error",
+      });
+    }
+  };
 
   const renderCustomerListAction = () => {
     return (
@@ -29,9 +146,7 @@ export default function CustomerListInfo(props) {
           variant="contained"
           color="white"
           sx={{ width: "150px" }}
-          onClick={() => {
-            window.location = "/auth/gift_campaigns/new";
-          }}
+          onClick={handleOpenImportCustomerModal}
         >
           Import Customer
         </Button>
@@ -39,7 +154,7 @@ export default function CustomerListInfo(props) {
           variant="contained"
           color="secondary"
           sx={{ width: "150px" }}
-          onClick={openCustomerForm}
+          onClick={handleOpenCustomerForm}
         >
           Add Customer
         </Button>
@@ -66,9 +181,127 @@ export default function CustomerListInfo(props) {
           deliver={deliver}
           resendDelivery={resendDelivery}
           messageTemplate={messageTemplate}
-          handleUpdate={handleUpdate}
+          handleUpdate={updateGiftCampaignCustomer}
         />
       </CardContent>
+
+      <Modal
+        open={openImportCustomerFormModal}
+        handleCloseModal={handleCloseImportCustomerModal}
+        width="500px"
+        title="Import Customer"
+      >
+        <Grid container spacing={2}>
+          <Grid size={6}>
+            <Upload
+              type="xlsx"
+              label="Upload File"
+              updateToParent={uploadExcel}
+              variant="contained"
+              customStyle={{
+                width: "100%",
+                height: "31px",
+                marginTop: "3px",
+              }}
+              boxStyle={{ paddingTop: "0", width: "100%" }}
+              buttonPaddingLeft="0"
+            />
+            {!!error.file && (
+              <FormHelperText error sx={{ marginLeft: "16px" }}>
+                {error.file}
+              </FormHelperText>
+            )}
+          </Grid>
+          <Grid size={12}>
+            <Typography
+              color="primary"
+              sx={{ fontWeight: "bold", paddingLeft: "33px" }}
+            >
+              Customer Phone Number
+            </Typography>
+          </Grid>
+
+          {importExcelArr.map((row, index) => (
+            <Grid
+              size={12}
+              key={index}
+              container
+              sx={{ display: "flex", gap: 1 }}
+            >
+              <DeleteIcon
+                color="error"
+                size="small"
+                onClick={() => handleRemoveImportExcelData(row)}
+                sx={{ cursor: "pointer" }}
+              />
+              {row}
+            </Grid>
+          ))}
+
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Button
+              variant="outlined"
+              color="grey"
+              onClick={handleCloseImportCustomerModal}
+            >
+              Cancel
+            </Button>
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Button
+              color="primary"
+              variant="contained"
+              loading={loadingButton}
+              onClick={handleBulkCreateCustomer}
+            >
+              Save
+            </Button>
+          </Grid>
+        </Grid>
+      </Modal>
+
+      <Modal
+        open={openCustomerFormModal}
+        handleCloseModal={handleCloseCustomerForm}
+        width="500px"
+        title="Add Customer"
+      >
+        <Grid container spacing={2}>
+          <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+              <FormLabel required>Customer Phone Number</FormLabel>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+              <TextField
+                helperText={error.mobile_number}
+                error={!!error.mobile_number}
+                value={formData.mobile_number || ""}
+                onChange={(e) => onFormChange("mobile_number", e.target.value)}
+              />
+            </Grid>
+          </Grid>
+
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Button
+              variant="outlined"
+              color="grey"
+              onClick={handleCloseCustomerForm}
+            >
+              Cancel
+            </Button>
+          </Grid>
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Button
+              color="primary"
+              variant="contained"
+              loading={loadingButton}
+              onClick={handleSubmitCustomer}
+            >
+              Save
+            </Button>
+          </Grid>
+        </Grid>
+      </Modal>
     </Card>
   );
 }
