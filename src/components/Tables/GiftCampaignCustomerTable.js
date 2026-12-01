@@ -10,14 +10,27 @@ import {
 import dayjs from "@/helpers/dayjs";
 import { useAuth } from "@/hooks/use-auth";
 import SendIcon from "@mui/icons-material/Send";
-import { Box, Grid, Tooltip, Typography } from "@mui/material";
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Tooltip,
+  Typography,
+} from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { clone, fill, isEmpty } from "lodash";
 import { useState } from "react";
+import { useImmer } from "use-immer";
 
 const defaultGiftCodeObj = {
   mobile_number: "",
   digital_codes: [],
+};
+
+const defaultTrackingData = {
+  tracking_number: "",
+  sales_handover: false,
 };
 
 export default function GiftCampaignCustomerTable(props) {
@@ -42,10 +55,17 @@ export default function GiftCampaignCustomerTable(props) {
   const [giftCodeObj, setGiftCodeObj] = useState(defaultGiftCodeObj);
   const [giftCodeForm, setGiftCodeForm] = useState([]);
   const [trackingNumber, setTrackingNumber] = useState("");
+  const [trackingFormData, setTrackingFormData] = useImmer(defaultTrackingData);
 
   if (loading && isEmpty(data)) {
     return <LoadingScreen />;
   }
+
+  const onTrackingFormChange = (key, value) => {
+    setTrackingFormData((draft) => {
+      draft[key] = value;
+    });
+  };
 
   const onGiftCodeFormChange = (index, value) => {
     const newData = clone(giftCodeForm);
@@ -65,13 +85,16 @@ export default function GiftCampaignCustomerTable(props) {
 
   const handleOpenTrackingFormModal = (row) => {
     setCurrentData(row);
-    setTrackingNumber(row.tracking_number);
+    setTrackingFormData({
+      tracking_number: row.tracking_number,
+      sales_handover: row.sales_handover,
+    });
     setOpenTrackingFormModal(true);
   };
 
   const handleCloseTrackingFormModal = () => {
     setOpenTrackingFormModal(false);
-    setTrackingNumber("");
+    setTrackingFormData(defaultTrackingData);
   };
 
   const handleOpenGiftCodeModal = (obj) => {
@@ -113,7 +136,7 @@ export default function GiftCampaignCustomerTable(props) {
 
   const handleUpdateTracking = async () => {
     const _params = {
-      gift_campaign_customer: { tracking_number: trackingNumber },
+      gift_campaign_customer: { ...trackingFormData },
     };
     const success = await handleUpdate(currentData.id, _params);
     if (success) {
@@ -429,39 +452,84 @@ export default function GiftCampaignCustomerTable(props) {
           open={openTrackingFormModal}
           handleCloseModal={handleCloseTrackingFormModal}
           width="500px"
-          title="Fill Tracking Number"
+          title="Update Tracking Number"
         >
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
               <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-                <FormLabel required>Tracking Number</FormLabel>
+                <Typography variant="body" color="primary">
+                  Customer :{" "}
+                  <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
+                </Typography>
+              </Grid>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <Typography
+                  variant="body"
+                  color="primary"
+                  sx={{ fontWeight: "bold" }}
+                >
+                  Tracking Number
+                </Typography>
               </Grid>
               <Grid size={{ xs: 12, sm: 12, md: 12 }}>
                 <TextField
-                  value={trackingNumber}
-                  onChange={(e) => setTrackingNumber(e.target.value)}
+                  value={trackingFormData.tracking_number}
+                  onChange={(e) =>
+                    onTrackingFormChange("tracking_number", e.target.value)
+                  }
                 />
               </Grid>
             </Grid>
-
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-              <Button
-                variant="outlined"
-                color="grey"
-                onClick={handleCloseTrackingFormModal}
-              >
-                Cancel
-              </Button>
+            <Grid size={12} pt={1}>
+              <FormControlLabel
+                sx={{
+                  m: 0,
+                  alignItems: "center",
+                  "& .MuiFormControlLabel-label": {
+                    color: (theme) => theme.palette.primary.main,
+                    fontSize: "14px",
+                    fontWeight: "bold",
+                    paddingLeft: "5px",
+                  },
+                }}
+                label="Sales นำไปส่งเอง"
+                control={
+                  <Checkbox
+                    sx={{ padding: 0 }}
+                    checked={trackingFormData.sales_handover}
+                    onChange={(checked) =>
+                      onTrackingFormChange(
+                        "sales_handover",
+                        checked.target.checked,
+                      )
+                    }
+                  />
+                }
+              />
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
-              <Button
-                color="primary"
-                variant="contained"
-                loading={loading}
-                onClick={handleUpdateTracking}
-              >
-                Save
-              </Button>
+
+            <Grid size={12} container sx={{ mt: 5 }}>
+              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                <Button
+                  variant="outlined"
+                  color="grey"
+                  onClick={handleCloseTrackingFormModal}
+                >
+                  Cancel
+                </Button>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  loading={loading}
+                  onClick={handleUpdateTracking}
+                >
+                  Save
+                </Button>
+              </Grid>
             </Grid>
           </Grid>
         </Modal>
