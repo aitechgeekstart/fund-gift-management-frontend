@@ -257,10 +257,14 @@ export default function Page() {
               sx={{ justifyContent: "space-between" }}
             >
               <Grid size={6}>
-                <FormLabel>Email : {formData.email}</FormLabel>
+                <Typography color="primary" sx={{ fontSize: "0.075rem" }}>
+                  Email : {formData.email}
+                </Typography>
               </Grid>
               <Grid size={6} sx={{ textAlign: "right" }}>
-                <FormLabel>OTP REF : {formData.ref}</FormLabel>
+                <Typography color="primary" sx={{ fontSize: "0.075rem" }}>
+                  OTP REF : {formData.ref}
+                </Typography>
               </Grid>
               <Grid size={12}>
                 <OTPInput onChange={(value) => onFormChange(value, "otp")} />

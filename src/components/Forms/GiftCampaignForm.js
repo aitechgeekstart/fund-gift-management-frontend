@@ -448,7 +448,7 @@ export default function GiftCampaignForm(props) {
             loading={loading}
             onClick={() => _handleSubmit()}
           >
-            Save Gift
+            {!!initialData?.id ? "Save Gift" : "Create Gift"}
           </Button>
         </Grid>
       </Grid>

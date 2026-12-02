@@ -5,10 +5,12 @@ import { convertToFormData } from "@/helpers/convertToFormData";
 import { useApplicationConfig } from "@/hooks/use-application-config";
 import { useAuth } from "@/hooks/use-auth";
 import { Alert, Card, CardContent } from "@mui/material";
+import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 
 export default function Page() {
+  const router = useRouter();
   const applicationConfig = useApplicationConfig();
   const { fetcherWithToken } = useAuth();
   const { enqueueSnackbar } = useSnackbar();
@@ -40,7 +42,7 @@ export default function Page() {
       enqueueSnackbar("Created", {
         variant: "success",
       });
-      routerBack();
+      router.push(`/auth/gift_campaigns/${response.gift_campaign?.id}`);
     } else {
       enqueueSnackbar(response.error, {
         variant: "warning",
@@ -50,7 +52,7 @@ export default function Page() {
   };
 
   const routerBack = () => {
-    window.location = "/auth/gift_campaigns";
+    router.push("/auth/gift_campaigns");
   };
 
   return (

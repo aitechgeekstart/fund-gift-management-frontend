@@ -100,14 +100,14 @@ export default function Page() {
               sx={{ width: "180px", py: "10px" }}
               onClick={() => setCurrentTab("ongoing")}
             >
-              Claimable
+              Ongoing
             </Button>
             <Button
               variant={currentTab === "ended" ? "contained" : "outlined"}
               sx={{ width: "180px", py: "10px" }}
               onClick={() => setCurrentTab("ended")}
             >
-              Claim Period Ended
+              Ended
             </Button>
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
