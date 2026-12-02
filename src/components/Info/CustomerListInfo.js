@@ -40,6 +40,7 @@ export default function CustomerListInfo(props) {
     messageTemplate,
     bulkCreateCustomer,
     submitCustomer,
+    digitalGiftPerRedemption,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
@@ -182,6 +183,7 @@ export default function CustomerListInfo(props) {
           resendDelivery={resendDelivery}
           messageTemplate={messageTemplate}
           handleUpdate={updateGiftCampaignCustomer}
+          digitalGiftPerRedemption={digitalGiftPerRedemption}
         />
       </CardContent>
 

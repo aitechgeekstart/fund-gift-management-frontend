@@ -317,6 +317,7 @@ export default function Page() {
           setPaginationModel={setPaginationModel}
           deliver={deliver}
           resendDelivery={resendDelivery}
+          digitalGiftPerRedemption={data.digital_gifts_per_redemption}
           messageTemplate={data.message_templates}
           updateGiftCampaignCustomer={updateGiftCampaignCustomer}
           bulkCreateCustomer={bulkCreateCustomer}

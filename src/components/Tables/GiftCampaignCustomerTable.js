@@ -19,7 +19,7 @@ import {
   Typography,
 } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
-import { clone, fill, isEmpty } from "lodash";
+import { clone, compact, fill, isEmpty } from "lodash";
 import { useState } from "react";
 import { useImmer } from "use-immer";
 
@@ -45,6 +45,7 @@ export default function GiftCampaignCustomerTable(props) {
     handleUpdate,
     resendDelivery,
     messageTemplate,
+    digitalGiftPerRedemption,
   } = props;
   const { can } = useAuth();
   const [openModal, setOpenModal] = useState(false);
@@ -54,7 +55,6 @@ export default function GiftCampaignCustomerTable(props) {
   const [currentData, setCurrentData] = useState({});
   const [giftCodeObj, setGiftCodeObj] = useState(defaultGiftCodeObj);
   const [giftCodeForm, setGiftCodeForm] = useState([]);
-  const [trackingNumber, setTrackingNumber] = useState("");
   const [trackingFormData, setTrackingFormData] = useImmer(defaultTrackingData);
 
   if (loading && isEmpty(data)) {
@@ -108,7 +108,7 @@ export default function GiftCampaignCustomerTable(props) {
   };
 
   const handleOpenGiftCodeFormModal = (obj) => {
-    const totalRow = obj.digital_gifts_per_redemption || 1;
+    const totalRow = digitalGiftPerRedemption || 1;
     const newData = fill(Array(totalRow - obj.digital_codes.length), "");
     setGiftCodeForm(obj.digital_codes.concat(newData));
     setGiftCodeObj(obj);
@@ -146,9 +146,8 @@ export default function GiftCampaignCustomerTable(props) {
 
   const handleUpdateGiftCodes = async () => {
     const _params = {
-      digital_codes: giftCodeForm,
+      digital_codes: compact(giftCodeForm),
       tracking_number: giftCodeObj.tracking_number,
-      sales_handover: false,
     };
     const success = await handleUpdate(giftCodeObj.id, {
       gift_campaign_customer: _params,
@@ -294,8 +293,6 @@ export default function GiftCampaignCustomerTable(props) {
                     id: params.id,
                     mobile_number: params.row.mobile_number,
                     digital_codes: params.row.digital_codes,
-                    digital_gifts_per_redemption:
-                      params.digital_gifts_per_redemption,
                     tracking_number: params.tracking_number,
                   })
                 }
@@ -588,7 +585,7 @@ export default function GiftCampaignCustomerTable(props) {
           width="500px"
           title={`Gift Code for : ${giftCodeObj.mobile_number}`}
         >
-          <Grid container spacing={2}>
+          <Grid container spacing={1}>
             <Grid size={12} sx={{ display: "flex", gap: 1 }}>
               <Typography
                 variant="body1"
@@ -602,7 +599,7 @@ export default function GiftCampaignCustomerTable(props) {
                 color="error"
                 sx={{ fontWeight: "bold" }}
               >
-                {`* (${giftCodeObj.digital_codes.length}/${giftCodeObj.digital_gifts_per_redemption})`}
+                {`* (${giftCodeObj.digital_codes.length}/${digitalGiftPerRedemption})`}
               </Typography>
             </Grid>
 
@@ -628,7 +625,7 @@ export default function GiftCampaignCustomerTable(props) {
               </Grid>
             ))}
 
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 6 }} sx={{ mt: 3 }}>
               <Button
                 variant="outlined"
                 color="grey"
@@ -637,7 +634,7 @@ export default function GiftCampaignCustomerTable(props) {
                 Close
               </Button>
             </Grid>
-            <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+            <Grid size={{ xs: 12, sm: 6, md: 6 }} sx={{ mt: 3 }}>
               <Button
                 color="primary"
                 variant="contained"
