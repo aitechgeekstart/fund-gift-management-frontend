@@ -1,5 +1,5 @@
 import ClearIcon from "@mui/icons-material/Clear";
-import { IconButton, InputAdornment } from "@mui/material";
+import { Box, IconButton, InputAdornment } from "@mui/material";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
@@ -23,109 +23,114 @@ const CustomDatePicker = ({
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <MobileDatePicker
-        open={open}
-        onOpen={() => setOpen(true)}
-        onClose={() => setOpen(false)}
-        value={value ? dayjs(value) : null}
-        onChange={(newValue) => {
-          others.onChange?.(
-            newValue && newValue.isValid()
-              ? newValue.format("YYYY-MM-DD")
-              : null,
-          );
+      <Box
+        sx={{
+          position: "relative",
+          width: "100%",
         }}
-        format={format}
-        disabled={disabled}
-        closeOnSelect
-        slotProps={{
-          textField: {
-            label,
-            placeholder,
-            error: !!error,
-            helperText: error,
-            fullWidth: true,
-
-            sx: {
-              margin: 0,
-              fontSize: "14px",
-              "& .MuiPickersInputBase-input": {
+      >
+        <MobileDatePicker
+          open={open}
+          onOpen={() => setOpen(true)}
+          onClose={() => setOpen(false)}
+          value={value ? dayjs(value) : null}
+          onChange={(newValue) => {
+            others.onChange?.(
+              newValue && newValue.isValid()
+                ? newValue.format("YYYY-MM-DD")
+                : null,
+            );
+          }}
+          format={format}
+          disabled={disabled}
+          closeOnSelect
+          slotProps={{
+            field: {
+              clearable: Boolean(value && onRemove),
+              onClear: onRemove,
+            },
+            actionBar: {
+              actions: [],
+            },
+            textField: {
+              label,
+              error: !!error,
+              helperText: error,
+              fullWidth: true,
+              sx: {
+                margin: 0,
                 fontSize: "14px",
-                color: "#3D3D3D",
-              },
-              textarea: {
-                color: "#3D3D3D",
-                padding: "3px 8px !important",
-              },
-              input: {
-                color: "#3D3D3D",
-                padding: "8px 8px !important",
-              },
-              ".Mui-disabled": {
-                backgroundColor: "#F5F5F5",
-                borderColor: "#9E9E9E",
-              },
-              ".MuiTextField": {
+
+                "& .MuiPickersSectionList-root": {
+                  fontSize: "14px",
+                  padding: "9.5px 0",
+                },
+
+                // ซ่อน Date Section เมื่อยังไม่มีวันที่
+                ...(!value && {
+                  "& .MuiPickersSectionList-section": {
+                    color: "transparent",
+                  },
+                  "& .MuiPickersSectionList-sectionContent": {
+                    color: "transparent",
+                  },
+                }),
+
+                // Label
+                "& .MuiInputLabel-root": {
+                  fontSize: "14px",
+                },
+
+                // Helper Text
                 "& .MuiFormHelperText-root": {
-                  backgroundColor: "unset",
+                  fontSize: "12px",
                 },
               },
-              ".MuiInputBase-root": {
-                padding: 0,
+              onClick: () => setOpen(true),
+              InputProps: {
+                endAdornment:
+                  isClearable && value && onRemove ? (
+                    <InputAdornment position="end">
+                      <IconButton
+                        size="small"
+                        edge="end"
+                        disabled={disabled}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onRemove();
+                        }}
+                      >
+                        <ClearIcon fontSize="small" />
+                      </IconButton>
+                    </InputAdornment>
+                  ) : undefined,
               },
-              ".MuiPickersSectionList-root": {
-                fontSize: "14px",
-                padding: "9.5px 0",
-              },
-              "& .MuiPickersSectionList-section": {
-                fontSize: "14px",
-              },
-              // Label
-              "& .MuiInputLabel-root": {
-                fontSize: "14px",
-              },
-              // Helper Text
-              "& .MuiFormHelperText-root": {
-                fontSize: "12px",
-              },
+              ...inputProps,
             },
+          }}
+          {...others}
+        />
 
-            onClick: () => setOpen(true),
-
-            InputProps: {
-              endAdornment:
-                isClearable && value && onRemove ? (
-                  <InputAdornment position="end">
-                    <IconButton
-                      size="small"
-                      edge="end"
-                      disabled={disabled}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        onRemove();
-                      }}
-                    >
-                      <ClearIcon fontSize="small" />
-                    </IconButton>
-                  </InputAdornment>
-                ) : undefined,
-            },
-
-            ...inputProps,
-          },
-
-          field: {
-            clearable: Boolean(value && onRemove),
-            onClear: onRemove,
-          },
-
-          actionBar: {
-            actions: [],
-          },
-        }}
-        {...others}
-      />
+        {!value && placeholder && (
+          <Box
+            onClick={() => !disabled && setOpen(true)}
+            sx={{
+              position: "absolute",
+              left: "14px",
+              top: "50%",
+              transform: "translateY(-50%)",
+              color: "#757575",
+              fontSize: "14px",
+              pointerEvents: "none",
+              whiteSpace: "nowrap",
+              color: (theme) => theme.palette.grey.lightlow,
+            }}
+          >
+            {placeholder}
+          </Box>
+        )}
+      </Box>
     </LocalizationProvider>
   );
 };

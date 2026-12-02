@@ -41,6 +41,11 @@ export default function Page() {
     q: filters.q,
     sort_field: sortModel?.field,
     sort_order: sortModel?.sort,
+    ...(!!filters.starts_at &&
+      !!filters.ends_at && {
+        starts_at: dayjs(filters.starts_at).format("YYYY-MM-DD"),
+        ends_at: dayjs(filters.ends_at).format("YYYY-MM-DD"),
+      }),
     ...(currentTab === "ongoing" && {
       ongoing: true,
     }),

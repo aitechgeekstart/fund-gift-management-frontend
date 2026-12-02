@@ -160,7 +160,7 @@ export default function GiftCampaignInfo(props) {
             </Grid>
           </Grid>
 
-          <Grid container spacing={2} size={12}>
+          <Grid container spacing={1} size={12}>
             <Grid size={12}>
               <Typography
                 variant="body"
@@ -170,7 +170,9 @@ export default function GiftCampaignInfo(props) {
                 Gift Detail
               </Typography>
             </Grid>
-            <Grid size={12}>{detail}</Grid>
+            <Grid size={12} sx={{ whiteSpace: "pre" }}>
+              {detail}
+            </Grid>
           </Grid>
 
           <Grid container spacing={2} size={12}>

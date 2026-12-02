@@ -44,14 +44,14 @@ export default function PopConfirm(props) {
         </DialogContentText>
       </DialogContent>
       <DialogActions sx={{ justifyContent: "center" }}>
-        <Button onClick={handleClose} sx={{ width: "50%" }}>
+        <Button onClick={handleClose} variant="outlined" sx={{ width: "50%" }}>
           {buttonTextCancel || "No"}
         </Button>
         <Button
           variant="contained"
           loading={loading}
           disabled={loading}
-          color={buttonColorConfirm || "success"}
+          color={buttonColorConfirm || "primary"}
           autoFocus
           onClick={handleApproveFunction}
           sx={{ width: "50%" }}

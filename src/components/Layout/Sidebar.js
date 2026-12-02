@@ -251,81 +251,77 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
       <AppBar position="fixed" open={open}>
         <ToolbarStyleWrapper>
           <Toolbar variant="dense">
-            <Grid>
-              <IconButton
-                color="white"
-                aria-label="open drawer"
-                onClick={() => {
-                  open ? handleDrawerClose() : handleDrawerOpen();
-                }}
-                edge="start"
-                sx={{ mr: 2 }}
-              >
-                <MenuIcon />
-              </IconButton>
-            </Grid>
-            <Grid>
-              <Typography variant="body" noWrap component="div">
-                PINE WEALTH SOLUTION
-              </Typography>
-            </Grid>
+            <IconButton
+              color="white"
+              aria-label="open drawer"
+              onClick={() => {
+                open ? handleDrawerClose() : handleDrawerOpen();
+              }}
+              edge="start"
+              sx={{ mr: 2 }}
+            >
+              <MenuIcon />
+            </IconButton>
+
+            <Typography variant="body" noWrap component="div">
+              PINE WEALTH SOLUTION
+            </Typography>
+
+            <Box sx={{ flexGrow: 1 }} />
+
             {screenBreakMatched && (
-              <Grid
-                container
-                direction="row"
-                spacing={2}
-                sx={{ alignItems: "center", justifyContent: "flex-end" }}
-              >
-                <Grid size={12}>
-                  <Button
-                    color="white"
-                    size="large"
-                    onClick={handleUserButtonOpen}
-                    aria-controls={userMenuOpen ? "user-menu" : undefined}
-                    aria-haspopup="true"
-                    aria-expanded={userMenuOpen ? "true" : undefined}
-                  >
-                    {auth.user?.profile_image ? (
-                      <Avatar src={auth.user.profile_image.url} />
-                    ) : (
-                      <AccountCircleIcon />
-                    )}
-                    <span style={{ paddingLeft: "5px" }}>
-                      {!!auth.user
-                        ? [
-                            auth.user.first_name_en || auth.user.first_name_th,
-                            auth.user.last_name_en || auth.user.last_name_th,
-                          ].join(" ")
-                        : auth?.user?.email}
-                    </span>
-                  </Button>
-                  <Menu
-                    id="demo-positioned-menu"
-                    aria-labelledby="demo-positioned-button"
-                    anchorEl={userMenuAnchorEl}
-                    open={userMenuOpen}
-                    onClose={handleUserButtonClose}
-                    anchorOrigin={{
-                      vertical: "bottom",
-                      horizontal: "left",
-                    }}
-                    transformOrigin={{
-                      vertical: "top",
-                      horizontal: "left",
-                    }}
-                  >
-                    <MenuItem sx={{ width: "240px" }} onClick={handleProfile}>
-                      <AccountCircleIcon sx={{ mr: "5px" }} />
-                      Profile
-                    </MenuItem>
-                    <MenuItem sx={{ width: "240px" }} onClick={handleLogout}>
-                      <LogoutIcon sx={{ mr: "5px" }} />
-                      Logout
-                    </MenuItem>
-                  </Menu>
-                </Grid>
-              </Grid>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Button
+                  color="white"
+                  size="large"
+                  onClick={handleUserButtonOpen}
+                  aria-controls={userMenuOpen ? "user-menu" : undefined}
+                  aria-haspopup="true"
+                  aria-expanded={userMenuOpen ? "true" : undefined}
+                >
+                  {auth.user?.profile_image ? (
+                    <Avatar src={auth.user.profile_image.url} />
+                  ) : (
+                    <AccountCircleIcon />
+                  )}
+
+                  <span style={{ paddingLeft: "5px" }}>
+                    {auth.user
+                      ? [
+                          auth.user.first_name_en || auth.user.first_name_th,
+                          auth.user.last_name_en || auth.user.last_name_th,
+                        ].join(" ")
+                      : auth?.user?.email}
+                  </span>
+                </Button>
+
+                <Menu
+                  id="demo-positioned-menu"
+                  anchorEl={userMenuAnchorEl}
+                  open={userMenuOpen}
+                  onClose={handleUserButtonClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "right",
+                  }}
+                  transformOrigin={{
+                    vertical: "top",
+                    horizontal: "right",
+                  }}
+                >
+                  <MenuItem sx={{ width: "240px" }} onClick={handleProfile}>
+                    <AccountCircleIcon sx={{ mr: "5px" }} />
+                    Profile
+                  </MenuItem>
+
+                  <MenuItem sx={{ width: "240px" }} onClick={handleLogout}>
+                    <LogoutIcon sx={{ mr: "5px" }} />
+                    Logout
+                  </MenuItem>
+                </Menu>
+              </Box>
             )}
+
             <PopConfirm
               open={confirmLogout}
               handleClose={handleClose}
