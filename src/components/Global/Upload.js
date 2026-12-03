@@ -27,9 +27,10 @@ export default function Upload(props) {
     disabled,
     colorCancelIcon,
     buttonPaddingLeft,
+    buttonColor = "primary",
     boxStyle,
     customStyle,
-    variant,
+    variant = "outlined",
     minWidth,
     error,
     imgSize = { width: 150, height: 150, cols: 4 },
@@ -167,13 +168,14 @@ export default function Upload(props) {
       >
         <Button
           disabled={disabled}
-          variant={variant ? variant : "outlined"}
-          component="label"
-          size="small"
+          variant={variant}
+          color={buttonColor}
           loading={loading}
           sx={{
             minWidth: minWidth ? minWidth : "100%",
-            minHeight: icon ? "222px" : "",
+            ...(!!icon && {
+              minHeight: "222px",
+            }),
             flexDirection: minWidth ? "none" : "column",
             ...customStyle,
           }}

@@ -234,7 +234,7 @@ export default function GiftCampaignCustomerTable(props) {
       disableColumnMenu: true,
       field: "fulfillment_type",
       headerName: "Claim Type",
-      minWidth: 180,
+      minWidth: 120,
       valueGetter: (value, row) => {
         return row.fulfillment_type || "-";
       },

@@ -32,6 +32,7 @@ export default function StatusLabel(props) {
   const statusColor = () => {
     switch (label?.toLowerCase()) {
       case "published":
+      case "redeemed":
         return "success";
       case "revoked":
         return "warning";

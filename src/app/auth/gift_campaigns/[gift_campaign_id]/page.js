@@ -1,6 +1,7 @@
 "use client";
 import { LoadingScreen } from "@/components/Global";
 import CustomerListInfo from "@/components/Info/CustomerListInfo";
+import DigitalCodeInfo from "@/components/Info/DigitalCodeInfo";
 import DigitalMessageInfo from "@/components/Info/DigitalMessageInfo";
 import GiftCampaignInfo from "@/components/Info/GiftCampaignInfo";
 import PostMessageInfo from "@/components/Info/PostMessageInfo";
@@ -8,6 +9,7 @@ import { useApplicationConfig } from "@/hooks/use-application-config";
 import { useAuth } from "@/hooks/use-auth";
 import { useGiftCampaignCustomers } from "@/swr/use-gift-campaign-customers";
 import { useGiftCampaign } from "@/swr/use-gift-campaigns";
+import { useGiftCodes } from "@/swr/use-gift-codes";
 import { Grid } from "@mui/material";
 import { isEmpty } from "lodash";
 import { useParams } from "next/navigation";
@@ -22,6 +24,11 @@ export default function Page() {
   const [loading, setLoading] = useState(false);
   const [sortModel, setSortModel] = useState({});
   const [paginationModel, setPaginationModel] = useState({
+    pageSize: 20,
+    page: 0,
+  });
+  const [sortGiftCodeModel, setSortGiftCodeModel] = useState({});
+  const [giftCodePaginationModel, setGiftCodePaginationModel] = useState({
     pageSize: 20,
     page: 0,
   });
@@ -46,6 +53,18 @@ export default function Page() {
       sort_order: sortModel?.sort,
     },
   );
+
+  const {
+    data: giftCodes,
+    isValidating: loadingGiftCodes,
+    mutate: mutateGiftCodes,
+    rowCount: rowCountGiftCodes,
+  } = useGiftCodes(!!params.gift_campaign_id, params.gift_campaign_id, {
+    page: giftCodePaginationModel.page + 1,
+    per_page: giftCodePaginationModel.pageSize,
+    sort_field: sortGiftCodeModel?.field,
+    sort_order: sortGiftCodeModel?.sort,
+  });
 
   useEffect(() => {
     if (!isValidating && !isEmpty(data)) {
@@ -246,6 +265,56 @@ export default function Page() {
     }
   };
 
+  const bulkCreateGiftCodes = async (_params) => {
+    setLoading(true);
+    const allParams = JSON.stringify({ codes: _params });
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaigns/${params.gift_campaign_id}/gift_codes/bulk_create`,
+      {
+        method: "POST",
+        body: allParams,
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("created", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutateGiftCodes();
+      return true;
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+    }
+  };
+
+  const removeGiftCode = async (id) => {
+    setLoading(true);
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaigns/${params.gift_campaign_id}/gift_codes/${id}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("removed", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutateGiftCodes();
+      return true;
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+    }
+  };
+
   return (
     <Grid
       container
@@ -253,7 +322,7 @@ export default function Page() {
       direction="row"
       sx={{ justifyContent: "center", alignItems: "baseline" }}
     >
-      <Grid size={{ xs: 12, sm: 6, md: 6 }}>
+      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
         <GiftCampaignInfo
           id={params.gift_campaign_id}
           name={data.name}
@@ -275,7 +344,7 @@ export default function Page() {
         />
       </Grid>
 
-      <Grid size={{ xs: 12, sm: 6, md: 6 }} container spacing={2}>
+      <Grid size={{ xs: 12, sm: 4, md: 4 }} container spacing={2}>
         <Grid size={12}>
           <DigitalMessageInfo
             canEdit={data.canEdit()}
@@ -305,6 +374,19 @@ export default function Page() {
             loading={loading}
           />
         </Grid>
+      </Grid>
+
+      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
+        <DigitalCodeInfo
+          data={giftCodes}
+          loading={loadingGiftCodes}
+          rowCount={rowCountGiftCodes}
+          setSortModel={setSortGiftCodeModel}
+          paginationModel={giftCodePaginationModel}
+          setPaginationModel={setGiftCodePaginationModel}
+          bulkCreate={bulkCreateGiftCodes}
+          removeData={removeGiftCode}
+        />
       </Grid>
 
       <Grid size={{ xs: 12, sm: 12, md: 12 }}>
