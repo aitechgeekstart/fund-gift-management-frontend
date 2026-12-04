@@ -84,6 +84,9 @@ export default function Page() {
     return <LoadingScreen />;
   }
 
+  const _sm = data?.digital_stock_mode === "code_pool" ? 4 : 6;
+  const _md = data?.digital_stock_mode === "code_pool" ? 4 : 6;
+
   const publish = async () => {
     setLoading(true);
     const response = await fetcherWithToken(
@@ -366,9 +369,13 @@ export default function Page() {
       container
       spacing={1}
       direction="row"
-      sx={{ justifyContent: "center", alignItems: "baseline" }}
+      sx={{
+        justifyContent: "center",
+        alignItems: "baseline",
+        alignItems: "stretch",
+      }}
     >
-      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
+      <Grid size={{ xs: 12, sm: _sm, md: _md }}>
         <GiftCampaignInfo
           id={params.gift_campaign_id}
           name={data.name}
@@ -393,7 +400,7 @@ export default function Page() {
         />
       </Grid>
 
-      <Grid size={{ xs: 12, sm: 4, md: 4 }} container spacing={2}>
+      <Grid size={{ xs: 12, sm: _sm, md: _md }} container spacing={2}>
         <Grid size={12}>
           <DigitalMessageInfo
             canEdit={data.canEdit()}
@@ -425,18 +432,20 @@ export default function Page() {
         </Grid>
       </Grid>
 
-      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
-        <DigitalCodeInfo
-          data={giftCodes}
-          loading={loadingGiftCodes}
-          rowCount={rowCountGiftCodes}
-          setSortModel={setSortGiftCodeModel}
-          paginationModel={giftCodePaginationModel}
-          setPaginationModel={setGiftCodePaginationModel}
-          bulkCreate={bulkCreateGiftCodes}
-          removeData={removeGiftCode}
-        />
-      </Grid>
+      {data.digital_stock_mode === "code_pool" && (
+        <Grid size={{ xs: 12, sm: 4, md: 4 }}>
+          <DigitalCodeInfo
+            data={giftCodes}
+            loading={loadingGiftCodes}
+            rowCount={rowCountGiftCodes}
+            setSortModel={setSortGiftCodeModel}
+            paginationModel={giftCodePaginationModel}
+            setPaginationModel={setGiftCodePaginationModel}
+            bulkCreate={bulkCreateGiftCodes}
+            removeData={removeGiftCode}
+          />
+        </Grid>
+      )}
 
       <Grid size={{ xs: 12, sm: 12, md: 12 }}>
         <CustomerListInfo

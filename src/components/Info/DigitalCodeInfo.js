@@ -60,7 +60,7 @@ export default function DigitalCodeInfo(props) {
   };
 
   return (
-    <Card variant="outlined">
+    <Card variant="outlined" sx={{ height: "stretch" }}>
       <CardHeader
         action={!matches && renderAction()}
         title="Digital Code"
