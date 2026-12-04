@@ -1,3 +1,5 @@
+"use client";
+
 import Button from "@/components/Global/Button";
 import CancelIcon from "@mui/icons-material/Cancel";
 import {
@@ -9,9 +11,8 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { cloneDeep, concat, filter, omit } from "lodash";
 import Image from "next/image";
-import { useReducer } from "react";
+import { useRef } from "react";
 
 export default function Upload(props) {
   const {
@@ -36,120 +37,178 @@ export default function Upload(props) {
     imgSize = { width: 150, height: 150, cols: 4 },
     removable = true,
   } = props;
+  const fileInputRef = useRef(null);
 
-  const delay = (time) => {
-    return new Promise((resolve) => setTimeout(resolve, time));
-  };
-
-  const [, forceUpdate] = useReducer((x) => x + 1, 0);
-
+  // Get files for display
   const filterUploadList = () => {
     if (multiple) {
-      return filter(attachments, (item) => {
-        return item.action !== "delete";
-      });
-    } else {
-      return attachment;
+      return (attachments || []).filter((item) => item?.action !== "delete");
     }
-  };
 
-  const handleUpload = async (fileList) => {
-    if (multiple) {
-      let newFileList = attachments || [];
-      Array.from(fileList).forEach((file) => {
-        const attachmentFile = uploadFile(file);
-        newFileList = [...newFileList, attachmentFile];
-      });
-      // newFileList.forEach((file, index) => (file.index = index));
-      updateToParent(newFileList);
-    } else {
-      const newFileList = uploadFile(fileList[0]);
-      updateToParent(newFileList);
-    }
-    await delay(500);
-    forceUpdate();
-  };
-
-  const uploadFile = (attachment) => {
-    if (!!attachment) {
-      const reader = new FileReader();
-      reader.readAsDataURL(attachment);
-      reader.onload = async () => {
-        attachment.src = reader.result;
-      };
-    }
     return attachment;
   };
 
-  const removeFile = (key) => {
-    if (!multiple) {
-      updateToParent(null);
-    } else {
-      let files = cloneDeep(attachments);
-      if (files[key] && files[key].url) {
-        files[key] = omit(files[key], ["url", "content_type"]);
-        // files[key].action = "delete";
-        // reindex
-        const deletedFile = files[key];
-        files.splice(key, 1);
-        files = concat(files, deletedFile);
-      } else {
-        files.splice(key, 1);
+  // Convert File to Data URL
+  const uploadFile = (file) => {
+    return new Promise((resolve, reject) => {
+      if (!file) {
+        resolve(null);
+        return;
       }
-      updateToParent(files);
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        // Keep original File instance for FormData compatibility
+        file.src = reader.result;
+        resolve(file);
+      };
+
+      reader.onerror = () => {
+        reject(reader.error);
+      };
+
+      reader.readAsDataURL(file);
+    });
+  };
+
+  // Handle upload
+  const handleUpload = async (fileList) => {
+    if (!fileList?.length || disabled || loading) return;
+
+    try {
+      const uploadedFiles = (
+        await Promise.all(Array.from(fileList).map(uploadFile))
+      ).filter(Boolean);
+
+      if (!uploadedFiles.length) return;
+
+      if (multiple) {
+        updateToParent([...(attachments || []), ...uploadedFiles]);
+      } else {
+        updateToParent(uploadedFiles[0]);
+      }
+    } catch (error) {
+      console.error("Upload file error:", error);
     }
   };
 
+  // Remove file
+  const removeFile = (fileOrIndex) => {
+    if (disabled || !removable) return;
+
+    if (!multiple) {
+      updateToParent(null);
+      return;
+    }
+
+    const files = [...(attachments || [])];
+
+    // Find original index to prevent index mismatch
+    // when deleted files are hidden from the display
+    const index =
+      typeof fileOrIndex === "number"
+        ? fileOrIndex
+        : files.indexOf(fileOrIndex);
+
+    if (index < 0 || !files[index]) return;
+
+    const file = files[index];
+
+    if (file.url) {
+      // Existing file: mark for backend deletion
+      files[index] = {
+        ...file,
+        action: "delete",
+      };
+    } else {
+      // Newly uploaded file: remove from array
+      files.splice(index, 1);
+    }
+
+    updateToParent(files);
+  };
+
+  // Get accepted MIME types
   const getContentType = (fileType) => {
     switch (fileType) {
       case "image":
-        return "image/png, image/jpeg";
+        return "image/png,image/jpeg";
+
       case "xls":
         return "application/vnd.ms-excel";
+
       case "xlsx":
-        return "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv";
+        return [
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "application/vnd.ms-excel",
+          "text/csv",
+        ].join(",");
+
       case "pdf":
         return "application/pdf";
+
       case "msword":
-        return "application/msword";
+        return [
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ].join(",");
+
       default:
-        return "image/png, image/jpeg, application/pdf, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/msword, application/vnd.openxmlformats-officedocument.presentationml.slideshow, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.ms-powerpoint";
+        return [
+          "image/png",
+          "image/jpeg",
+          "application/pdf",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "application/vnd.ms-excel",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+          "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+          "application/vnd.ms-powerpoint",
+        ].join(",");
     }
   };
 
+  // Generate accept attribute
   const acceptedAttr = () => {
-    const types = (type || "").split(", ");
-    const contentTypes = [];
-    types.forEach((type) => {
-      contentTypes.push(getContentType(type));
-    });
-    return contentTypes.join(", ");
+    const types = (type || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    return types.map(getContentType).join(",");
   };
 
+  // Reset input value to allow selecting same file again
   const handleClick = (event) => {
-    const { target = {} } = event || {};
-    target.value = "";
+    event.currentTarget.value = "";
   };
 
+  // Get file preview
   const getImage = (item) => {
-    const fileType = item.type || item.content_type;
+    const fileType = item?.type || item?.content_type || "";
+
     if (fileType.includes("image")) {
       return item.src || item.url;
-    } else if (fileType.includes("pdf")) {
+    }
+
+    if (fileType.includes("pdf")) {
       return "/images/pdf.png";
-    } else if (
-      fileType.includes("excel") ||
-      fileType.includes("spreadsheetml")
-    ) {
+    }
+
+    if (fileType.includes("excel") || fileType.includes("spreadsheetml")) {
       return "/images/excel.png";
-    } else if (
-      fileType.includes("msword") ||
-      fileType.includes("wordprocessingml")
-    ) {
+    }
+
+    if (fileType.includes("msword") || fileType.includes("wordprocessingml")) {
       return "/images/msword.png";
     }
+
     return "/images/document.png";
   };
+
+  const canRemove = !disabled && removable;
 
   return (
     <Stack
@@ -162,15 +221,19 @@ export default function Upload(props) {
         ...boxStyle,
       }}
     >
+      {/* Upload Button */}
       <Grid
         size={{ xs: 12, sm: 12, md: 12, lg: 12 }}
-        sx={{ paddingLeft: buttonPaddingLeft ? buttonPaddingLeft : "0" }}
+        sx={{
+          paddingLeft: buttonPaddingLeft ? buttonPaddingLeft : "0",
+        }}
       >
         <Button
-          disabled={disabled}
+          disabled={disabled || loading}
           variant={variant}
           color={buttonColor}
           loading={loading}
+          onClick={() => fileInputRef.current?.click()}
           sx={{
             minWidth: minWidth ? minWidth : "100%",
             ...(!!icon && {
@@ -182,17 +245,20 @@ export default function Upload(props) {
         >
           {icon}
           {label}
-          <input
-            hidden
-            accept={acceptedAttr()}
-            multiple={multiple}
-            type="file"
-            onChange={(e) => {
-              handleUpload(e.target.files);
-            }}
-            onClick={handleClick}
-          />
         </Button>
+
+        <input
+          ref={fileInputRef}
+          hidden
+          accept={acceptedAttr()}
+          multiple={multiple}
+          type="file"
+          onChange={(e) => {
+            handleUpload(e.target.files);
+            e.target.value = "";
+          }}
+        />
+
         {!!error && (
           <Typography
             sx={{
@@ -207,31 +273,36 @@ export default function Upload(props) {
         )}
       </Grid>
 
+      {/* Multiple Files */}
       {multiple && (
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12 }}>
           {fileList === "image" ? (
             <ImageList cols={3}>
               {filterUploadList().map((item, index) => (
                 <ImageListItem
-                  key={`image_${index}`}
-                  style={{ width: "100px", height: "100px" }}
+                  key={item.id || item.name || `image_${index}`}
+                  sx={{
+                    width: "100px",
+                    height: "100px",
+                  }}
                 >
+                  {/* Remove Button */}
                   <ImageListItemBar
                     position="top"
                     actionPosition="right"
                     actionIcon={
-                      removable && (
+                      canRemove && (
                         <IconButton
                           size="small"
                           sx={{
                             color: colorCancelIcon || "#ab9985",
                             cursor: "pointer",
-                            paddinTop: 0,
-                            ".MuiSvgIcon-root ": {
+                            paddingTop: 0,
+                            ".MuiSvgIcon-root": {
                               fontSize: "16px",
                             },
                           }}
-                          onClick={() => removeFile(index)}
+                          onClick={() => removeFile(item)}
                         >
                           <CancelIcon />
                         </IconButton>
@@ -239,27 +310,38 @@ export default function Upload(props) {
                     }
                     sx={{
                       background: "transparent",
-                      ".MuiImageListItemBar-titleWrap": { padding: 0 },
+                      ".MuiImageListItemBar-titleWrap": {
+                        padding: 0,
+                      },
                     }}
                   />
+
+                  {/* Image Preview */}
                   {(item.src || item.url) && (
                     <Image
                       src={getImage(item)}
-                      alt={item.name}
+                      alt={item.name || "uploaded file"}
                       width={90}
                       height={90}
                       priority
-                      style={{ objectFit: "cover" }}
+                      unoptimized
+                      style={{
+                        objectFit: "cover",
+                      }}
                     />
                   )}
+
+                  {/* File Name */}
                   <ImageListItemBar
                     position="bottom"
                     title={item.name}
                     sx={{
-                      // background: "transparent",
-                      // color: "#9d8a68",
-                      ".MuiImageListItemBar-titleWrap": { padding: 0 },
-                      ".MuiImageListItemBar-title": { fontSize: "10px" },
+                      ".MuiImageListItemBar-titleWrap": {
+                        padding: 0,
+                      },
+                      ".MuiImageListItemBar-title": {
+                        fontSize: "10px",
+                      },
                     }}
                   />
                 </ImageListItem>
@@ -268,22 +350,30 @@ export default function Upload(props) {
           ) : (
             filterUploadList().map((item, index) => (
               <Stack
-                key={index}
+                key={item.id || item.name || index}
                 direction="row"
                 spacing={1}
-                sx={{ my: 1, alignItems: "center" }}
+                sx={{
+                  my: 1,
+                  alignItems: "center",
+                }}
               >
-                {!disabled && removable && (
+                {canRemove && (
                   <CancelIcon
                     color={colorCancelIcon || "grey"}
-                    onClick={() => removeFile(index)}
-                    sx={{ cursor: "pointer" }}
+                    onClick={() => removeFile(item)}
+                    sx={{
+                      cursor: "pointer",
+                    }}
                   />
                 )}
+
                 <a
                   href={item.src || item.url}
                   download={item.name}
-                  style={{ wordBreak: "break-all" }}
+                  style={{
+                    wordBreak: "break-all",
+                  }}
                 >
                   {item.name}
                 </a>
@@ -293,23 +383,31 @@ export default function Upload(props) {
         </Grid>
       )}
 
+      {/* Single File */}
       {!multiple && !!attachment && (
         <Grid size={{ xs: 12, sm: 12, md: 12, lg: 12 }}>
           {fileList === "image" ? (
-            <ImageList cols={imgSize.cols || 4} style={{ width: "100%" }}>
+            <ImageList
+              cols={imgSize.cols || 4}
+              sx={{
+                width: "100%",
+              }}
+            >
               <ImageListItem
                 sx={{
                   width: "100%",
                   height: "auto !important",
                 }}
               >
-                {(filterUploadList().src || filterUploadList().url) && (
+                {/* Image Preview */}
+                {(attachment.src || attachment.url) && (
                   <Image
-                    src={filterUploadList().src || filterUploadList().url}
-                    alt={filterUploadList().name}
+                    src={getImage(attachment)}
+                    alt={attachment.name || "uploaded file"}
                     width={imgSize.width}
                     height={imgSize.height}
                     priority
+                    unoptimized
                     style={{
                       width: "100%",
                       height: "auto",
@@ -317,10 +415,12 @@ export default function Upload(props) {
                     }}
                   />
                 )}
+
+                {/* File Name & Remove */}
                 <ImageListItemBar
-                  title={filterUploadList().name}
+                  title={attachment.name}
                   actionIcon={
-                    removable && (
+                    canRemove && (
                       <IconButton
                         sx={{
                           color: colorCancelIcon || "rgba(255, 255, 255, 0.54)",
@@ -339,21 +439,29 @@ export default function Upload(props) {
             <Stack
               direction="row"
               spacing={1}
-              sx={{ mt: 1, alignItems: "center" }}
+              sx={{
+                mt: 1,
+                alignItems: "center",
+              }}
             >
-              {!disabled && removable && (
+              {canRemove && (
                 <CancelIcon
                   color={colorCancelIcon || "grey"}
                   onClick={() => removeFile()}
-                  sx={{ cursor: "pointer" }}
+                  sx={{
+                    cursor: "pointer",
+                  }}
                 />
               )}
+
               <a
-                href={filterUploadList().src || filterUploadList().url}
-                download={filterUploadList().name}
-                style={{ wordBreak: "break-all" }}
+                href={attachment.src || attachment.url}
+                download={attachment.name}
+                style={{
+                  wordBreak: "break-all",
+                }}
               >
-                {filterUploadList().name}
+                {attachment.name}
               </a>
             </Stack>
           )}
