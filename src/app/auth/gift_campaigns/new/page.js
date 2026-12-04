@@ -32,7 +32,7 @@ export default function Page() {
   const handleSubmit = async (_params) => {
     setLoading(true);
     setError("");
-    const allParams = convertToFormData(_params, "gift_campaign", ["images"]);
+    const allParams = convertToFormData(_params, "gift_campaign");
     const response = await fetcherWithToken("/api/v1/user/gift_campaigns", {
       method: "POST",
       body: allParams,

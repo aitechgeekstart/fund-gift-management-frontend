@@ -95,6 +95,7 @@ export default function GiftCampaignInfo(props) {
                 height: "auto !important",
                 backgroundColor: "#d8d8d8",
                 borderRadius: "5px",
+                alignContent: "center",
               }}
             >
               <Image
@@ -127,9 +128,9 @@ export default function GiftCampaignInfo(props) {
                 >
                   Claimable Digital:{" "}
                 </Typography>
-                <Box sx={{ paddingTop: "20px" }}>
+                <Box sx={{ paddingTop: "10px" }}>
                   <Typography
-                    variant="h4"
+                    variant="h5"
                     color="primary"
                     sx={{ fontWeight: "bold", textAlign: "right" }}
                   >{`${digitalStockRedeemed || 0}/${digitalStockLimit || 0}`}</Typography>
@@ -152,9 +153,9 @@ export default function GiftCampaignInfo(props) {
                 >
                   Claimable Post:{" "}
                 </Typography>
-                <Box sx={{ paddingTop: "20px" }}>
+                <Box sx={{ paddingTop: "10px" }}>
                   <Typography
-                    variant="h4"
+                    variant="h5"
                     color="primary"
                     sx={{ fontWeight: "bold", textAlign: "right" }}
                   >{`${physicalStockRedeemed || 0}/${physicalStockLimit || 0}`}</Typography>
