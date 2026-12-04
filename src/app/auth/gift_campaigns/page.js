@@ -1,19 +1,15 @@
 "use client";
 import { Button, CardHeader, DatePicker, Search } from "@/components/Global";
 import GiftCampaignTable from "@/components/Tables/GiftCampaignTable";
+import dayjs from "@/helpers/dayjs";
 import { useApplicationConfig } from "@/hooks/use-application-config";
 import { useAuth } from "@/hooks/use-auth";
 import { useGiftCampaigns } from "@/swr/use-gift-campaigns";
-import TabPanel from "@mui/lab/TabPanel";
 import { Card, CardContent, Grid } from "@mui/material";
-import { styled, useTheme } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useEffect, useState } from "react";
 import { useImmer } from "use-immer";
-
-const StyledTabPanel = styled(TabPanel)(() => ({
-  padding: "15px 0 0 0",
-}));
 
 const defaultFilters = {
   q: "",

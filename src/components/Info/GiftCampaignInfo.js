@@ -26,6 +26,9 @@ export default function GiftCampaignInfo(props) {
     canEdit,
     canPublish,
     canRevoke,
+    canDestroy,
+    revoke,
+    destroy,
   } = props;
   const theme = useTheme();
   const matches = useMediaQuery(theme.breakpoints.down("sm"));
@@ -237,7 +240,20 @@ export default function GiftCampaignInfo(props) {
           >
             Publish
           </Button>
-          <Button canShow={canRevoke} variant="outlined" color="error">
+          <Button
+            canShow={canDestroy}
+            onClick={destroy}
+            variant="outlined"
+            color="error"
+          >
+            Cancel Gift
+          </Button>
+          <Button
+            canShow={canRevoke}
+            onClick={revoke}
+            variant="outlined"
+            color="error"
+          >
             Cancel Gift
           </Button>
         </Stack>

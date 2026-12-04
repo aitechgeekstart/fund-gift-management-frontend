@@ -107,6 +107,52 @@ export default function Page() {
     }
   };
 
+  const revoke = async () => {
+    setLoading(true);
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaigns/${params.gift_campaign_id}/revoke`,
+      {
+        method: "POST",
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("Cancelled", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutate();
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+    }
+  };
+
+  const destroy = async () => {
+    setLoading(true);
+    const response = await fetcherWithToken(
+      `/api/v1/user/gift_campaigns/${params.gift_campaign_id}`,
+      {
+        method: "DELETE",
+      },
+    );
+
+    if (response && response.success) {
+      enqueueSnackbar("Cancelled", {
+        variant: "success",
+      });
+      setLoading(false);
+      mutate();
+    } else {
+      enqueueSnackbar(response.error, {
+        variant: "warning",
+      });
+      setLoading(false);
+    }
+  };
+
   const deliver = async (id) => {
     setLoading(true);
     const response = await fetcherWithToken(
@@ -337,10 +383,13 @@ export default function Page() {
           createdAt={data.created_at}
           createdBy={data.created_by}
           publish={publish}
+          revoke={revoke}
+          destroy={destroy}
           loading={loading}
           canEdit={data.canEdit()}
           canPublish={data.canPublish()}
           canRevoke={data.canRevoke()}
+          canDestroy={data.canDestroy()}
         />
       </Grid>
 

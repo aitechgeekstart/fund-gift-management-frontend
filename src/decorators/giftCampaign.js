@@ -10,6 +10,9 @@ const giftCampaign = {
   canRevoke: function () {
     return this.actionable.includes("revoke");
   },
+  canDestroy: function () {
+    return this.actionable.includes("destroy");
+  },
   giftPeriod: function () {
     return `${dayjs(this.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(this.gift_valid_until).format("DD MMM YYYY")}`;
   },
