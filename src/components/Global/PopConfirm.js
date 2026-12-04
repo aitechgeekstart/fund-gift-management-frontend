@@ -6,8 +6,10 @@ import {
   DialogContentText,
   DialogTitle,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function PopConfirm(props) {
+  const { t } = useTranslation();
   const {
     open,
     title,
@@ -45,7 +47,7 @@ export default function PopConfirm(props) {
       </DialogContent>
       <DialogActions sx={{ justifyContent: "center" }}>
         <Button onClick={handleClose} variant="outlined" sx={{ width: "50%" }}>
-          {buttonTextCancel || "No"}
+          {buttonTextCancel || t("button.no")}
         </Button>
         <Button
           variant="contained"
@@ -56,7 +58,7 @@ export default function PopConfirm(props) {
           onClick={handleApproveFunction}
           sx={{ width: "50%" }}
         >
-          {buttonTextConfirm || "Yes"}
+          {buttonTextConfirm || t("button.yes")}
         </Button>
       </DialogActions>
     </Dialog>

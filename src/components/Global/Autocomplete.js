@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 const StyledAutoComplete = styled(Autocomplete, {
   shouldForwardProp: (prop) => prop !== "paddingright",
@@ -23,6 +24,7 @@ const StyledAutoComplete = styled(Autocomplete, {
 }));
 
 export default function CustomAutocomplete(props) {
+  const { t } = useTranslation();
   const {
     loading,
     loadingSize,
@@ -130,7 +132,7 @@ export default function CustomAutocomplete(props) {
       getOptionLabel={(option) =>
         typeof option === "string" ? option : (option?.label ?? "")
       }
-      noOptionsText={otherProps.noOptionsText || "No options"}
+      noOptionsText={otherProps.noOptionsText || t("info.no_options")}
       forcePopupIcon={!currentValue}
       fullWidth
       clearIcon={<CancelIcon sx={{ fontSize: 16, mr: 0.5 }} />}

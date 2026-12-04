@@ -1,0 +1,24 @@
+{
+  "header": {
+    "add_customer": "Add Customer",
+    "app_name": "PINE WEALTH SOLUTION",
+    "auto_message_digital": "Auto Message(Digital)",
+    "auto_message_post": "Auto Message(Post)",
+    "create_gift": "Create Gift",
+    "customer_list": "Customer List : {{count}}",
+    "digital_code": "Digital Code",
+    "edit_gift": "Edit Gift",
+    "forgot_password": "Forgot Password",
+    "gift_code_for": "Gift Code for : {{mobile_number}}",
+    "gift_management": "Gift Management",
+    "import_customer": "Import Customer",
+    "otp_login": "OTP Login",
+    "preview_message": "Preview Message : {{type}}",
+    "set_password": "Set Password",
+    "sign_in": "Sign in",
+    "update_message_digital": "Update Message (Digital)",
+    "update_message_post": "Update Message (Post)",
+    "update_tracking_number": "Update Tracking Number",
+    "verify_otp": "Verify Your OTP"
+  }
+}

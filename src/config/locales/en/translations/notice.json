@@ -1,0 +1,13 @@
+{
+  "notice": {
+    "added": "Added",
+    "cancelled": "Cancelled",
+    "created": "Created",
+    "delivered": "Delivered",
+    "please_login": "Please Login.",
+    "published": "Published",
+    "recheck_required_fields": "Please recheck all required fields.",
+    "removed": "Removed",
+    "updated": "Updated"
+  }
+}

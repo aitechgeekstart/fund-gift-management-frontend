@@ -20,6 +20,7 @@ import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const defaultData = {
   password: "",
@@ -27,6 +28,7 @@ const defaultData = {
 };
 
 export default function Page() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
   const { fetcherWithToken } = useAuth();
@@ -39,7 +41,7 @@ export default function Page() {
     useState(false);
 
   if (router.isFallback) {
-    return <div>Loading...</div>;
+    return <div>{t("info.loading")}</div>;
   }
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -57,12 +59,12 @@ export default function Page() {
     const keys = [
       {
         value: "password",
-        label: "Password",
+        label: "form.password",
         required: true,
       },
       {
         value: "password_confirmation",
-        label: "Password Confirmation",
+        label: "form.password_confirmation",
         required: true,
       },
     ];
@@ -73,7 +75,9 @@ export default function Page() {
         (!formData[k.value] ||
           isArray(formData[k.value] && formData[k.value].length === 0))
       ) {
-        formError[k.value] = `${k.label} cannot be blank`;
+        formError[k.value] = t("error.cannot_be_blank", {
+          field: t(k.label),
+        });
       }
     });
     setError(formError);
@@ -104,7 +108,7 @@ export default function Page() {
         setErrorMessage(response.error);
       }
     } else {
-      enqueueSnackbar("Please recheck all required fields.", {
+      enqueueSnackbar(t("notice.recheck_required_fields"), {
         variant: "error",
       });
     }
@@ -153,7 +157,7 @@ export default function Page() {
             mt: 2,
           }}
         >
-          Set Password
+          {t("header.set_password")}
         </Typography>
         <Typography
           variant="body2"
@@ -163,7 +167,7 @@ export default function Page() {
             fontWeight: 400,
           }}
         >
-          Please setup your password within the next 5 minutes.
+          {t("info.set_password_description")}
         </Typography>
         <Box sx={{ mt: 4 }}>
           {errorMessage && (
@@ -178,7 +182,7 @@ export default function Page() {
             sx={{ justifyContent: "space-between" }}
           >
             <Grid size={12}>
-              <FormLabel required>Password</FormLabel>
+              <FormLabel required>{t("form.password")}</FormLabel>
             </Grid>
             <Grid size={12}>
               <TextField
@@ -188,7 +192,7 @@ export default function Page() {
                 error={!!error.password}
                 value={formData.password || ""}
                 onChange={(e) => onFormChange(e.target.value, "password")}
-                placeholder="Password"
+                placeholder={t("form.password")}
                 type={showPassword ? "text" : "password"}
                 autoFocus
                 InputProps={{
@@ -209,18 +213,18 @@ export default function Page() {
 
             <Grid size={12} sx={{ mt: 1, mb: 1 }}>
               <Typography variant="body2" color="grey" sx={{ fontWeight: 400 }}>
-                Your password must follow these rules
+                {t("info.password_rules")}
                 <ul style={{ margin: 0, padding: "0 23px" }}>
-                  <li>At least 1 lowercase character</li>
-                  <li>At least 1 uppercase character</li>
-                  <li>At least 1 special character</li>
-                  <li>At least 12 characters long</li>
+                  <li>{t("info.password_rule_lowercase")}</li>
+                  <li>{t("info.password_rule_uppercase")}</li>
+                  <li>{t("info.password_rule_special")}</li>
+                  <li>{t("info.password_rule_length")}</li>
                 </ul>
               </Typography>
             </Grid>
 
             <Grid size={12}>
-              <FormLabel required>Confirm Password</FormLabel>
+              <FormLabel required>{t("form.confirm_password")}</FormLabel>
             </Grid>
             <Grid size={12}>
               <TextField
@@ -232,7 +236,7 @@ export default function Page() {
                 onChange={(e) =>
                   onFormChange(e.target.value, "password_confirmation")
                 }
-                placeholder="Password Confirmation"
+                placeholder={t("form.password_confirmation")}
                 type={showPasswordConfirmation ? "text" : "password"}
                 InputProps={{
                   endAdornment: (
@@ -270,7 +274,7 @@ export default function Page() {
               loading={loading}
               onClick={() => handleSubmit()}
             >
-              Confirm Password
+              {t("button.confirm_password")}
             </Button>
           </Stack>
         </Box>

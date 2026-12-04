@@ -1,0 +1,39 @@
+{
+  "info": {
+    "all_gift_code_must_fill": "ต้องกรอกโค้ดของขวัญให้ครบทุกช่อง",
+    "claimable_digital": "ดิจิทัลที่รับได้:",
+    "claimable_post": "ไปรษณีย์ที่รับได้:",
+    "contact_admin": "กรุณาติดต่อผู้ดูแลระบบ",
+    "copyright": "บริษัทหลักทรัพย์ ไพน์ เวลท์ โซลูชั่น จำกัด",
+    "created_by": "สร้างโดย",
+    "created_date": "วันที่สร้าง",
+    "customer": "ลูกค้า :",
+    "email_value": "อีเมล : {{email}}",
+    "fill_gift_code": "กรอกโค้ดของขวัญ",
+    "forgot_password_description": "กรุณากรอกอีเมลเพื่อดำเนินการต่อ",
+    "fulfillment_type": {
+      "digital": "ดิจิทัล",
+      "physical": "ไปรษณีย์"
+    },
+    "gift_code_claim_hint": "โค้ดของขวัญสำหรับให้ลูกค้าใช้รับของขวัญ",
+    "gift_code_number": "โค้ดของขวัญ #{{number}}",
+    "gift_detail": "รายละเอียดของขวัญ",
+    "gift_period": "ระยะเวลาของขวัญ",
+    "loading": "กำลังโหลด...",
+    "no_data": "ไม่มีข้อมูล",
+    "no_options": "ไม่มีตัวเลือก",
+    "no_permission": "คุณไม่มีสิทธิ์เข้าถึงหน้านี้",
+    "otp_ref": "OTP REF : {{ref}}",
+    "password_rule_length": "ยาวอย่างน้อย 12 ตัวอักษร",
+    "password_rule_lowercase": "มีตัวพิมพ์เล็กอย่างน้อย 1 ตัว",
+    "password_rule_special": "มีอักขระพิเศษอย่างน้อย 1 ตัว",
+    "password_rule_uppercase": "มีตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว",
+    "password_rules": "รหัสผ่านต้องเป็นไปตามเงื่อนไขต่อไปนี้",
+    "period_to": "{{from}} ถึง {{to}}",
+    "preview_message": "ตัวอย่างข้อความ",
+    "ref": "REF : {{code}}",
+    "set_password_description": "กรุณาตั้งรหัสผ่านภายใน 5 นาที",
+    "verify_otp_description": "เราได้ส่งรหัสยืนยันไปที่อีเมลของคุณแล้ว กรุณากรอกรหัสด้านล่างเพื่อดำเนินการต่อ",
+    "view_gift_code": "ดูโค้ดของขวัญ"
+  }
+}

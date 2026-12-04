@@ -4,6 +4,7 @@ import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import { Grid, InputAdornment } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const SearchTextField = styled((props) => (
   <TextField
@@ -43,6 +44,7 @@ const SearchTextField = styled((props) => (
 }));
 
 export default function Search(props) {
+  const { t } = useTranslation();
   const {
     initialData,
     setSearchTerm,
@@ -131,7 +133,7 @@ export default function Search(props) {
           >
             <SearchTextField
               value={formSearch}
-              placeholder={props.placeholder || "SEARCH"}
+              placeholder={props.placeholder || t("form.search")}
               onChange={(e) => setFormSearch(e.target.value)}
               {...others}
             />
@@ -152,7 +154,7 @@ export default function Search(props) {
               }}
             >
               <Button variant="contained" onClick={() => onSearch()}>
-                ค้นหา
+                {t("button.search")}
               </Button>
             </Grid>
           )}

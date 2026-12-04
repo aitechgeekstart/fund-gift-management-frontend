@@ -2,6 +2,7 @@ import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import { styled } from "@mui/material/styles";
 import { upperCase } from "lodash";
+import { useTranslation } from "react-i18next";
 
 const StyledChip = styled((props) => <Chip {...props} />)((props) => ({
   ...(props.fullwidth === "true" && {
@@ -14,6 +15,7 @@ const StyledChip = styled((props) => <Chip {...props} />)((props) => ({
 }));
 
 export default function StatusLabel(props) {
+  const { t } = useTranslation();
   const {
     label,
     color,
@@ -26,7 +28,9 @@ export default function StatusLabel(props) {
     if (!!text) {
       return text;
     } else {
-      return upperCase(label);
+      return label
+        ? t(`status.${label.toLowerCase()}`, { defaultValue: upperCase(label) })
+        : "";
     }
   };
   const statusColor = () => {

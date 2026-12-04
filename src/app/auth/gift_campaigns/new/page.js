@@ -8,8 +8,10 @@ import { Alert, Card, CardContent } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Page() {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const applicationConfig = useApplicationConfig();
   const { fetcherWithToken } = useAuth();
@@ -20,14 +22,14 @@ export default function Page() {
   useEffect(() => {
     applicationConfig.setBreadcrumbs([
       {
-        name: "Gift Management",
+        name: t("breadcrumb.gift_management"),
         to: "/gift_campaigns",
       },
       {
-        name: <strong>{"New"}</strong>,
+        name: <strong>{t("breadcrumb.new")}</strong>,
       },
     ]);
-  }, []);
+  }, [i18n.language]);
 
   const handleSubmit = async (_params) => {
     setLoading(true);
@@ -39,7 +41,7 @@ export default function Page() {
     });
 
     if (response && response.success) {
-      enqueueSnackbar("Created", {
+      enqueueSnackbar(t("notice.created"), {
         variant: "success",
       });
       router.push(`/auth/gift_campaigns/${response.gift_campaign?.id}`);
@@ -57,7 +59,7 @@ export default function Page() {
 
   return (
     <Card variant="outlined">
-      <CardHeader title="Create Gift" />
+      <CardHeader title={t("header.create_gift")} />
       <CardContent>
         {error && <Alert severity="warning">{error}</Alert>}
         <GiftCampaignForm

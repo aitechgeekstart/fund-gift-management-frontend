@@ -24,8 +24,10 @@ import { compact, flattenDeep, isArray } from "lodash";
 import { useSnackbar } from "notistack";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 export default function CustomerListInfo(props) {
+  const { t } = useTranslation();
   const {
     data,
     loading,
@@ -56,7 +58,7 @@ export default function CustomerListInfo(props) {
     const keys = [
       {
         value: "mobile_number",
-        label: "Customer Phone Number",
+        label: "form.customer_phone_number",
         required: true,
       },
     ];
@@ -67,7 +69,9 @@ export default function CustomerListInfo(props) {
         (!formData[k.value] ||
           isArray(formData[k.value] && formData[k.value].length === 0))
       ) {
-        formError[k.value] = `${k.label} cannot be blank`;
+        formError[k.value] = t("error.cannot_be_blank", {
+          field: t(k.label),
+        });
       }
     });
     setError(formError);
@@ -134,7 +138,7 @@ export default function CustomerListInfo(props) {
         handleCloseCustomerForm();
       }
     } else {
-      enqueueSnackbar("Please recheck all required fields.", {
+      enqueueSnackbar(t("notice.recheck_required_fields"), {
         variant: "error",
       });
     }
@@ -149,7 +153,7 @@ export default function CustomerListInfo(props) {
           sx={{ width: "150px" }}
           onClick={handleOpenImportCustomerModal}
         >
-          Import Customer
+          {t("button.import_customer")}
         </Button>
         <Button
           variant="contained"
@@ -157,7 +161,7 @@ export default function CustomerListInfo(props) {
           sx={{ width: "150px" }}
           onClick={handleOpenCustomerForm}
         >
-          Add Customer
+          {t("button.add_customer")}
         </Button>
       </Stack>
     );
@@ -167,7 +171,7 @@ export default function CustomerListInfo(props) {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderCustomerListAction()}
-        title={`Customer List : ${rowCount}`}
+        title={t("header.customer_list", { count: rowCount })}
         actionWidth="50%"
       />
       <CardContent>
@@ -191,13 +195,13 @@ export default function CustomerListInfo(props) {
         open={openImportCustomerFormModal}
         handleCloseModal={handleCloseImportCustomerModal}
         width="500px"
-        title="Import Customer"
+        title={t("header.import_customer")}
       >
         <Grid container spacing={2}>
           <Grid size={6}>
             <Upload
               type="xlsx"
-              label="Upload File"
+              label={t("button.upload_file")}
               updateToParent={uploadExcel}
               variant="contained"
               customStyle={{
@@ -219,7 +223,7 @@ export default function CustomerListInfo(props) {
               color="primary"
               sx={{ fontWeight: "bold", paddingLeft: "33px" }}
             >
-              Customer Phone Number
+              {t("form.customer_phone_number")}
             </Typography>
           </Grid>
 
@@ -246,7 +250,7 @@ export default function CustomerListInfo(props) {
               color="grey"
               onClick={handleCloseImportCustomerModal}
             >
-              Cancel
+              {t("button.cancel")}
             </Button>
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -256,7 +260,7 @@ export default function CustomerListInfo(props) {
               loading={loadingButton}
               onClick={handleBulkCreateCustomer}
             >
-              Save
+              {t("button.save")}
             </Button>
           </Grid>
         </Grid>
@@ -266,12 +270,14 @@ export default function CustomerListInfo(props) {
         open={openCustomerFormModal}
         handleCloseModal={handleCloseCustomerForm}
         width="500px"
-        title="Add Customer"
+        title={t("header.add_customer")}
       >
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-              <FormLabel required>Customer Phone Number</FormLabel>
+              <FormLabel required>
+                {t("form.customer_phone_number")}
+              </FormLabel>
             </Grid>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
               <TextField
@@ -289,7 +295,7 @@ export default function CustomerListInfo(props) {
               color="grey"
               onClick={handleCloseCustomerForm}
             >
-              Cancel
+              {t("button.cancel")}
             </Button>
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -299,7 +305,7 @@ export default function CustomerListInfo(props) {
               loading={loadingButton}
               onClick={handleSubmitCustomer}
             >
-              Save
+              {t("button.save")}
             </Button>
           </Grid>
         </Grid>

@@ -1,5 +1,6 @@
 "use client";
 import LegacyNextLink from "@/components/Global/LegacyNextLink";
+import LanguageSwitcher from "@/components/Global/LanguageSwitcher";
 import PopConfirm from "@/components/Global/PopConfirm";
 import navigatorConfig from "@/components/navigatorConfig";
 import { useAuth } from "@/hooks/use-auth";
@@ -37,6 +38,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { compact } from "lodash";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const _drawerWidth = 300;
 export const drawerWidth = _drawerWidth;
@@ -140,6 +142,7 @@ const CustomListItemText = styled((props) => <ListItemText {...props} />)(
 );
 
 export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
+  const { t } = useTranslation();
   const theme = useTheme();
   const { getNavigators } = navigatorConfig();
   const auth = useAuth();
@@ -239,7 +242,7 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                 <Brightness1Icon fontSize="8px" sx={{ color: "#FFF" }} />
               )}
             </CustomListItemIcon>
-            <CustomListItemText>{value}</CustomListItemText>
+            <CustomListItemText>{t(value)}</CustomListItemText>
           </StyledListItemButton>
         </StyledListItem>
       </LegacyNextLink>
@@ -264,10 +267,12 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
             </IconButton>
 
             <Typography variant="body" noWrap component="div">
-              PINE WEALTH SOLUTION
+              {t("header.app_name")}
             </Typography>
 
             <Box sx={{ flexGrow: 1 }} />
+
+            <LanguageSwitcher />
 
             {screenBreakMatched && (
               <Box sx={{ display: "flex", alignItems: "center" }}>
@@ -311,12 +316,12 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                 >
                   <MenuItem sx={{ width: "240px" }} onClick={handleProfile}>
                     <AccountCircleIcon sx={{ mr: "5px" }} />
-                    Profile
+                    {t("menu.profile")}
                   </MenuItem>
 
                   <MenuItem sx={{ width: "240px" }} onClick={handleLogout}>
                     <LogoutIcon sx={{ mr: "5px" }} />
-                    Logout
+                    {t("menu.logout")}
                   </MenuItem>
                 </Menu>
               </Box>
@@ -326,13 +331,13 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
               open={confirmLogout}
               handleClose={handleClose}
               handleApproveFunction={logout}
-              buttonTextConfirm="Yes"
-              buttonTextCancel="No"
+              buttonTextConfirm={t("button.yes")}
+              buttonTextCancel={t("button.no")}
               content={
                 <>
                   <WarningAmberIcon fontSize="large" color="warning" />
                   <br />
-                  Are you sure you want to log out?
+                  {t("alert.confirm_logout")}
                 </>
               }
             />
@@ -395,7 +400,7 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                 fontWeight: "600",
               }}
             >
-              Menu
+              {t("menu.menu")}
             </span>
             <StyledList
               style={{
@@ -419,7 +424,7 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                             <CircleIcon sx={{ opacity: 0.05 }}></CircleIcon>
                           )}
                         </CustomListItemIcon>
-                        <CustomListItemText>{value}</CustomListItemText>
+                        <CustomListItemText>{t(value)}</CustomListItemText>
                         {opens[key] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                       </StyledListItemButton>
                       <Collapse in={opens[key]} timeout="auto" unmountOnExit>
@@ -449,7 +454,7 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                             <CircleIcon sx={{ opacity: 0.05 }}></CircleIcon>
                           )}
                         </CustomListItemIcon>
-                        <CustomListItemText>{value}</CustomListItemText>
+                        <CustomListItemText>{t(value)}</CustomListItemText>
                       </StyledListItemButton>
                     </LegacyNextLink>
                   ),
@@ -466,7 +471,7 @@ export default function Sidebar({ open, handleDrawerOpen, handleDrawerClose }) {
                     <CustomListItemIcon>
                       <LogoutIcon sx={{ mr: "5px" }} color="white" />
                     </CustomListItemIcon>
-                    <CustomListItemText>Logout</CustomListItemText>
+                    <CustomListItemText>{t("menu.logout")}</CustomListItemText>
                   </StyledListItemButton>
                 </StyledList>
               </Box>

@@ -1,0 +1,17 @@
+{
+  "status": {
+    "active": "ACTIVE",
+    "cancelled": "CANCELLED",
+    "completed": "COMPLETED",
+    "deleted": "DELETED",
+    "delivered": "DELIVERED",
+    "draft": "DRAFT",
+    "eligible": "ELIGIBLE",
+    "inactive": "INACTIVE",
+    "pending": "PENDING",
+    "published": "PUBLISHED",
+    "redeemed": "REDEEMED",
+    "rejected": "REJECTED",
+    "revoked": "REVOKED"
+  }
+}

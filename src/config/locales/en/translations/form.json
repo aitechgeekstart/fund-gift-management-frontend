@@ -1,0 +1,42 @@
+{
+  "form": {
+    "after_customer_claim": "After Customer Claim",
+    "allow_gift_type": "Allow Gift Type",
+    "confirm_password": "Confirm Password",
+    "customer_phone_number": "Customer Phone Number",
+    "digital": "Digital",
+    "digital_stock_mode": {
+      "code_pool": "Auto",
+      "limit": "Manual",
+      "unlimited": "No"
+    },
+    "email": "Email",
+    "email_after_claim": "Email After Claim",
+    "email_body_placeholder": "Enter an example email body. Leave blank if the system should not send an email.",
+    "email_subject_placeholder": "Enter an example email subject. Leave blank if the system should not send an email.",
+    "end_date": "End Date",
+    "gift_detail": "Gift Detail",
+    "gift_name": "Gift Name",
+    "gift_period_date": "Gift Period Date",
+    "gift_photo": "Gift Photo",
+    "limit": "Limit",
+    "message_from_admin": "Message From Admin",
+    "otp": "OTP",
+    "password": "Password",
+    "password_confirmation": "Password Confirmation",
+    "period_end_date": "Period Ended Date",
+    "period_start_date": "Period Start Date",
+    "physical_stock_mode": {
+      "limit": "Allow Post",
+      "unlimited": "Not Allow Post"
+    },
+    "post": "Post",
+    "remember_30_days": "Remember 30 days",
+    "sales_handover": "Delivered by Sales",
+    "search": "SEARCH",
+    "start_date": "Start Date",
+    "template_hint": "Use {gitt_code} to show the Gift Code in the message | Use {start_date} or {end_date} to show the gift start or end date in the message | Use {tracking_number} to show the Tracking Number in the message",
+    "tracking_number": "Tracking Number",
+    "usage": "Usage"
+  }
+}

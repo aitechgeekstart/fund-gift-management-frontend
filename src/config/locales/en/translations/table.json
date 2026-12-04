@@ -1,0 +1,23 @@
+{
+  "table": {
+    "claim_at": "Claim At",
+    "claim_by": "Claim by",
+    "claim_type": "Claim Type",
+    "claimed": "Claimed",
+    "created_by": "Created by",
+    "created_date": "Created Date",
+    "customer_delivery_address": "Customer Delivery Address",
+    "customer_email": "Customer Email",
+    "customer_name": "Customer Name",
+    "customer_phone": "Customer Phone",
+    "gift_code": "Gift Code",
+    "gift_period": "Gift Period",
+    "info": "Info",
+    "name": "Name",
+    "number_of_customer": "Number of Customer",
+    "remove": "Remove",
+    "status": "Status",
+    "tracking_number": "Tracking Number",
+    "unclaimed": "Unclaimed"
+  }
+}

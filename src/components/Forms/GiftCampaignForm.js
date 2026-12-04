@@ -18,6 +18,7 @@ import { isArray } from "lodash";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const buttonStyle = {
   flex: 1,
@@ -84,6 +85,7 @@ const defaultParams = {
 };
 
 export default function GiftCampaignForm(props) {
+  const { t } = useTranslation();
   const { enqueueSnackbar } = useSnackbar();
   const { initialData, handleSubmit, routerBack, loading } = props;
   const [formData, setFormData] = useImmer(
@@ -100,17 +102,17 @@ export default function GiftCampaignForm(props) {
     const keys = [
       {
         value: "name",
-        label: "Name",
+        label: "form.gift_name",
         required: true,
       },
       {
         value: "gift_valid_from",
-        label: "Start Date",
+        label: "form.start_date",
         required: true,
       },
       {
         value: "gift_valid_until",
-        label: "End Date",
+        label: "form.end_date",
         required: true,
       },
     ];
@@ -121,7 +123,9 @@ export default function GiftCampaignForm(props) {
         (!formData[k.value] ||
           isArray(formData[k.value] && formData[k.value].length === 0))
       ) {
-        formError[k.value] = `${k.label} cannot be blank`;
+        formError[k.value] = t("error.cannot_be_blank", {
+          field: t(k.label),
+        });
       }
     });
     setError(formError);
@@ -229,7 +233,7 @@ export default function GiftCampaignForm(props) {
       }
       handleSubmit(_params);
     } else {
-      enqueueSnackbar("Please recheck all required fields.", {
+      enqueueSnackbar(t("notice.recheck_required_fields"), {
         variant: "error",
       });
     }
@@ -245,7 +249,7 @@ export default function GiftCampaignForm(props) {
       >
         <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-            <FormLabel required>Gift Name</FormLabel>
+            <FormLabel required>{t("form.gift_name")}</FormLabel>
           </Grid>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
             <TextField
@@ -259,14 +263,14 @@ export default function GiftCampaignForm(props) {
 
         <Grid size={12}>
           <Typography variant="h6" color="primary" sx={{ fontWeight: "bold" }}>
-            Allow Gift Type
+            {t("form.allow_gift_type")}
           </Typography>
         </Grid>
 
         <Grid size={12} container spacing={10} sx={{ alignItems: "baseline" }}>
           <Grid size={{ xs: 12, sm: 12, md: 6 }} container spacing={1}>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-              <FormLabel>Digital</FormLabel>
+              <FormLabel>{t("form.digital")}</FormLabel>
             </Grid>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -274,9 +278,18 @@ export default function GiftCampaignForm(props) {
                   value={formData.digital_stock_mode}
                   onChange={onDigitalTypeChange}
                   options={[
-                    { value: "unlimited", label: "No" },
-                    { value: "limit", label: "Manual" },
-                    { value: "code_pool", label: "Auto" },
+                    {
+                      value: "unlimited",
+                      label: t("form.digital_stock_mode.unlimited"),
+                    },
+                    {
+                      value: "limit",
+                      label: t("form.digital_stock_mode.limit"),
+                    },
+                    {
+                      value: "code_pool",
+                      label: t("form.digital_stock_mode.code_pool"),
+                    },
                   ]}
                 />
               </Box>
@@ -288,7 +301,7 @@ export default function GiftCampaignForm(props) {
               sx={{ alignItems: "center" }}
             >
               <Grid size={{ xs: 4, sm: 2, md: 2 }}>
-                <FormLabel>Limit</FormLabel>
+                <FormLabel>{t("form.limit")}</FormLabel>
               </Grid>
               <Grid size={{ xs: 8, sm: 10, md: 10 }}>
                 <NumberField
@@ -310,7 +323,7 @@ export default function GiftCampaignForm(props) {
               sx={{ alignItems: "center" }}
             >
               <Grid size={{ xs: 4, sm: 2, md: 2 }}>
-                <FormLabel>Usage</FormLabel>
+                <FormLabel>{t("form.usage")}</FormLabel>
               </Grid>
               <Grid size={{ xs: 8, sm: 10, md: 10 }}>
                 <NumberField
@@ -329,7 +342,7 @@ export default function GiftCampaignForm(props) {
 
           <Grid size={{ xs: 12, sm: 12, md: 6 }} container spacing={1}>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-              <FormLabel>Post</FormLabel>
+              <FormLabel>{t("form.post")}</FormLabel>
             </Grid>
             <Grid size={{ xs: 12, sm: 12, md: 12 }}>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -337,8 +350,14 @@ export default function GiftCampaignForm(props) {
                   value={formData.physical_stock_mode}
                   onChange={onPhysicalTypeChange}
                   options={[
-                    { value: "unlimited", label: "Not Allow Post" },
-                    { value: "limit", label: "Allow Post" },
+                    {
+                      value: "unlimited",
+                      label: t("form.physical_stock_mode.unlimited"),
+                    },
+                    {
+                      value: "limit",
+                      label: t("form.physical_stock_mode.limit"),
+                    },
                   ]}
                 />
               </Box>
@@ -350,7 +369,7 @@ export default function GiftCampaignForm(props) {
               sx={{ alignItems: "center" }}
             >
               <Grid size={{ xs: 4, sm: 2, md: 2 }}>
-                <FormLabel>Limit</FormLabel>
+                <FormLabel>{t("form.limit")}</FormLabel>
               </Grid>
               <Grid size={{ xs: 8, sm: 10, md: 10 }}>
                 <NumberField
@@ -374,12 +393,12 @@ export default function GiftCampaignForm(props) {
           sx={{ alignItems: "center" }}
         >
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-            <FormLabel>Gift Photo</FormLabel>
+            <FormLabel>{t("form.gift_photo")}</FormLabel>
           </Grid>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
             <Upload
               fileList="image"
-              label="Update Gift Photo"
+              label={t("button.update_gift_photo")}
               variant="contained"
               attachment={formData.image || ""}
               error={error.image}
@@ -394,7 +413,7 @@ export default function GiftCampaignForm(props) {
 
         <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-            <FormLabel>Gift Detail</FormLabel>
+            <FormLabel>{t("form.gift_detail")}</FormLabel>
           </Grid>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
             <TextField
@@ -409,7 +428,7 @@ export default function GiftCampaignForm(props) {
         </Grid>
         <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
           <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-            <FormLabel required>Gift Period Date</FormLabel>
+            <FormLabel required>{t("form.gift_period_date")}</FormLabel>
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
             <DatePicker
@@ -417,7 +436,7 @@ export default function GiftCampaignForm(props) {
               helperText={error.gift_valid_from}
               error={!!error.gift_valid_from}
               value={formData.gift_valid_from}
-              placeholder="Start Date"
+              placeholder={t("form.start_date")}
               onChange={(e) => onFormChange("gift_valid_from", e)}
             />
           </Grid>
@@ -427,7 +446,7 @@ export default function GiftCampaignForm(props) {
               helperText={error.gift_valid_until}
               error={!!error.gift_valid_until}
               value={formData.gift_valid_until}
-              placeholder="End Date"
+              placeholder={t("form.end_date")}
               onChange={(e) => onFormChange("gift_valid_until", e)}
             />
           </Grid>
@@ -438,7 +457,7 @@ export default function GiftCampaignForm(props) {
       <Grid container spacing={2} sx={{ justifyContent: "center" }}>
         <Grid size={{ xs: 12, sm: 6, md: 6 }}>
           <Button variant="outlined" color="grey" onClick={() => routerBack()}>
-            Cancel
+            {t("button.cancel")}
           </Button>
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -448,7 +467,7 @@ export default function GiftCampaignForm(props) {
             loading={loading}
             onClick={() => _handleSubmit()}
           >
-            {!!initialData?.id ? "Save Gift" : "Create Gift"}
+            {!!initialData?.id ? t("button.save_gift") : t("button.create_gift")}
           </Button>
         </Grid>
       </Grid>

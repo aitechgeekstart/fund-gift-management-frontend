@@ -1,0 +1,7 @@
+{
+  "error": {
+    "cannot_be_blank": "กรุณากรอก{{field}}",
+    "please_input_otp": "กรุณากรอก OTP",
+    "please_wait_seconds": "กรุณารอ {{countdown}} วินาที"
+  }
+}

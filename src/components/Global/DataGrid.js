@@ -1,6 +1,7 @@
 import { Stack } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { DataGrid } from "@mui/x-data-grid";
+import { useTranslation } from "react-i18next";
 
 const StyledDataGrid = styled((props) => <DataGrid {...props} />)(() => ({
   "& .MuiDataGrid-columnHeaderTitle": {
@@ -19,6 +20,7 @@ const StyledDataGrid = styled((props) => <DataGrid {...props} />)(() => ({
 }));
 
 export default function GKDataGrid(props) {
+  const { t } = useTranslation();
   let {
     density,
     disableNoDataText,
@@ -78,7 +80,7 @@ export default function GKDataGrid(props) {
       components={{
         NoRowsOverlay: () => (
           <Stack height="100%" alignItems="center" justifyContent="center">
-            {!disableNoDataText ? "No Data" : ""}
+            {!disableNoDataText ? t("info.no_data") : ""}
           </Stack>
         ),
       }}

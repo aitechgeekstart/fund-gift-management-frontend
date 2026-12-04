@@ -1,0 +1,24 @@
+{
+  "header": {
+    "add_customer": "เพิ่มลูกค้า",
+    "app_name": "PINE WEALTH SOLUTION",
+    "auto_message_digital": "ข้อความอัตโนมัติ (ดิจิทัล)",
+    "auto_message_post": "ข้อความอัตโนมัติ (ไปรษณีย์)",
+    "create_gift": "สร้างของขวัญ",
+    "customer_list": "รายชื่อลูกค้า : {{count}}",
+    "digital_code": "โค้ดดิจิทัล",
+    "edit_gift": "แก้ไขของขวัญ",
+    "forgot_password": "ลืมรหัสผ่าน",
+    "gift_code_for": "โค้ดของขวัญของ : {{mobile_number}}",
+    "gift_management": "จัดการของขวัญ",
+    "import_customer": "นำเข้าลูกค้า",
+    "otp_login": "เข้าสู่ระบบด้วย OTP",
+    "preview_message": "ตัวอย่างข้อความ : {{type}}",
+    "set_password": "ตั้งรหัสผ่าน",
+    "sign_in": "เข้าสู่ระบบ",
+    "update_message_digital": "แก้ไขข้อความ (ดิจิทัล)",
+    "update_message_post": "แก้ไขข้อความ (ไปรษณีย์)",
+    "update_tracking_number": "แก้ไขเลขพัสดุ",
+    "verify_otp": "ยืนยันรหัส OTP"
+  }
+}

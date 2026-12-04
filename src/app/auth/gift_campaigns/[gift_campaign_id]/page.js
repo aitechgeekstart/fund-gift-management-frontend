@@ -15,8 +15,10 @@ import { isEmpty } from "lodash";
 import { useParams } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Page() {
+  const { t, i18n } = useTranslation();
   const params = useParams();
   const applicationConfig = useApplicationConfig();
   const { fetcherWithToken } = useAuth();
@@ -70,7 +72,7 @@ export default function Page() {
     if (!isValidating && !isEmpty(data)) {
       applicationConfig.setBreadcrumbs([
         {
-          name: "Gift Management",
+          name: t("breadcrumb.gift_management"),
           to: "/gift_campaigns",
         },
         {
@@ -78,7 +80,7 @@ export default function Page() {
         },
       ]);
     }
-  }, [isValidating, data]);
+  }, [isValidating, data, i18n.language]);
 
   if (isEmpty(data) || (isValidating && isEmpty(data))) {
     return <LoadingScreen />;
@@ -94,7 +96,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Published", {
+      enqueueSnackbar(t("notice.published"), {
         variant: "success",
       });
       setLoading(false);
@@ -117,7 +119,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Cancelled", {
+      enqueueSnackbar(t("notice.cancelled"), {
         variant: "success",
       });
       setLoading(false);
@@ -140,7 +142,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Cancelled", {
+      enqueueSnackbar(t("notice.cancelled"), {
         variant: "success",
       });
       setLoading(false);
@@ -163,7 +165,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Delivered", {
+      enqueueSnackbar(t("notice.delivered"), {
         variant: "success",
       });
       setLoading(false);
@@ -188,7 +190,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Delivered", {
+      enqueueSnackbar(t("notice.delivered"), {
         variant: "success",
       });
       setLoading(false);
@@ -215,7 +217,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Updated", {
+      enqueueSnackbar(t("notice.updated"), {
         variant: "success",
       });
       setLoading(false);
@@ -242,7 +244,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Added", {
+      enqueueSnackbar(t("notice.added"), {
         variant: "success",
       });
       setLoading(false);
@@ -269,7 +271,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("created", {
+      enqueueSnackbar(t("notice.created"), {
         variant: "success",
       });
       setLoading(false);
@@ -296,7 +298,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Added", {
+      enqueueSnackbar(t("notice.added"), {
         variant: "success",
       });
       setLoading(false);
@@ -323,7 +325,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("created", {
+      enqueueSnackbar(t("notice.created"), {
         variant: "success",
       });
       setLoading(false);
@@ -347,7 +349,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("removed", {
+      enqueueSnackbar(t("notice.removed"), {
         variant: "success",
       });
       setLoading(false);

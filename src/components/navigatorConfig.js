@@ -5,7 +5,7 @@ import { isEmpty } from "lodash";
 const defaultNavigators = () => [
   {
     key: "GIFT_CAMPAIGNS",
-    value: "Gift Management",
+    value: "menu.gift_management",
     to: `/auth/gift_campaigns`,
     icon: <ArticleIcon fontSize="small" sx={{ color: "#FFF" }} />,
     permissions: "no_permission",

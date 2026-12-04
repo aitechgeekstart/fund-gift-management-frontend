@@ -5,8 +5,10 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { Box, Tooltip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { isEmpty } from "lodash";
+import { useTranslation } from "react-i18next";
 
 export default function DigitalCodeTable(props) {
+  const { t } = useTranslation();
   const {
     data,
     loading,
@@ -31,9 +33,9 @@ export default function DigitalCodeTable(props) {
       width: 60,
       renderCell: (params) => {
         return (
-          <Tooltip title="Remove" placement="top">
+          <Tooltip title={t("table.remove")} placement="top">
             <IconButton
-              aria-label="Remove"
+              aria-label={t("table.remove")}
               size="small"
               onClick={() => remove(params.id)}
             >
@@ -46,7 +48,7 @@ export default function DigitalCodeTable(props) {
     {
       disableColumnMenu: true,
       field: "code",
-      headerName: "Gift Code",
+      headerName: t("table.gift_code"),
       align: "left",
       headerAlign: "left",
       minWidth: 150,
@@ -74,7 +76,7 @@ export default function DigitalCodeTable(props) {
     {
       disableColumnMenu: true,
       field: "name",
-      headerName: "Claim by",
+      headerName: t("table.claim_by"),
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {

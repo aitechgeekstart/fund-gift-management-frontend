@@ -6,8 +6,10 @@ import { Box, Card, CardContent, Grid, Stack, Typography } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
 export default function GiftCampaignInfo(props) {
+  const { t } = useTranslation();
   const {
     id,
     name,
@@ -46,7 +48,7 @@ export default function GiftCampaignInfo(props) {
             window.location = `/auth/gift_campaigns/${id}/edit`;
           }}
         >
-          Edit
+          {t("button.edit")}
         </Button>
       </Stack>
     );
@@ -56,7 +58,7 @@ export default function GiftCampaignInfo(props) {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderGiftCampaignAction()}
-        title="Gift Management"
+        title={t("header.gift_management")}
         actionWidth="50%"
       />
       <CardContent>
@@ -125,7 +127,7 @@ export default function GiftCampaignInfo(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Claimable Digital:{" "}
+                  {t("info.claimable_digital")}{" "}
                 </Typography>
                 <Box sx={{ paddingTop: "20px" }}>
                   <Typography
@@ -150,7 +152,7 @@ export default function GiftCampaignInfo(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Claimable Post:{" "}
+                  {t("info.claimable_post")}{" "}
                 </Typography>
                 <Box sx={{ paddingTop: "20px" }}>
                   <Typography
@@ -170,7 +172,7 @@ export default function GiftCampaignInfo(props) {
                 color="primary"
                 sx={{ fontWeight: "bold" }}
               >
-                Gift Detail
+                {t("info.gift_detail")}
               </Typography>
             </Grid>
             <Grid size={12} sx={{ whiteSpace: "pre" }}>
@@ -186,7 +188,7 @@ export default function GiftCampaignInfo(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Gift Period
+                  {t("info.gift_period")}
                 </Typography>
               </Box>
               <Box>
@@ -202,7 +204,7 @@ export default function GiftCampaignInfo(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Created Date
+                  {t("info.created_date")}
                 </Typography>
               </Box>
               <Box>
@@ -218,7 +220,7 @@ export default function GiftCampaignInfo(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Created by
+                  {t("info.created_by")}
                 </Typography>
               </Box>
               <Box>
@@ -238,7 +240,7 @@ export default function GiftCampaignInfo(props) {
             loading={loading}
             onClick={publish}
           >
-            Publish
+            {t("button.publish")}
           </Button>
           <Button
             canShow={canDestroy}
@@ -246,7 +248,7 @@ export default function GiftCampaignInfo(props) {
             variant="outlined"
             color="error"
           >
-            Cancel Gift
+            {t("button.cancel_gift")}
           </Button>
           <Button
             canShow={canRevoke}
@@ -254,7 +256,7 @@ export default function GiftCampaignInfo(props) {
             variant="outlined"
             color="error"
           >
-            Cancel Gift
+            {t("button.cancel_gift")}
           </Button>
         </Stack>
       </CardContent>

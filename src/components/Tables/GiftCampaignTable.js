@@ -5,8 +5,10 @@ import FeedIcon from "@mui/icons-material/Feed";
 import { Box, Tooltip } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { isEmpty } from "lodash";
+import { useTranslation } from "react-i18next";
 
 export default function GiftCampaignTable(props) {
+  const { t } = useTranslation();
   const {
     data,
     loading,
@@ -31,9 +33,9 @@ export default function GiftCampaignTable(props) {
       renderCell: (params) => {
         return (
           can(["api/v1/user/gift_campaigns#show"]) && (
-            <Tooltip title="Info" placement="top">
+            <Tooltip title={t("table.info")} placement="top">
               <IconButton
-                aria-label="Info"
+                aria-label={t("table.info")}
                 size="small"
                 onClick={() => {
                   window.location = `/auth/gift_campaigns/${params.row.id}`;
@@ -49,7 +51,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "created_at",
-      headerName: "Created Date",
+      headerName: t("table.created_date"),
       minWidth: 150,
       valueGetter: (value, row) => {
         return dayjs(row.created_at).format("DD MMM YYYY HH:mm");
@@ -58,7 +60,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "name",
-      headerName: "Name",
+      headerName: t("table.name"),
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
@@ -68,7 +70,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "eligible",
-      headerName: "Number of Customer",
+      headerName: t("table.number_of_customer"),
       minWidth: 160,
       valueGetter: (value, row) => {
         return row.eligible || "0";
@@ -77,7 +79,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "redeemed",
-      headerName: "Claimed",
+      headerName: t("table.claimed"),
       minWidth: 80,
       valueGetter: (value, row) => {
         return row.redeemed || "0";
@@ -86,7 +88,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "delivered",
-      headerName: "Unclaimed",
+      headerName: t("table.unclaimed"),
       minWidth: 80,
       valueGetter: (value, row) => {
         return row.delivered || "0";
@@ -95,7 +97,7 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "created_by",
-      headerName: "Created by",
+      headerName: t("table.created_by"),
       minWidth: 120,
       valueGetter: (value, row) => {
         return row.created_by || "-";
@@ -104,16 +106,19 @@ export default function GiftCampaignTable(props) {
     {
       disableColumnMenu: true,
       field: "gift_period",
-      headerName: "Gift Period",
+      headerName: t("table.gift_period"),
       minWidth: 220,
       valueGetter: (value, row) => {
-        return `${dayjs(row.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(row.gift_valid_until).format("DD MMM YYYY")}`;
+        return t("info.period_to", {
+          from: dayjs(row.gift_valid_from).format("DD MMM YYYY"),
+          to: dayjs(row.gift_valid_until).format("DD MMM YYYY"),
+        });
       },
     },
     {
       disableColumnMenu: true,
       field: "status",
-      headerName: "Status",
+      headerName: t("table.status"),
       align: "center",
       headerAlign: "center",
       width: 130,

@@ -2,8 +2,10 @@ import { Button, FormLabel, TextField } from "@/components/Global";
 import { Grid, Typography } from "@mui/material";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 export default function TemplateForm(props) {
+  const { t } = useTranslation();
   const { type, routerBack, submit, loading, initialData } = props;
   const [error, setError] = useState({});
   const [formData, setFormData] = useImmer({
@@ -25,13 +27,12 @@ export default function TemplateForm(props) {
     <Grid container spacing={2}>
       <Grid size={12}>
         <Typography variant="body" color="primary">
-          {`ใส่ {gitt_code} เพื่อแสดง Gift Code ใน Message | ใส่ {start_date} หรือ {end_date} เพื่อแสดง วันที่เริ่มหรือวันที่สิ้นสุดของ Gift ใน Message | ใส่ {tracking_number} เพื่อแสดง
-                  Tracking Number ใน Message`}
+          {t("form.template_hint")}
         </Typography>
       </Grid>
       <Grid size={12} container>
         <Grid size={12}>
-          <FormLabel>After Customer Claim</FormLabel>
+          <FormLabel>{t("form.after_customer_claim")}</FormLabel>
         </Grid>
         <Grid size={12}>
           <TextField
@@ -48,7 +49,7 @@ export default function TemplateForm(props) {
       </Grid>
       <Grid size={12} container>
         <Grid size={12}>
-          <FormLabel>Message From Admin</FormLabel>
+          <FormLabel>{t("form.message_from_admin")}</FormLabel>
         </Grid>
         <Grid size={12}>
           <TextField
@@ -65,14 +66,14 @@ export default function TemplateForm(props) {
       </Grid>
       <Grid size={12} container>
         <Grid size={12}>
-          <FormLabel>Email Aftere Claim</FormLabel>
+          <FormLabel>{t("form.email_after_claim")}</FormLabel>
         </Grid>
         <Grid size={12}>
           <TextField
             helperText={error[`${type}_delivery_email_subject`]}
             error={!!error[`${type}_delivery_email_subject`]}
             value={formData[`${type}_delivery`].email_subject || ""}
-            placeholder="กรุณากรอกตัวอย่าง Subject Email หากต้องการให้ระบบไม่ส่ง Email ให้ปล่อยไว้เป็นค่าว่าง"
+            placeholder={t("form.email_subject_placeholder")}
             onChange={(e) =>
               onFormChange(`${type}_delivery`, "email_subject", e.target.value)
             }
@@ -85,7 +86,7 @@ export default function TemplateForm(props) {
             helperText={error[`${type}_delivery_email_body`]}
             error={!!error[`${type}_delivery_email_body`]}
             value={formData[`${type}_delivery`].email_body || ""}
-            placeholder="กรุณากรอกตัวอย่าง Body Email หากต้องการให้ระบบไม่ส่ง Email ให้ปล่อยไว้เป็นค่าว่าง"
+            placeholder={t("form.email_body_placeholder")}
             onChange={(e) =>
               onFormChange(`${type}_delivery`, "email_body", e.target.value)
             }
@@ -96,7 +97,7 @@ export default function TemplateForm(props) {
       <Grid size={12} container spacing={2} sx={{ justifyContent: "center" }}>
         <Grid size={{ xs: 12, sm: 6, md: 6 }}>
           <Button variant="outlined" color="primary" onClick={routerBack}>
-            Cancel
+            {t("button.cancel")}
           </Button>
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -106,7 +107,7 @@ export default function TemplateForm(props) {
             loading={loading}
             onClick={() => _handleSubmit()}
           >
-            Save
+            {t("button.save")}
           </Button>
         </Grid>
       </Grid>

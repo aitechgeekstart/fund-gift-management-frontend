@@ -1,0 +1,7 @@
+{
+  "error": {
+    "cannot_be_blank": "{{field}} cannot be blank",
+    "please_input_otp": "Please input OTP",
+    "please_wait_seconds": "Please wait for {{countdown}} seconds."
+  }
+}

@@ -8,12 +8,14 @@ import { Box, Card, CardContent, Grid, Stack, Tab } from "@mui/material";
 import { styled, useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const StyledTabPanel = styled(TabPanel)(() => ({
   padding: "15px 0 0 0",
 }));
 
 export default function PostMessageInfo(props) {
+  const { t } = useTranslation();
   const {
     canEdit,
     subject,
@@ -61,7 +63,7 @@ export default function PostMessageInfo(props) {
           sx={{ width: "150px" }}
           onClick={handleOpenPhysicalMessage}
         >
-          Update Message
+          {t("button.update_message")}
         </Button>
       </Stack>
     );
@@ -71,7 +73,7 @@ export default function PostMessageInfo(props) {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderPostMessageAction()}
-        title="Auto Message(Post)"
+        title={t("header.auto_message_post")}
         actionWidth="50%"
       />
       <CardContent>
@@ -98,9 +100,9 @@ export default function PostMessageInfo(props) {
                   },
                 }}
               >
-                <Tab label="After Customer Claim" value="customer" />
-                <Tab label="Message From Admin" value="admin" />
-                <Tab label="Email After Claim" value="email" />
+                <Tab label={t("form.after_customer_claim")} value="customer" />
+                <Tab label={t("form.message_from_admin")} value="admin" />
+                <Tab label={t("form.email_after_claim")} value="email" />
               </TabList>
             </Box>
             <StyledTabPanel value="customer">
@@ -127,7 +129,7 @@ export default function PostMessageInfo(props) {
         open={openPhysicalMessageModal}
         handleCloseModal={handleClosePhysicalMessage}
         width="500px"
-        title="Update Message (Post)"
+        title={t("header.update_message_post")}
       >
         <TemplateForm
           type="physical"

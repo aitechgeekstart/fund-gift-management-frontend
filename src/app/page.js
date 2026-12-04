@@ -1,9 +1,12 @@
 "use client";
+import "@/config/i18n";
 import useEffectOnce from "@/hooks/use-effect-once";
 import { Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 export default function Page() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   useEffectOnce(() => {
@@ -17,7 +20,7 @@ export default function Page() {
       direction="row"
       sx={{ height: "30vh", justifyContent: "center", alignItems: "center" }}
     >
-      LOADING...
+      {t("info.loading")}
     </Grid>
   );
 }

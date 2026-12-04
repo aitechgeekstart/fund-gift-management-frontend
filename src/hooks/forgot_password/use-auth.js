@@ -1,4 +1,5 @@
 "use client";
+import i18n from "@/config/i18n";
 import { getApiPath } from "@/helpers";
 import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
@@ -49,7 +50,7 @@ function useAuthProvider() {
         variant: "error",
       });
     } else if (response.status === 401) {
-      enqueueSnackbar("Please Login.", {
+      enqueueSnackbar(i18n.t("notice.please_login"), {
         variant: "error",
       });
       await logout();

@@ -6,6 +6,7 @@ import DataGrid from "./DataGrid";
 import DatePicker from "./DatePicker";
 import FormData from "./FormData";
 import FormLabel from "./FormLabel";
+import LanguageSwitcher from "./LanguageSwitcher";
 import LegacyNextLink from "./LegacyNextLink";
 import LoadingScreen from "./LoadingScreen";
 import Modal from "./Modal";
@@ -25,6 +26,7 @@ export {
   DatePicker,
   FormData,
   FormLabel,
+  LanguageSwitcher,
   LegacyNextLink,
   LoadingScreen,
   Modal,

@@ -1,10 +1,13 @@
 "use client";
+import "@/config/i18n";
+import { useLanguage } from "@/hooks/use-language";
 import MUIThemeProvider from "@/components/ThemeProvider";
 import ApplicationConfigProvider from "@/hooks/use-application-config";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Grid } from "@mui/material";
 
 export default function Layout({ children }) {
+  useLanguage();
   return (
     <ApplicationConfigProvider>
       <AuthProvider>

@@ -1,5 +1,7 @@
 import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 export default function AppCopyright(props) {
+  const { t } = useTranslation();
   return (
     <Typography
       variant="body2"
@@ -8,7 +10,7 @@ export default function AppCopyright(props) {
       {...props}
     >
       {`${new Date().getFullYear()} © `}
-      Pine Wealth Solution Securities Company Limited
+      {t("info.copyright")}
     </Typography>
   );
 }

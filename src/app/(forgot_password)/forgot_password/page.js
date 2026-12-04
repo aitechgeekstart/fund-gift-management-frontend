@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const defaultData = {
   email: "",
@@ -53,6 +54,7 @@ const CustomTextField = styled((props) => (
 }));
 
 export default function Page() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { fetcherWithToken } = useAuth(false);
   const [loading, setLoading] = useState(false);
@@ -92,12 +94,12 @@ export default function Page() {
     const keys = [
       {
         value: "email",
-        label: "Email",
+        label: "form.email",
         required: !hasOtp,
       },
       {
         value: "otp",
-        label: "OTP",
+        label: "form.otp",
         required: hasOtp,
       },
     ];
@@ -108,12 +110,14 @@ export default function Page() {
         (!formData[k.value] ||
           isArray(formData[k.value] && formData[k.value].length === 0))
       ) {
-        formError[k.value] = `${k.label} cannot be blank`;
+        formError[k.value] = t("error.cannot_be_blank", {
+          field: t(k.label),
+        });
       }
     });
     if (hasOtp && formData.otp.length !== 6) {
-      setErrorMessage("Please input OTP");
-      formError["otp"] = "Please input OTP";
+      setErrorMessage(t("error.please_input_otp"));
+      formError["otp"] = t("error.please_input_otp");
     }
     setError(formError);
     return Object.keys(formError).length < 1;
@@ -142,13 +146,13 @@ export default function Page() {
           setLoading(false);
         }
       } else {
-        enqueueSnackbar("Please recheck all required fields.", {
+        enqueueSnackbar(t("notice.recheck_required_fields"), {
           variant: "error",
         });
         setLoading(false);
       }
     } else {
-      setErrorMessage(`Please wait for ${countdown} seconds.`);
+      setErrorMessage(t("error.please_wait_seconds", { countdown }));
       setLoading(false);
     }
   };
@@ -175,7 +179,7 @@ export default function Page() {
         setLoading(false);
       }
     } else {
-      enqueueSnackbar("Please recheck all required fields.", {
+      enqueueSnackbar(t("notice.recheck_required_fields"), {
         variant: "error",
       });
       setLoading(false);
@@ -231,7 +235,7 @@ export default function Page() {
               mt: 2,
             }}
           >
-            Verify Your OTP
+            {t("header.verify_otp")}
           </Typography>
           <Typography
             variant="body2"
@@ -241,8 +245,7 @@ export default function Page() {
               fontWeight: 400,
             }}
           >
-            {`We've sent a verification code to your email. Enter it below to
-              continue.`}
+            {t("info.verify_otp_description")}
           </Typography>
           <Box sx={{ mt: 4 }}>
             {errorMessage && (
@@ -258,12 +261,12 @@ export default function Page() {
             >
               <Grid size={6}>
                 <Typography color="primary" sx={{ fontSize: "0.075rem" }}>
-                  Email : {formData.email}
+                  {t("info.email_value", { email: formData.email })}
                 </Typography>
               </Grid>
               <Grid size={6} sx={{ textAlign: "right" }}>
                 <Typography color="primary" sx={{ fontSize: "0.075rem" }}>
-                  OTP REF : {formData.ref}
+                  {t("info.otp_ref", { ref: formData.ref })}
                 </Typography>
               </Grid>
               <Grid size={12}>
@@ -288,7 +291,7 @@ export default function Page() {
               onClick={() => verifyOtp()}
               loading={loading}
             >
-              Submit
+              {t("button.submit")}
             </Button>
 
             <Button
@@ -298,7 +301,9 @@ export default function Page() {
               disabled={countdown > 0}
               onClick={() => forgotPassword()}
             >
-              {countdown === 0 ? "Re-Send" : `Re-Send [${countdown}]`}
+              {countdown === 0
+                ? t("button.resend")
+                : t("button.resend_countdown", { countdown })}
             </Button>
 
             <Button
@@ -307,7 +312,7 @@ export default function Page() {
               color="grey"
               onClick={() => routerBack()}
             >
-              Back to login
+              {t("button.back_to_login")}
             </Button>
           </Stack>
         </Box>
@@ -339,7 +344,7 @@ export default function Page() {
               mt: 2,
             }}
           >
-            Forgot Password
+            {t("header.forgot_password")}
           </Typography>
           <Typography
             variant="body2"
@@ -349,7 +354,7 @@ export default function Page() {
               fontWeight: 400,
             }}
           >
-            Please enter email to keep process.
+            {t("info.forgot_password_description")}
           </Typography>
           <Box sx={{ mt: 4 }}>
             {errorMessage && (
@@ -364,7 +369,7 @@ export default function Page() {
               sx={{ justifyContent: "space-between" }}
             >
               <Grid size={12}>
-                <FormLabel required>Email</FormLabel>
+                <FormLabel required>{t("form.email")}</FormLabel>
               </Grid>
               <Grid size={12}>
                 <CustomTextField
@@ -374,7 +379,7 @@ export default function Page() {
                   value={formData.email || ""}
                   onChange={(e) => onFormChange(e.target.value, "email")}
                   autoFocus
-                  placeholder="Email"
+                  placeholder={t("form.email")}
                 />
               </Grid>
             </Grid>
@@ -397,7 +402,9 @@ export default function Page() {
                 disabled={countdown > 0}
                 onClick={() => forgotPassword()}
               >
-                {countdown === 0 ? "Submit" : `Submit [${countdown}]`}
+                {countdown === 0
+                  ? t("button.submit")
+                  : t("button.submit_countdown", { countdown })}
               </Button>
 
               <Button
@@ -406,7 +413,7 @@ export default function Page() {
                 color="grey"
                 onClick={() => routerBack()}
               >
-                Back to login
+                {t("button.back_to_login")}
               </Button>
             </Stack>
           </Box>

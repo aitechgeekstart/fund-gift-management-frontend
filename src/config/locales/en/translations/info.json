@@ -1,0 +1,39 @@
+{
+  "info": {
+    "all_gift_code_must_fill": "All gift code must fill",
+    "claimable_digital": "Claimable Digital:",
+    "claimable_post": "Claimable Post:",
+    "contact_admin": "Please contact your system administrator.",
+    "copyright": "Pine Wealth Solution Securities Company Limited",
+    "created_by": "Created by",
+    "created_date": "Created Date",
+    "customer": "Customer :",
+    "email_value": "Email : {{email}}",
+    "fill_gift_code": "Fill Gift Code",
+    "forgot_password_description": "Please enter email to keep process.",
+    "fulfillment_type": {
+      "digital": "Digital",
+      "physical": "Post"
+    },
+    "gift_code_claim_hint": "This is gift code for customer to claim",
+    "gift_code_number": "Gift code #{{number}}",
+    "gift_detail": "Gift Detail",
+    "gift_period": "Gift Period",
+    "loading": "LOADING...",
+    "no_data": "No Data",
+    "no_options": "No options",
+    "no_permission": "You do not have permission to view this page.",
+    "otp_ref": "OTP REF : {{ref}}",
+    "password_rule_length": "At least 12 characters long",
+    "password_rule_lowercase": "At least 1 lowercase character",
+    "password_rule_special": "At least 1 special character",
+    "password_rule_uppercase": "At least 1 uppercase character",
+    "password_rules": "Your password must follow these rules",
+    "period_to": "{{from}} to {{to}}",
+    "preview_message": "Preview Message",
+    "ref": "REF : {{code}}",
+    "set_password_description": "Please setup your password within the next 5 minutes.",
+    "verify_otp_description": "We've sent a verification code to your email. Enter it below to continue.",
+    "view_gift_code": "View Gift Code"
+  }
+}

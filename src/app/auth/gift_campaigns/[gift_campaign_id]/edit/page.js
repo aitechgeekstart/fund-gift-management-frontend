@@ -10,8 +10,10 @@ import { isEmpty } from "lodash";
 import { useParams, useRouter } from "next/navigation";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Page() {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const params = useParams();
   const applicationConfig = useApplicationConfig();
@@ -29,7 +31,7 @@ export default function Page() {
     if (!isValidating && !isEmpty(data)) {
       applicationConfig.setBreadcrumbs([
         {
-          name: "Gift Management",
+          name: t("breadcrumb.gift_management"),
           to: "/gift_campaigns",
         },
         {
@@ -37,11 +39,11 @@ export default function Page() {
           to: `/gift_campaigns/${params.gift_campaign_id}`,
         },
         {
-          name: <strong>{"Edit"}</strong>,
+          name: <strong>{t("breadcrumb.edit")}</strong>,
         },
       ]);
     }
-  }, [isValidating, data]);
+  }, [isValidating, data, i18n.language]);
 
   if (isValidating && isEmpty(data)) {
     return <LoadingScreen />;
@@ -50,9 +52,7 @@ export default function Page() {
   const handleSubmit = async (_params) => {
     setLoading(true);
     setError("");
-    const allParams = await convertToFormData(_params, "gift_campaign", [
-      "images",
-    ]);
+    const allParams = convertToFormData(_params, "gift_campaign", ["images"]);
     const response = await fetcherWithToken(
       `/api/v1/user/gift_campaigns/${params.gift_campaign_id}`,
       {
@@ -62,7 +62,7 @@ export default function Page() {
     );
 
     if (response && response.success) {
-      enqueueSnackbar("Updated", {
+      enqueueSnackbar(t("notice.updated"), {
         variant: "success",
       });
       routerBack();
@@ -80,7 +80,7 @@ export default function Page() {
 
   return (
     <Card variant="outlined">
-      <CardHeader title="Edit Gift" />
+      <CardHeader title={t("header.edit_gift")} />
       <CardContent>
         {error && <Alert severity="warning">{error}</Alert>}
         {!isEmpty(data) && (

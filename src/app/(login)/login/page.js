@@ -2,6 +2,7 @@
 import {
   Button,
   FormLabel,
+  LanguageSwitcher,
   LegacyNextLink,
   TextField,
 } from "@/components/Global";
@@ -23,6 +24,7 @@ import {
 import NextImage from "next/image";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const loginParams = {
   email: "",
@@ -39,6 +41,7 @@ const defaultOtpData = {
 };
 
 export default function Page() {
+  const { t } = useTranslation();
   const auth = useAuth();
   const [otpData, setOtpData] = useImmer(defaultOtpData);
   const [loading, setLoading] = useState(false);
@@ -81,17 +84,19 @@ export default function Page() {
     const keys = [
       {
         value: "email",
-        label: "Email",
+        label: "form.email",
       },
       {
         value: "password",
-        label: "Password",
+        label: "form.password",
       },
     ];
     let formError = {};
     keys.forEach((k) => {
       if (!loginForm[k.value]) {
-        formError[k.value] = `${k.label} cannot be blank.`;
+        formError[k.value] = t("error.cannot_be_blank", {
+          field: t(k.label),
+        });
       }
     });
     setError(formError);
@@ -154,6 +159,9 @@ export default function Page() {
       elevation={6}
       square
     >
+      <Box sx={{ display: "flex", justifyContent: "flex-end", pt: 1, pr: 2 }}>
+        <LanguageSwitcher color="primary" />
+      </Box>
       <Box
         sx={{
           my: 8,
@@ -174,13 +182,13 @@ export default function Page() {
         {!otpData.redirect_to_otp ? (
           <>
             <Typography component="h2" variant="h6">
-              Sign in
+              {t("header.sign_in")}
             </Typography>
             <Box sx={{ mt: 1 }}>
               {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
               <Grid container spacing={1}>
                 <Grid size={12}>
-                  <FormLabel required>Email</FormLabel>
+                  <FormLabel required>{t("form.email")}</FormLabel>
                 </Grid>
                 <Grid size={12}>
                   <TextField
@@ -196,11 +204,11 @@ export default function Page() {
                     helperText={error.email}
                     autoFocus
                     autoComplete="off"
-                    placeholder="Email"
+                    placeholder={t("form.email")}
                   />
                 </Grid>
                 <Grid size={12}>
-                  <FormLabel required>Password</FormLabel>
+                  <FormLabel required>{t("form.password")}</FormLabel>
                 </Grid>
                 <Grid size={12}>
                   <TextField
@@ -216,7 +224,7 @@ export default function Page() {
                     error={!!error.password}
                     helperText={error.password}
                     autoComplete="off"
-                    placeholder="Password"
+                    placeholder={t("form.password")}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end">
@@ -255,13 +263,13 @@ export default function Page() {
                     variant="contained"
                     sx={{ my: 1 }}
                   >
-                    SIGN IN
+                    {t("button.sign_in")}
                   </Button>
                 </Grid>
 
                 <Grid size={12} container sx={{ justifyContent: "end" }}>
                   <LegacyNextLink href="/forgot_password">
-                    FORGOT PASSWORD
+                    {t("button.forgot_password")}
                   </LegacyNextLink>
                 </Grid>
               </Grid>
@@ -270,17 +278,17 @@ export default function Page() {
         ) : (
           <>
             <Typography component="h2" variant="h6">
-              OTP Login
+              {t("header.otp_login")}
             </Typography>
             <Box sx={{ mt: 1 }}>
               {errorMessage && <Alert severity="error">{errorMessage}</Alert>}
               <Grid container>
                 <Grid size={12}>
-                  <FormLabel required>OTP</FormLabel>
+                  <FormLabel required>{t("form.otp")}</FormLabel>
                 </Grid>
                 <Grid size={12}>
                   <Typography color="primary" variant="caption">
-                    REF : {otpData.otp_reference_code}
+                    {t("info.ref", { code: otpData.otp_reference_code })}
                   </Typography>
                 </Grid>
                 <Grid size={12}>
@@ -297,7 +305,7 @@ export default function Page() {
                     helperText={error.otp}
                     autoFocus
                     autoComplete="off"
-                    placeholder="OTP"
+                    placeholder={t("form.otp")}
                   />
                 </Grid>
                 <Grid size={12} pt={1}>
@@ -306,7 +314,7 @@ export default function Page() {
                       margin: 0,
                       alignItems: "flex-start",
                     }}
-                    label="Remember 30 days"
+                    label={t("form.remember_30_days")}
                     control={
                       <Checkbox
                         sx={{ padding: 0 }}
@@ -331,12 +339,12 @@ export default function Page() {
                 variant="contained"
                 sx={{ my: 1 }}
               >
-                VERIFY
+                {t("button.verify")}
               </Button>
 
               <Grid container sx={{ justifyContent: "end" }}>
                 <LegacyNextLink href="#" onClick={backToSignIn}>
-                  BACK TO SIGN IN
+                  {t("button.back_to_sign_in")}
                 </LegacyNextLink>
               </Grid>
             </Box>

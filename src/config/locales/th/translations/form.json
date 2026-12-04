@@ -1,0 +1,42 @@
+{
+  "form": {
+    "after_customer_claim": "หลังลูกค้ารับของขวัญ",
+    "allow_gift_type": "ประเภทของขวัญที่อนุญาต",
+    "confirm_password": "ยืนยันรหัสผ่าน",
+    "customer_phone_number": "เบอร์โทรศัพท์ลูกค้า",
+    "digital": "ดิจิทัล",
+    "digital_stock_mode": {
+      "code_pool": "อัตโนมัติ",
+      "limit": "กำหนดเอง",
+      "unlimited": "ไม่มี"
+    },
+    "email": "อีเมล",
+    "email_after_claim": "อีเมลหลังรับของขวัญ",
+    "email_body_placeholder": "กรุณากรอกตัวอย่าง Body Email หากต้องการให้ระบบไม่ส่ง Email ให้ปล่อยไว้เป็นค่าว่าง",
+    "email_subject_placeholder": "กรุณากรอกตัวอย่าง Subject Email หากต้องการให้ระบบไม่ส่ง Email ให้ปล่อยไว้เป็นค่าว่าง",
+    "end_date": "วันที่สิ้นสุด",
+    "gift_detail": "รายละเอียดของขวัญ",
+    "gift_name": "ชื่อของขวัญ",
+    "gift_period_date": "ระยะเวลาของขวัญ",
+    "gift_photo": "รูปของขวัญ",
+    "limit": "จำนวน",
+    "message_from_admin": "ข้อความจากแอดมิน",
+    "otp": "OTP",
+    "password": "รหัสผ่าน",
+    "password_confirmation": "ยืนยันรหัสผ่าน",
+    "period_end_date": "วันที่สิ้นสุด",
+    "period_start_date": "วันที่เริ่มต้น",
+    "physical_stock_mode": {
+      "limit": "อนุญาตส่งไปรษณีย์",
+      "unlimited": "ไม่อนุญาตส่งไปรษณีย์"
+    },
+    "post": "ไปรษณีย์",
+    "remember_30_days": "จดจำ 30 วัน",
+    "sales_handover": "Sales นำไปส่งเอง",
+    "search": "ค้นหา",
+    "start_date": "วันที่เริ่มต้น",
+    "template_hint": "ใส่ {gitt_code} เพื่อแสดง Gift Code ใน Message | ใส่ {start_date} หรือ {end_date} เพื่อแสดง วันที่เริ่มหรือวันที่สิ้นสุดของ Gift ใน Message | ใส่ {tracking_number} เพื่อแสดง Tracking Number ใน Message",
+    "tracking_number": "เลขพัสดุ",
+    "usage": "จำนวนต่อการรับ"
+  }
+}

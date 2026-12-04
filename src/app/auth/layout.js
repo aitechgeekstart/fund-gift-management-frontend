@@ -1,4 +1,6 @@
 "use client";
+import "@/config/i18n";
+import { useLanguage } from "@/hooks/use-language";
 import AppCopyright from "@/components/Layout/AppCopyright";
 import Breadcrumbs from "@/components/Layout/Breadcrumbs";
 import Sidebar, { drawerWidth } from "@/components/Layout/Sidebar";
@@ -42,6 +44,7 @@ const Main = styled("main", {
 });
 
 export default function Layout({ children }) {
+  useLanguage();
   const [open, setOpen] = useState(false);
   const handleDrawerOpen = () => {
     setOpen(true);

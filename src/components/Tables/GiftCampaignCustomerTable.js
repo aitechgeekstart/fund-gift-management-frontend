@@ -22,6 +22,7 @@ import IconButton from "@mui/material/IconButton";
 import { clone, compact, fill, isEmpty } from "lodash";
 import { useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const defaultGiftCodeObj = {
   mobile_number: "",
@@ -34,6 +35,7 @@ const defaultTrackingData = {
 };
 
 export default function GiftCampaignCustomerTable(props) {
+  const { t } = useTranslation();
   const {
     data,
     loading,
@@ -167,7 +169,7 @@ export default function GiftCampaignCustomerTable(props) {
       renderCell: (params) => {
         return (
           can(["api/v1/user/gift_campaign_customers#deliver"]) && (
-            <Tooltip title="Info" placement="top">
+            <Tooltip title={t("table.info")} placement="top">
               <IconButton
                 aria-label="deliver"
                 size="small"
@@ -183,7 +185,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "mobile_number",
-      headerName: "Customer Phone",
+      headerName: t("table.customer_phone"),
       minWidth: 150,
       valueGetter: (value, row) => {
         return row.customer?.mobile_number || "-";
@@ -192,7 +194,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "full_name",
-      headerName: "Customer Name",
+      headerName: t("table.customer_name"),
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
@@ -202,7 +204,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "email",
-      headerName: "Customer Email",
+      headerName: t("table.customer_email"),
       minWidth: 250,
       flex: 1,
       valueGetter: (value, row) => {
@@ -212,7 +214,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "mailing_address",
-      headerName: "Customer Delivery Address",
+      headerName: t("table.customer_delivery_address"),
       minWidth: 300,
       flex: 1,
       valueGetter: (value, row) => {
@@ -222,7 +224,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "redeemed_at",
-      headerName: "Claim At",
+      headerName: t("table.claim_at"),
       minWidth: 120,
       valueGetter: (value, row) => {
         return !!row.redeemed_at
@@ -233,16 +235,20 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "fulfillment_type",
-      headerName: "Claim Type",
+      headerName: t("table.claim_type"),
       minWidth: 120,
       valueGetter: (value, row) => {
-        return row.fulfillment_type || "-";
+        return row.fulfillment_type
+          ? t(`info.fulfillment_type.${row.fulfillment_type}`, {
+              defaultValue: row.fulfillment_type,
+            })
+          : "-";
       },
     },
     {
       disableColumnMenu: true,
       field: "gift_code",
-      headerName: "Gift Code",
+      headerName: t("table.gift_code"),
       align: "center",
       headerAlign: "center",
       width: 130,
@@ -269,7 +275,7 @@ export default function GiftCampaignCustomerTable(props) {
                   })
                 }
               >
-                View Gift Code
+                {t("info.view_gift_code")}
               </Typography>
             </Box>
           );
@@ -297,7 +303,7 @@ export default function GiftCampaignCustomerTable(props) {
                   })
                 }
               >
-                Fill Gift Code
+                {t("info.fill_gift_code")}
               </Typography>
             </Box>
           );
@@ -309,7 +315,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "tracking_number",
-      headerName: "Tracking Number",
+      headerName: t("table.tracking_number"),
       align: "center",
       headerAlign: "center",
       width: 180,
@@ -329,7 +335,7 @@ export default function GiftCampaignCustomerTable(props) {
           </Box>
         ) : (
           <Button onClick={() => handleOpenTrackingFormModal(params.row)}>
-            Fill Tracking Number
+            {t("button.fill_tracking_number")}
           </Button>
         );
       },
@@ -337,7 +343,7 @@ export default function GiftCampaignCustomerTable(props) {
     {
       disableColumnMenu: true,
       field: "status",
-      headerName: "Status",
+      headerName: t("table.status"),
       align: "center",
       headerAlign: "center",
       width: 130,
@@ -376,20 +382,24 @@ export default function GiftCampaignCustomerTable(props) {
             open={openModal}
             handleCloseModal={handleCloseDeliverForm}
             width="500px"
-            title={`Preview Message : ${currentData.fulfillment_type === "physical" ? "Post" : "Digital"}`}
+            title={t("header.preview_message", {
+              type: t(
+                `info.fulfillment_type.${currentData.fulfillment_type === "physical" ? "physical" : "digital"}`,
+              ),
+            })}
           >
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
                 <Grid size={{ xs: 12, sm: 12, md: 12 }}>
                   <Typography variant="body" color="primary">
-                    Customer :{" "}
+                    {t("info.customer")}{" "}
                     <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
                   </Typography>
                 </Grid>
               </Grid>
               <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
                 <Grid size={{ xs: 12, sm: 12, md: 12 }}>
-                  <FormLabel>Preview Message</FormLabel>
+                  <FormLabel>{t("info.preview_message")}</FormLabel>
                 </Grid>
                 <Grid
                   size={{ xs: 12, sm: 12, md: 12 }}
@@ -415,7 +425,7 @@ export default function GiftCampaignCustomerTable(props) {
                   color="primary"
                   onClick={handleCloseDeliverForm}
                 >
-                  Cancel
+                  {t("button.cancel")}
                 </Button>
               </Grid>
               {currentData.delivery_send_count < 1 ? (
@@ -426,7 +436,7 @@ export default function GiftCampaignCustomerTable(props) {
                     loading={loading}
                     onClick={handleDeliver}
                   >
-                    Send Message to Customer LINE
+                    {t("button.send_line_message")}
                   </Button>
                 </Grid>
               ) : (
@@ -437,7 +447,7 @@ export default function GiftCampaignCustomerTable(props) {
                     loading={loading}
                     onClick={handleResendDelivery}
                   >
-                    Send Message to Customer LINE
+                    {t("button.send_line_message")}
                   </Button>
                 </Grid>
               )}
@@ -449,13 +459,13 @@ export default function GiftCampaignCustomerTable(props) {
           open={openTrackingFormModal}
           handleCloseModal={handleCloseTrackingFormModal}
           width="500px"
-          title="Update Tracking Number"
+          title={t("header.update_tracking_number")}
         >
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 12, md: 12 }} container>
               <Grid size={{ xs: 12, sm: 12, md: 12 }}>
                 <Typography variant="body" color="primary">
-                  Customer :{" "}
+                  {t("info.customer")}{" "}
                   <strong>{`${currentData.customer?.full_name} (${currentData.customer?.mobile_number})`}</strong>
                 </Typography>
               </Grid>
@@ -467,7 +477,7 @@ export default function GiftCampaignCustomerTable(props) {
                   color="primary"
                   sx={{ fontWeight: "bold" }}
                 >
-                  Tracking Number
+                  {t("form.tracking_number")}
                 </Typography>
               </Grid>
               <Grid size={{ xs: 12, sm: 12, md: 12 }}>
@@ -491,7 +501,7 @@ export default function GiftCampaignCustomerTable(props) {
                     paddingLeft: "5px",
                   },
                 }}
-                label="Sales นำไปส่งเอง"
+                label={t("form.sales_handover")}
                 control={
                   <Checkbox
                     sx={{ padding: 0 }}
@@ -514,7 +524,7 @@ export default function GiftCampaignCustomerTable(props) {
                   color="grey"
                   onClick={handleCloseTrackingFormModal}
                 >
-                  Cancel
+                  {t("button.cancel")}
                 </Button>
               </Grid>
               <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -524,7 +534,7 @@ export default function GiftCampaignCustomerTable(props) {
                   loading={loading}
                   onClick={handleUpdateTracking}
                 >
-                  Save
+                  {t("button.save")}
                 </Button>
               </Grid>
             </Grid>
@@ -535,7 +545,9 @@ export default function GiftCampaignCustomerTable(props) {
           open={openGiftCodeModal}
           handleCloseModal={handleCloseGiftCodeModal}
           width="500px"
-          title={`Gift Code for : ${giftCodeObj.mobile_number}`}
+          title={t("header.gift_code_for", {
+            mobile_number: giftCodeObj.mobile_number,
+          })}
         >
           <Grid container spacing={2}>
             <Grid size={12}>
@@ -544,7 +556,7 @@ export default function GiftCampaignCustomerTable(props) {
                 color="primary"
                 sx={{ fontWeight: "bold" }}
               >
-                This is gift code for customer to claim
+                {t("info.gift_code_claim_hint")}
               </Typography>
             </Grid>
 
@@ -556,7 +568,7 @@ export default function GiftCampaignCustomerTable(props) {
                     color="primary"
                     sx={{ fontWeight: "bold" }}
                   >
-                    {`Gift code #${index + 1}`}
+                    {t("info.gift_code_number", { number: index + 1 })}
                   </Typography>
                 </Grid>
                 <Grid size={12}>
@@ -573,7 +585,7 @@ export default function GiftCampaignCustomerTable(props) {
                 color="grey"
                 onClick={handleCloseGiftCodeModal}
               >
-                Close
+                {t("button.close")}
               </Button>
             </Grid>
           </Grid>
@@ -583,7 +595,9 @@ export default function GiftCampaignCustomerTable(props) {
           open={openGiftCodeFormModal}
           handleCloseModal={handleCloseGiftCodeFormModal}
           width="500px"
-          title={`Gift Code for : ${giftCodeObj.mobile_number}`}
+          title={t("header.gift_code_for", {
+            mobile_number: giftCodeObj.mobile_number,
+          })}
         >
           <Grid container spacing={1}>
             <Grid size={12} sx={{ display: "flex", gap: 1 }}>
@@ -592,7 +606,7 @@ export default function GiftCampaignCustomerTable(props) {
                 color="primary"
                 sx={{ fontWeight: "bold" }}
               >
-                All gift code must fill
+                {t("info.all_gift_code_must_fill")}
               </Typography>
               <Typography
                 variant="body1"
@@ -611,7 +625,7 @@ export default function GiftCampaignCustomerTable(props) {
                     color="primary"
                     sx={{ fontWeight: "bold" }}
                   >
-                    {`Gift code #${index + 1}`}
+                    {t("info.gift_code_number", { number: index + 1 })}
                   </Typography>
                 </Grid>
                 <Grid size={12}>
@@ -631,7 +645,7 @@ export default function GiftCampaignCustomerTable(props) {
                 color="grey"
                 onClick={handleCloseGiftCodeFormModal}
               >
-                Close
+                {t("button.close")}
               </Button>
             </Grid>
             <Grid size={{ xs: 12, sm: 6, md: 6 }} sx={{ mt: 3 }}>
@@ -640,7 +654,7 @@ export default function GiftCampaignCustomerTable(props) {
                 variant="contained"
                 onClick={handleUpdateGiftCodes}
               >
-                Save
+                {t("button.save")}
               </Button>
             </Grid>
           </Grid>

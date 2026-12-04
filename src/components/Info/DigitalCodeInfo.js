@@ -7,8 +7,10 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import Excel from "exceljs";
 import { compact, flattenDeep } from "lodash";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function DigitalCodeInfo(props) {
+  const { t } = useTranslation();
   const {
     data,
     loading,
@@ -48,7 +50,7 @@ export default function DigitalCodeInfo(props) {
       <Stack direction="row" spacing={2} sx={{ justifySelf: "end" }}>
         <Upload
           type="xlsx"
-          label="Import Gift Code"
+          label={t("button.import_gift_code")}
           updateToParent={uploadExcel}
           variant="contained"
           buttonColor="secondary"
@@ -63,7 +65,7 @@ export default function DigitalCodeInfo(props) {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderAction()}
-        title="Digital Code"
+        title={t("header.digital_code")}
         actionWidth="50%"
       />
       <CardContent>

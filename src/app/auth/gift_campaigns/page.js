@@ -10,6 +10,7 @@ import { useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useEffect, useState } from "react";
 import { useImmer } from "use-immer";
+import { useTranslation } from "react-i18next";
 
 const defaultFilters = {
   q: "",
@@ -19,6 +20,7 @@ const defaultFilters = {
 };
 
 export default function Page() {
+  const { t } = useTranslation();
   const { can } = useAuth();
   const applicationConfig = useApplicationConfig();
   const theme = useTheme();
@@ -72,7 +74,7 @@ export default function Page() {
                 window.location = "/auth/gift_campaigns/new";
               }}
             >
-              New Gift
+              {t("button.new_gift")}
             </Button>
           </Grid>
         )}
@@ -84,7 +86,7 @@ export default function Page() {
     <Card variant="outlined">
       <CardHeader
         action={!matches && renderAction()}
-        title="Gift Management"
+        title={t("header.gift_management")}
         actionWidth="50%"
       />
       <CardContent>
@@ -96,14 +98,14 @@ export default function Page() {
               sx={{ width: "180px", py: "10px" }}
               onClick={() => setCurrentTab("ongoing")}
             >
-              Ongoing
+              {t("button.ongoing")}
             </Button>
             <Button
               variant={currentTab === "ended" ? "contained" : "outlined"}
               sx={{ width: "180px", py: "10px" }}
               onClick={() => setCurrentTab("ended")}
             >
-              Ended
+              {t("button.ended")}
             </Button>
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 6 }}>
@@ -122,7 +124,7 @@ export default function Page() {
               type="date"
               isClearable
               value={filters.starts_at}
-              placeholder="Period Start Date"
+              placeholder={t("form.period_start_date")}
               onRemove={() => onFiltersChange("starts_at", "")}
               onChange={(e) => onFiltersChange("starts_at", e)}
             />
@@ -132,7 +134,7 @@ export default function Page() {
               type="date"
               isClearable
               value={filters.ends_at}
-              placeholder="Period Ended Date"
+              placeholder={t("form.period_end_date")}
               onRemove={() => onFiltersChange("ends_at", "")}
               onChange={(e) => onFiltersChange("ends_at", e)}
             />

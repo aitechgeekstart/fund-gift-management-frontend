@@ -1,8 +1,10 @@
 import { LoadingScreen } from "@/components/Global";
 import { Container, Typography } from "@mui/material";
 import Image from "next/image";
+import { useTranslation } from "react-i18next";
 
 export default function NoPermission(props) {
+  const { t } = useTranslation();
   const { loading } = props;
   if (loading) {
     return <LoadingScreen />;
@@ -35,10 +37,10 @@ export default function NoPermission(props) {
         align="center"
         sx={{ color: "red" }}
       >
-        You do not have permission to view this page.
+        {t("info.no_permission")}
       </Typography>
       <Typography gutterBottom variant="h6" align="center">
-        Please contact your system administrator.
+        {t("info.contact_admin")}
       </Typography>
     </Container>
   );

@@ -1,0 +1,17 @@
+{
+  "status": {
+    "active": "ใช้งาน",
+    "cancelled": "ยกเลิก",
+    "completed": "เสร็จสิ้น",
+    "deleted": "ลบแล้ว",
+    "delivered": "ส่งแล้ว",
+    "draft": "ฉบับร่าง",
+    "eligible": "มีสิทธิ์",
+    "inactive": "ไม่ใช้งาน",
+    "pending": "รอดำเนินการ",
+    "published": "เผยแพร่แล้ว",
+    "redeemed": "รับแล้ว",
+    "rejected": "ปฏิเสธ",
+    "revoked": "ยกเลิกแล้ว"
+  }
+}

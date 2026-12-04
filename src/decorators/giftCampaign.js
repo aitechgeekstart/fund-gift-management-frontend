@@ -1,3 +1,4 @@
+import i18n from "@/config/i18n";
 import dayjs from "@/helpers/dayjs";
 
 const giftCampaign = {
@@ -14,7 +15,10 @@ const giftCampaign = {
     return this.actionable.includes("destroy");
   },
   giftPeriod: function () {
-    return `${dayjs(this.gift_valid_from).format("DD MMM YYYY")} ถึง ${dayjs(this.gift_valid_until).format("DD MMM YYYY")}`;
+    return i18n.t("info.period_to", {
+      from: dayjs(this.gift_valid_from).format("DD MMM YYYY"),
+      to: dayjs(this.gift_valid_until).format("DD MMM YYYY"),
+    });
   },
 };
 

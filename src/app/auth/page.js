@@ -2,8 +2,10 @@
 import useEffectOnce from "@/hooks/use-effect-once";
 import { Grid } from "@mui/material";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
+  const { t } = useTranslation();
   const router = useRouter();
 
   useEffectOnce(() => {
@@ -17,7 +19,7 @@ export default function Home() {
       direction="row"
       sx={{ height: "30vh", justifyContent: "center", alignItems: "center" }}
     >
-      LOADING...
+      {t("info.loading")}
     </Grid>
   );
 }

@@ -1,0 +1,23 @@
+{
+  "table": {
+    "claim_at": "วันที่รับ",
+    "claim_by": "รับโดย",
+    "claim_type": "ประเภทการรับ",
+    "claimed": "รับแล้ว",
+    "created_by": "สร้างโดย",
+    "created_date": "วันที่สร้าง",
+    "customer_delivery_address": "ที่อยู่จัดส่ง",
+    "customer_email": "อีเมลลูกค้า",
+    "customer_name": "ชื่อลูกค้า",
+    "customer_phone": "เบอร์โทรลูกค้า",
+    "gift_code": "โค้ดของขวัญ",
+    "gift_period": "ระยะเวลาของขวัญ",
+    "info": "ข้อมูล",
+    "name": "ชื่อ",
+    "number_of_customer": "จำนวนลูกค้า",
+    "remove": "ลบ",
+    "status": "สถานะ",
+    "tracking_number": "เลขพัสดุ",
+    "unclaimed": "ยังไม่รับ"
+  }
+}
