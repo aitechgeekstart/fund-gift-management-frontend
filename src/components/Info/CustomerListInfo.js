@@ -132,6 +132,7 @@ export default function CustomerListInfo(props) {
       const success = await submitCustomer({ ...formData });
       if (success) {
         handleCloseCustomerForm();
+        setFormData({ mobile_number: "" });
       }
     } else {
       enqueueSnackbar("Please recheck all required fields.", {
