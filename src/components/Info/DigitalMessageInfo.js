@@ -67,7 +67,7 @@ export default function DigitalMessageInfo(props) {
   };
 
   return (
-    <Card variant="outlined">
+    <Card variant="outlined" sx={{ height: "stretch" }}>
       <CardHeader
         action={!matches && renderDigitalMessageAction()}
         title="Auto Message(Digital)"
