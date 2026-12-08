@@ -25,3 +25,24 @@ export function useGiftCampaignCustomers(
     rowCount,
   };
 }
+
+export function useDifferentContact(isReady = false, params = {}) {
+  const swr = useCustomSWR(
+    isReady,
+    "/api/v1/user/gift_campaign_customers/different_contact",
+    true,
+    null,
+    params,
+  );
+  const data = swr.data?.gift_campaign_customers
+    ? decorate(swr.data?.gift_campaign_customers, "giftCampaign")
+    : [];
+  const rowCount =
+    swr.data && swr.data?.response.status === 200 ? swr.data.total_count : 0;
+
+  return {
+    ...swr,
+    data,
+    rowCount,
+  };
+}

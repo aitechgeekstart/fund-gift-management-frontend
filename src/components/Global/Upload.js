@@ -189,7 +189,7 @@ export default function Upload(props) {
   const getImage = (item) => {
     const fileType = item?.type || item?.content_type || "";
 
-    if (fileType.includes("image")) {
+    if (fileType.includes("image") || !!item.url) {
       return item.src || item.url;
     }
 

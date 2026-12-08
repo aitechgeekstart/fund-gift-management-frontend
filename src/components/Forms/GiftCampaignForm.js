@@ -6,7 +6,7 @@ import {
   TextField,
   Upload,
 } from "@/components/Global";
-import dayjs from "@/helpers/dayjs";
+import { dayjs, urlToFile } from "@/helpers";
 import {
   Box,
   Grid,
@@ -93,6 +93,7 @@ export default function GiftCampaignForm(props) {
       ? {
           ...defaultParams,
           ...initialData,
+          image: initialData.images[0],
         }
       : { ...defaultParams },
   );
@@ -159,7 +160,7 @@ export default function GiftCampaignForm(props) {
   };
 
   const onDigitalTypeChange = (value) => {
-    if (value === "no") {
+    if (value === "unlimited") {
       onMultipleFormChange({
         digital_enabled: false,
         digital_stock_mode: value,
@@ -179,7 +180,7 @@ export default function GiftCampaignForm(props) {
   };
 
   const onPhysicalTypeChange = (value) => {
-    if (value === "not_allow") {
+    if (value === "unlimited") {
       onMultipleFormChange({
         physical_enabled: false,
         physical_stock_mode: value,
@@ -402,7 +403,7 @@ export default function GiftCampaignForm(props) {
               variant="contained"
               attachment={formData.image || ""}
               error={error.image}
-              imgSize={{ width: 150, height: 150, cols: 1 }}
+              imgSize={{ width: 150, height: 150, cols: 2 }}
               boxStyle={{ marginLeft: 0 }}
               updateToParent={(image) => {
                 onFormChange("image", image);

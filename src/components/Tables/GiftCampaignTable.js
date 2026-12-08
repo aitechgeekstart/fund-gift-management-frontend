@@ -73,7 +73,7 @@ export default function GiftCampaignTable(props) {
       headerName: t("table.number_of_customer"),
       minWidth: 160,
       valueGetter: (value, row) => {
-        return row.eligible || "0";
+        return row.customerCount();
       },
     },
     {
@@ -82,7 +82,7 @@ export default function GiftCampaignTable(props) {
       headerName: t("table.claimed"),
       minWidth: 80,
       valueGetter: (value, row) => {
-        return row.redeemed || "0";
+        return row.claimed();
       },
     },
     {
@@ -91,7 +91,7 @@ export default function GiftCampaignTable(props) {
       headerName: t("table.unclaimed"),
       minWidth: 80,
       valueGetter: (value, row) => {
-        return row.delivered || "0";
+        return row.unclaimed();
       },
     },
     {

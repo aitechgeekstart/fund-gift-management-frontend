@@ -10,6 +10,13 @@ const defaultNavigators = () => [
     icon: <ArticleIcon fontSize="small" sx={{ color: "#FFF" }} />,
     permissions: "no_permission",
   },
+  {
+    key: "DIFFERENT_CONTACT",
+    value: "menu.customer_recheck",
+    to: `/auth/different_contact`,
+    icon: <ArticleIcon fontSize="small" sx={{ color: "#FFF" }} />,
+    permissions: "no_permission",
+  },
 ];
 
 export default function NavigatorConfig() {

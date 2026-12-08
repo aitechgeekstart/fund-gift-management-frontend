@@ -86,6 +86,9 @@ export default function Page() {
     return <LoadingScreen />;
   }
 
+  const _sm = data?.digital_stock_mode === "code_pool" ? 4 : 6;
+  const _md = data?.digital_stock_mode === "code_pool" ? 4 : 6;
+
   const publish = async () => {
     setLoading(true);
     const response = await fetcherWithToken(
@@ -368,18 +371,22 @@ export default function Page() {
       container
       spacing={1}
       direction="row"
-      sx={{ justifyContent: "center", alignItems: "baseline" }}
+      sx={{
+        justifyContent: "center",
+        alignItems: "baseline",
+        alignItems: "stretch",
+      }}
     >
-      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
+      <Grid size={{ xs: 12, sm: _sm, md: _md }}>
         <GiftCampaignInfo
           id={params.gift_campaign_id}
           name={data.name}
           status={data.status}
           imageUrl={data.images[0]?.url}
-          digitalStockLimit={data.stock.digital.limit}
-          digitalStockRedeemed={data.stock.digital.redeemed}
-          physicalStockLimit={data.stock.physical.limit}
-          physicalStockRedeemed={data.stock.physical.redeemed}
+          digitalStockLimit={data.stock?.digital?.limit || 0}
+          digitalStockRedeemed={data.stock?.digital?.redeemed || 0}
+          physicalStockLimit={data.stock?.physical?.limit || 0}
+          physicalStockRedeemed={data.stock?.physical?.redeemed || 0}
           detail={data.description}
           giftPeriod={data.giftPeriod()}
           createdAt={data.created_at}
@@ -395,7 +402,7 @@ export default function Page() {
         />
       </Grid>
 
-      <Grid size={{ xs: 12, sm: 4, md: 4 }} container spacing={2}>
+      <Grid size={{ xs: 12, sm: _sm, md: _md }} container spacing={2}>
         <Grid size={12}>
           <DigitalMessageInfo
             canEdit={data.canEdit()}
@@ -427,18 +434,20 @@ export default function Page() {
         </Grid>
       </Grid>
 
-      <Grid size={{ xs: 12, sm: 4, md: 4 }}>
-        <DigitalCodeInfo
-          data={giftCodes}
-          loading={loadingGiftCodes}
-          rowCount={rowCountGiftCodes}
-          setSortModel={setSortGiftCodeModel}
-          paginationModel={giftCodePaginationModel}
-          setPaginationModel={setGiftCodePaginationModel}
-          bulkCreate={bulkCreateGiftCodes}
-          removeData={removeGiftCode}
-        />
-      </Grid>
+      {data.digital_stock_mode === "code_pool" && (
+        <Grid size={{ xs: 12, sm: 4, md: 4 }}>
+          <DigitalCodeInfo
+            data={giftCodes}
+            loading={loadingGiftCodes}
+            rowCount={rowCountGiftCodes}
+            setSortModel={setSortGiftCodeModel}
+            paginationModel={giftCodePaginationModel}
+            setPaginationModel={setGiftCodePaginationModel}
+            bulkCreate={bulkCreateGiftCodes}
+            removeData={removeGiftCode}
+          />
+        </Grid>
+      )}
 
       <Grid size={{ xs: 12, sm: 12, md: 12 }}>
         <CustomerListInfo

@@ -97,13 +97,14 @@ export default function GiftCampaignInfo(props) {
                 height: "auto !important",
                 backgroundColor: "#d8d8d8",
                 borderRadius: "5px",
+                alignContent: "center",
               }}
             >
               <Image
                 src={imageUrl || "/images/image.png"}
                 alt="Banner"
-                width={150}
-                height={150}
+                width={100}
+                height={100}
                 priority
                 style={{
                   width: "100%",
@@ -113,13 +114,16 @@ export default function GiftCampaignInfo(props) {
               />
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }} container spacing={2}>
-              <Grid
-                size={12}
+              <Stack
+                direction="column"
                 sx={{
                   backgroundColor: "#d2cbbe",
                   color: (theme) => theme.palette.primary.main,
                   borderRadius: "5px",
                   padding: "10px",
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
                 }}
               >
                 <Typography
@@ -129,22 +133,26 @@ export default function GiftCampaignInfo(props) {
                 >
                   {t("info.claimable_digital")}{" "}
                 </Typography>
-                <Box sx={{ paddingTop: "20px" }}>
-                  <Typography
-                    variant="h4"
-                    color="primary"
-                    sx={{ fontWeight: "bold", textAlign: "right" }}
-                  >{`${digitalStockRedeemed || 0}/${digitalStockLimit || 0}`}</Typography>
-                </Box>
-              </Grid>
 
-              <Grid
-                size={12}
+                <Typography
+                  variant="h5"
+                  color="primary"
+                  sx={{ fontWeight: "bold", textAlign: "right" }}
+                >
+                  {`${digitalStockRedeemed || 0}/${digitalStockLimit || 0}`}
+                </Typography>
+              </Stack>
+
+              <Stack
+                direction="column"
                 sx={{
                   backgroundColor: "#e6dac4",
                   color: (theme) => theme.palette.primary.main,
                   borderRadius: "5px",
                   padding: "10px",
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "space-between",
                 }}
               >
                 <Typography
@@ -154,14 +162,15 @@ export default function GiftCampaignInfo(props) {
                 >
                   {t("info.claimable_post")}{" "}
                 </Typography>
-                <Box sx={{ paddingTop: "20px" }}>
-                  <Typography
-                    variant="h4"
-                    color="primary"
-                    sx={{ fontWeight: "bold", textAlign: "right" }}
-                  >{`${physicalStockRedeemed || 0}/${physicalStockLimit || 0}`}</Typography>
-                </Box>
-              </Grid>
+
+                <Typography
+                  variant="h5"
+                  color="primary"
+                  sx={{ fontWeight: "bold", textAlign: "right" }}
+                >
+                  {`${physicalStockRedeemed || 0}/${physicalStockLimit || 0}`}
+                </Typography>
+              </Stack>
             </Grid>
           </Grid>
 

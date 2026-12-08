@@ -89,6 +89,7 @@ const theme = createTheme({
     body: { fontSize: "14px" },
     body1: { fontSize: "16px" },
     body2: { fontSize: "14px" },
+    body3: { fontSize: "18px" },
     caption: { fontSize: "12px" },
   },
   spacing: (factor) => {

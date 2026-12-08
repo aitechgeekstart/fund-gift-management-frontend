@@ -4,6 +4,7 @@
     "language": "Language",
     "logout": "Logout",
     "menu": "Menu",
-    "profile": "Profile"
+    "profile": "Profile",
+    "customer_recheck": "Customer Recheck"
   }
 }

@@ -21,8 +21,8 @@ import {
 import IconButton from "@mui/material/IconButton";
 import { clone, compact, fill, isEmpty } from "lodash";
 import { useState } from "react";
-import { useImmer } from "use-immer";
 import { useTranslation } from "react-i18next";
+import { useImmer } from "use-immer";
 
 const defaultGiftCodeObj = {
   mobile_number: "",
@@ -168,8 +168,9 @@ export default function GiftCampaignCustomerTable(props) {
       width: 80,
       renderCell: (params) => {
         return (
-          can(["api/v1/user/gift_campaign_customers#deliver"]) && (
-            <Tooltip title={t("table.info")} placement="top">
+          can(["api/v1/user/gift_campaign_customers#deliver"]) &&
+          params.row.status === "redeemed" && (
+            <Tooltip title={t("table.deliver")} placement="top">
               <IconButton
                 aria-label="deliver"
                 size="small"
@@ -188,7 +189,7 @@ export default function GiftCampaignCustomerTable(props) {
       headerName: t("table.customer_phone"),
       minWidth: 150,
       valueGetter: (value, row) => {
-        return row.customer?.mobile_number || "-";
+        return row.recipient_mobile_number || "-";
       },
     },
     {
@@ -198,7 +199,7 @@ export default function GiftCampaignCustomerTable(props) {
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
-        return row.customer?.full_name || "-";
+        return row.recipient_full_name || "-";
       },
     },
     {
@@ -208,7 +209,7 @@ export default function GiftCampaignCustomerTable(props) {
       minWidth: 250,
       flex: 1,
       valueGetter: (value, row) => {
-        return row.customer?.email || "-";
+        return row.recipient_email || "-";
       },
     },
     {

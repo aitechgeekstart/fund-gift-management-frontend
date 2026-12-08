@@ -20,6 +20,30 @@ const giftCampaign = {
       to: dayjs(this.gift_valid_until).format("DD MMM YYYY"),
     });
   },
+  customerCount: function () {
+    if (!this.counts) {
+      return 0;
+    }
+    const eligible = this.counts.eligible || 0;
+    const redeemed = this.counts.redeemed || 0;
+    const delivered = this.counts.delivered || 0;
+    return eligible + redeemed + delivered;
+  },
+  claimed: function () {
+    if (!this.counts) {
+      return 0;
+    }
+    const redeemed = this.counts.redeemed || 0;
+    const delivered = this.counts.delivered || 0;
+    return redeemed + delivered;
+  },
+  unclaimed: function () {
+    if (!this.counts) {
+      return 0;
+    }
+    const eligible = this.counts.eligible || 0;
+    return eligible;
+  },
 };
 
 export default giftCampaign;

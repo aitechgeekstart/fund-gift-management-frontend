@@ -70,7 +70,7 @@ export default function PostMessageInfo(props) {
   };
 
   return (
-    <Card variant="outlined">
+    <Card variant="outlined" sx={{ height: "stretch" }}>
       <CardHeader
         action={!matches && renderPostMessageAction()}
         title={t("header.auto_message_post")}
