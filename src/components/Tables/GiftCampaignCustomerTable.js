@@ -186,7 +186,7 @@ export default function GiftCampaignCustomerTable(props) {
       headerName: "Customer Phone",
       minWidth: 150,
       valueGetter: (value, row) => {
-        return row.customer?.mobile_number || "-";
+        return row.recipient_mobile_number || "-";
       },
     },
     {
@@ -196,7 +196,7 @@ export default function GiftCampaignCustomerTable(props) {
       flex: 1,
       minWidth: 160,
       valueGetter: (value, row) => {
-        return row.customer?.full_name || "-";
+        return row.recipient_full_name || "-";
       },
     },
     {
@@ -206,7 +206,7 @@ export default function GiftCampaignCustomerTable(props) {
       minWidth: 250,
       flex: 1,
       valueGetter: (value, row) => {
-        return row.customer?.email || "-";
+        return row.recipient_email || "-";
       },
     },
     {
