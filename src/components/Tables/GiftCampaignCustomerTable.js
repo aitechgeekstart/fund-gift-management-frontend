@@ -166,8 +166,9 @@ export default function GiftCampaignCustomerTable(props) {
       width: 80,
       renderCell: (params) => {
         return (
-          can(["api/v1/user/gift_campaign_customers#deliver"]) && (
-            <Tooltip title="Info" placement="top">
+          can(["api/v1/user/gift_campaign_customers#deliver"]) &&
+          params.row.status === "redeemed" && (
+            <Tooltip title="Deliver" placement="top">
               <IconButton
                 aria-label="deliver"
                 size="small"
