@@ -250,8 +250,8 @@ export default function GiftCampaignCustomerTable(props) {
       disableColumnMenu: true,
       field: "gift_code",
       headerName: t("table.gift_code"),
-      align: "center",
-      headerAlign: "center",
+      align: "left",
+      headerAlign: "left",
       width: 130,
       renderCell: (params) => {
         if (params.row.digital_codes.length > 0) {
@@ -260,7 +260,7 @@ export default function GiftCampaignCustomerTable(props) {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
+                justifyContent: "start",
                 width: "100%",
                 height: "100%",
               }}
@@ -286,7 +286,7 @@ export default function GiftCampaignCustomerTable(props) {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
+                justifyContent: "start",
                 width: "100%",
                 height: "100%",
               }}
@@ -317,22 +317,29 @@ export default function GiftCampaignCustomerTable(props) {
       disableColumnMenu: true,
       field: "tracking_number",
       headerName: t("table.tracking_number"),
-      align: "center",
-      headerAlign: "center",
+      align: "left",
+      headerAlign: "left",
       width: 180,
       renderCell: (params) => {
-        if (params.row.status !== "redeemed") return "-";
+        if (params.row.status === "eligible") return "-";
         return !!params.row.tracking_number ? (
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
+              justifyContent: "start",
               width: "100%",
               height: "100%",
             }}
           >
-            <Typography variant="body">{params.row.tracking_number}</Typography>
+            <Typography
+              variant="body"
+              color="primary"
+              onClick={() => handleOpenTrackingFormModal(params.row)}
+              sx={{ cursor: "pointer", textDecoration: "underline" }}
+            >
+              {params.row.tracking_number}
+            </Typography>
           </Box>
         ) : (
           <Button onClick={() => handleOpenTrackingFormModal(params.row)}>

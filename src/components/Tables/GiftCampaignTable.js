@@ -96,11 +96,12 @@ export default function GiftCampaignTable(props) {
     },
     {
       disableColumnMenu: true,
-      field: "created_by",
+      field: "created_by_user",
       headerName: t("table.created_by"),
-      minWidth: 120,
+      minWidth: 200,
+      flex: 1,
       valueGetter: (value, row) => {
-        return row.created_by || "-";
+        return row.created_by_user?.full_name || row.created_by_user?.email;
       },
     },
     {

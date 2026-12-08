@@ -17,8 +17,8 @@ import {
 import { isArray } from "lodash";
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
-import { useImmer } from "use-immer";
 import { useTranslation } from "react-i18next";
+import { useImmer } from "use-immer";
 
 const buttonStyle = {
   flex: 1,
@@ -244,7 +244,7 @@ export default function GiftCampaignForm(props) {
     <>
       <Grid
         container
-        spacing={1}
+        spacing={3}
         direction="row"
         sx={{ justifyContent: "space-between" }}
       >
@@ -468,7 +468,9 @@ export default function GiftCampaignForm(props) {
             loading={loading}
             onClick={() => _handleSubmit()}
           >
-            {!!initialData?.id ? t("button.save_gift") : t("button.create_gift")}
+            {!!initialData?.id
+              ? t("button.save_gift")
+              : t("button.create_gift")}
           </Button>
         </Grid>
       </Grid>
