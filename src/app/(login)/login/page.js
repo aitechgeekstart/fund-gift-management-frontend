@@ -23,8 +23,8 @@ import {
 } from "@mui/material";
 import NextImage from "next/image";
 import { useState } from "react";
-import { useImmer } from "use-immer";
 import { useTranslation } from "react-i18next";
+import { useImmer } from "use-immer";
 
 const loginParams = {
   email: "",
@@ -267,11 +267,13 @@ export default function Page() {
                   </Button>
                 </Grid>
 
-                <Grid size={12} container sx={{ justifyContent: "end" }}>
-                  <LegacyNextLink href="/forgot_password">
-                    {t("button.forgot_password")}
-                  </LegacyNextLink>
-                </Grid>
+                {false && (
+                  <Grid size={12} container sx={{ justifyContent: "end" }}>
+                    <LegacyNextLink href="/forgot_password">
+                      {t("button.forgot_password")}
+                    </LegacyNextLink>
+                  </Grid>
+                )}
               </Grid>
             </Box>
           </>
