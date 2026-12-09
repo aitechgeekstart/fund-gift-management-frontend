@@ -2,7 +2,7 @@ import AddressForm from "@/components/Forms/AddressForm";
 import {
   Button,
   DataGrid,
-  LegacyNextLink,
+  FormLabel,
   LoadingScreen,
   Modal,
   TextField,
@@ -37,9 +37,13 @@ export default function DifferentContactTable(props) {
     provinceOptions,
     loadingButton,
     loadingAddresses,
+    currentTab,
   } = props;
   const { can } = useAuth();
   const [openModal, setOpenModal] = useState(false);
+  const [openConfirmationInfoModal, setOpenConfirmationInfoModal] =
+    useState(false);
+  const [currentInfo, setCurrentInfo] = useState({});
   const [formData, setFormData] = useImmer(defaultData);
   const [error, setError] = useState({});
 
@@ -67,6 +71,16 @@ export default function DifferentContactTable(props) {
     setFormData(defaultData);
   };
 
+  const handleOpenConfirmationInfoModal = (_params) => {
+    setCurrentInfo(_params);
+    setOpenConfirmationInfoModal(true);
+  };
+
+  const handleCloseConfirmationInfoModal = () => {
+    setOpenConfirmationInfoModal(false);
+    setCurrentInfo({});
+  };
+
   const handleSubmitEmail = () => {
     if (!!formData.email) {
       onFormChange("show_address", true);
@@ -86,33 +100,39 @@ export default function DifferentContactTable(props) {
     };
     const success = await submit(formData.id, _params);
     if (success) {
-      handleCloseGiftCodeFormModal();
+      handleCloseModal();
     }
   };
 
   const columns = [
-    {
-      disableColumnMenu: true,
-      sortable: false,
-      field: "action",
-      headerName: "",
-      width: 80,
-      renderCell: (params) => {
-        return (
-          can(["api/v1/user/gift_campaign_customers#different_contact"]) && (
-            <Tooltip title={t("table.confirm")} placement="top">
-              <IconButton
-                aria-label={t("table.confirm")}
-                size="small"
-                onClick={() => handleOpenModal(params.row)}
-              >
-                <WarningIcon fontSize="small" color="warning" />
-              </IconButton>
-            </Tooltip>
-          )
-        );
-      },
-    },
+    ...(currentTab !== "confirmed"
+      ? [
+          {
+            disableColumnMenu: true,
+            sortable: false,
+            field: "action",
+            headerName: "",
+            width: 80,
+            renderCell: (params) => {
+              return (
+                can([
+                  "api/v1/user/gift_campaign_customers#different_contact",
+                ]) && (
+                  <Tooltip title={t("table.confirm")} placement="top">
+                    <IconButton
+                      aria-label={t("table.confirm")}
+                      size="small"
+                      onClick={() => handleOpenModal(params.row)}
+                    >
+                      <WarningIcon fontSize="small" color="warning" />
+                    </IconButton>
+                  </Tooltip>
+                )
+              );
+            },
+          },
+        ]
+      : []),
     {
       disableColumnMenu: true,
       field: "recipient_mobile_number",
@@ -180,10 +200,17 @@ export default function DifferentContactTable(props) {
               height: "100%",
             }}
           >
-            {params.row.status === "complete" ? (
-              <LegacyNextLink>
-                {dayjs(params.row.created_at).format("DD MMM YYYY")}
-              </LegacyNextLink>
+            {params.row.contact_review?.status === "confirmed" ? (
+              <Typography
+                variant="body"
+                color="primary"
+                sx={{ cursor: "pointer", textDecoration: "underline" }}
+                onClick={() => handleOpenConfirmationInfoModal(params.row)}
+              >
+                {dayjs(params.row.contact_review?.confirmed_at).format(
+                  "DD MMM YYYY HH:mm:ss",
+                )}
+              </Typography>
             ) : (
               <Typography
                 variant="body"
@@ -281,6 +308,71 @@ export default function DifferentContactTable(props) {
                 loadingAddresses={loadingAddresses}
               />
             )}
+          </Grid>
+        </Modal>
+
+        <Modal
+          open={openConfirmationInfoModal}
+          handleCloseModal={handleCloseConfirmationInfoModal}
+          width="500px"
+          title={t("header.confirm_information")}
+        >
+          <Grid size={12} container spacing={3}>
+            <Grid
+              size={{ xs: 12, sm: 12, md: 12 }}
+              sx={{ display: "flex", pb: 1 }}
+            >
+              <Typography
+                variant="body3"
+                color="primary"
+                sx={{ paddingRight: "5px" }}
+              >
+                Customer Phone Number :
+              </Typography>
+              <Typography
+                variant="body3"
+                color="primary"
+                sx={{ fontWeight: "bold" }}
+              >
+                {currentInfo.recipient_mobile_number}
+              </Typography>
+            </Grid>
+            <Grid
+              size={6}
+              container
+              spacing={1}
+              sx={{ alignSelf: "flex-start" }}
+            >
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <FormLabel>ข้อมูลที่ลูกค้าบันทึก</FormLabel>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <Typography variant="body" color="primary">
+                  {currentInfo.contact_review?.changes?.mailing_address?.after
+                    ?.full_address || "-"}
+                </Typography>
+              </Grid>
+            </Grid>
+            <Grid size={6} container spacing={1}>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <FormLabel>ข้อมูลที่ Support บันทึก</FormLabel>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 12, md: 12 }}>
+                <Typography variant="body" color="primary">
+                  {currentInfo.contact_review?.changes?.mailing_address?.before
+                    ?.full_address || "-"}
+                </Typography>
+              </Grid>
+            </Grid>
+            <Grid size={12}>
+              <Button
+                variant="outlined"
+                color="primary"
+                onClick={handleCloseConfirmationInfoModal}
+              >
+                Close
+              </Button>
+            </Grid>
           </Grid>
         </Modal>
       </Box>

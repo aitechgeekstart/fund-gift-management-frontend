@@ -1,13 +1,12 @@
 "use client";
 import { Button, CardHeader, Search } from "@/components/Global";
 import DifferentContactTable from "@/components/Tables/DifferentContactTable";
-import dayjs from "@/helpers/dayjs";
 import { useApplicationConfig } from "@/hooks/use-application-config";
+import { useAuth } from "@/hooks/use-auth";
 import { useAddresses } from "@/swr/use-addresses";
 import { useDifferentContact } from "@/swr/use-gift-campaign-customers";
 import { Card, CardContent, Grid } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
+import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useImmer } from "use-immer";
@@ -21,11 +20,11 @@ const defaultFilters = {
 
 export default function Page() {
   const { t } = useTranslation();
+  const { fetcherWithToken } = useAuth();
+  const { enqueueSnackbar } = useSnackbar();
   const applicationConfig = useApplicationConfig();
-  const theme = useTheme();
-  const matches = useMediaQuery(theme.breakpoints.down("sm"));
   const [filters, setFilters] = useImmer(defaultFilters);
-  const [currentTab, setCurrentTab] = useState("ongoing");
+  const [currentTab, setCurrentTab] = useState("pending");
   const [loading, setLoading] = useState(false);
   const [sortModel, setSortModel] = useState({});
   const [paginationModel, setPaginationModel] = useState({
@@ -39,17 +38,7 @@ export default function Page() {
     q: filters.q,
     sort_field: sortModel?.field,
     sort_order: sortModel?.sort,
-    ...(!!filters.starts_at &&
-      !!filters.ends_at && {
-        starts_at: dayjs(filters.starts_at).format("YYYY-MM-DD"),
-        ends_at: dayjs(filters.ends_at).format("YYYY-MM-DD"),
-      }),
-    ...(currentTab === "ongoing" && {
-      ongoing: true,
-    }),
-    ...(currentTab === "ended" && {
-      ended: true,
-    }),
+    confirmed: currentTab === "confirmed",
   });
 
   const { data: addresses, isValidating: loadingAddresses } =
@@ -70,11 +59,12 @@ export default function Page() {
 
   const confirmDifferentContact = async (id, _params) => {
     setLoading(true);
+    const allParams = JSON.stringify(_params);
     const response = await fetcherWithToken(
       `/api/v1/user/gift_campaign_customers/${id}/confirm_different_contact`,
       {
         method: "POST",
-        body: _params,
+        body: allParams,
       },
     );
 
@@ -82,12 +72,15 @@ export default function Page() {
       enqueueSnackbar(t("notice.confirmed"), {
         variant: "success",
       });
-      routerBack();
+      setLoading(false);
+      mutate();
+      return true;
     } else {
       enqueueSnackbar(response.error, {
         variant: "warning",
       });
       setLoading(false);
+      return false;
     }
   };
 
@@ -105,9 +98,9 @@ export default function Page() {
               {t("button.pending")}
             </Button>
             <Button
-              variant={currentTab === "completed" ? "contained" : "outlined"}
+              variant={currentTab === "confirmed" ? "contained" : "outlined"}
               sx={{ width: "180px", py: "10px" }}
-              onClick={() => setCurrentTab("completed")}
+              onClick={() => setCurrentTab("confirmed")}
             >
               {t("button.completed")}
             </Button>
@@ -136,6 +129,7 @@ export default function Page() {
           loadingButton={loading}
           loadingAddresses={loadingAddresses}
           provinceOptions={provinceOptions}
+          currentTab={currentTab}
         />
       </CardContent>
     </Card>
